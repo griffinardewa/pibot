@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="id"{% if bundle == "dashboard" %} data-dashboard-entry="checking"{% endif %}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+    <meta name="theme-color" content="{% if bundle == 'dashboard' %}#005F33{% else %}#141d18{% endif %}" />
+    <meta name="description" content="{{ description | escape }}" />
+    <title>{{ title | escape }}</title>
+    {% if bundle == "dashboard" %}
+    <script>{{ bootstrap | safe }}</script>
+    {% endif %}
+    <style>{{ assets[bundle].styles | safe }}</style>
+    <script type="module">{{ assets[bundle].script | safe }}</script>
+    <link rel="icon" type="image/svg+xml" href="logos/logo.svg" />
+    <link rel="icon" type="image/png" sizes="32x32" href="logos/favicon-32x32.png" />
+    <link rel="shortcut icon" href="favicon.ico" />
+    <link rel="apple-touch-icon" sizes="180x180" href="logos/apple-touch-icon.png" />
+  </head>
+  <body{% if bodyClass %} class="{{ bodyClass }}"{% endif %}>
+{{ content | safe }}
+    <style>
+      #pibot-owner-notice{position:fixed;z-index:5000;bottom:16px;right:16px;max-width:min(390px,calc(100vw - 32px));font:14px system-ui;color:#133c2b}
+      #pibot-owner-notice p{margin:0 0 8px;background:#f1fff5;border:1px solid #b7e3c5;padding:12px;border-radius:9px}
+    </style>
+    <script type="module">
+      const notice = document.createElement('aside');
+      notice.id = 'pibot-owner-notice';
+      const banner = document.createElement('p');
+      banner.hidden = true;
+      banner.setAttribute('role','status');
+      notice.append(banner); document.body.append(notice);
+      async function sync() {
+        try {
+          const response = await fetch('/api/system/public', {cache:'no-store'});
+          if (!response.ok) return;
+          const state = await response.json();
+          if (state.maintenance) { location.reload(); return; }
+          banner.textContent = state.banner || '';
+          banner.hidden = !state.banner;
+        } catch {}
+      }
+      function startSync() {
+        sync();
+        setInterval(() => { if (!document.hidden) sync(); },15000);
+      }
+      {% if bundle == "dashboard" %}
+      // Wait for authenticated entry, preserving the single private bootstrap request for guests.
+      if (document.documentElement.dataset.dashboardEntry === 'ready') startSync();
+      else {
+        const observer = new MutationObserver(() => {
+          if (document.documentElement.dataset.dashboardEntry !== 'ready') return;
+          observer.disconnect(); startSync();
+        });
+        observer.observe(document.documentElement, {attributes:true, attributeFilter:['data-dashboard-entry']});
+      }
+      {% else %}
+      startSync();
+      {% endif %}
+    </script>
+  </body>
+</html>

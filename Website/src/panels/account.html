@@ -1,0 +1,101 @@
+<section class="workspace-section flex flex-col gap-4 acc-section" data-section="account" hidden>
+            <article class="um-card acc-hero bg-light-surface-container-lowest border border-light-outline-variant rounded-xl flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+              <div class="flex items-center gap-3.5 min-w-0">
+                <span id="acc-avatar-initials" class="acc-avatar shrink-0">A</span>
+                <div class="flex flex-col gap-0.5 min-w-0">
+                  <div class="flex items-center gap-2 flex-wrap">
+                    <h2 id="acc-header-name" class="um-title font-headline text-light-on-surface truncate">Memuat...</h2>
+                    <span class="wa-status-inline shrink-0"><i class="wa-status-dot"></i>Aktif</span>
+                  </div>
+                  <p id="acc-header-meta" class="gd-subtitle truncate">-</p>
+                </div>
+              </div>
+              <button type="button" data-goto="billing:paket" class="gd-btn gd-btn-secondary um-btn-sm shrink-0">Kelola paket</button>
+            </article>
+
+            <div class="acc-grid">
+              <!-- Left: Working Profile & Regional Form -->
+              <article class="um-card bg-light-surface-container-lowest border border-light-outline-variant rounded-xl flex flex-col gap-4 min-w-0">
+                <header class="um-header">
+                  <div>
+                    <h2 class="um-title font-headline text-light-on-surface">Profil &amp; regional</h2>
+                    <p class="gd-subtitle">Perubahan nama langsung tersimpan ke akun Anda.</p>
+                  </div>
+                </header>
+                <form id="form-account-profile" class="flex flex-col gap-3.5">
+                  <div class="flex flex-col gap-1">
+                    <label for="acc-name" class="gd-label">Nama lengkap</label>
+                    <input id="acc-name" type="text" required class="gd-input" />
+                  </div>
+                  <div class="flex flex-col gap-1">
+                    <label for="acc-email" class="gd-label">Alamat email <span class="font-normal opacity-60">(tidak dapat diubah)</span></label>
+                    <input id="acc-email" type="email" readonly class="gd-input acc-input-muted" />
+                  </div>
+                  <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <div class="flex flex-col gap-1">
+                      <label for="acc-tz" class="gd-label">Zona waktu</label>
+                      <select id="acc-tz" disabled data-native-select="1" class="gd-input acc-input-muted">
+                        <option value="Asia/Jakarta" selected>Asia/Jakarta (WIB)</option>
+                      </select>
+                    </div>
+                    <div class="flex flex-col gap-1">
+                      <label for="acc-lang" class="gd-label">Bahasa</label>
+                      <select id="acc-lang" disabled data-native-select="1" class="gd-input acc-input-muted">
+                        <option value="id" selected>Bahasa Indonesia</option>
+                      </select>
+                    </div>
+                  </div>
+                  <div class="acc-form-foot">
+                    <button type="submit" class="gd-btn gd-btn-primary">Simpan profil</button>
+                  </div>
+                </form>
+              </article>
+
+              <!-- Right: Upcoming Security & Account Controls (consolidated cleanly) -->
+              <article class="um-card bg-light-surface-container-lowest border border-light-outline-variant rounded-xl flex flex-col gap-3 min-w-0">
+                <header class="um-header">
+                  <div>
+                    <h2 class="um-title font-headline text-light-on-surface">Keamanan &amp; akun</h2>
+                    <p class="gd-subtitle">Fitur berikut sedang disiapkan.</p>
+                  </div>
+                </header>
+                <div class="acc-upcoming-list">
+                  <button type="button" class="acc-upcoming-row" data-unsupported="Fitur ubah kata sandi dan autentikasi dua faktor (2FA) akan segera hadir.">
+                    <div class="flex flex-col min-w-0 text-left">
+                      <span class="acc-upcoming-title">Kata sandi &amp; 2FA</span>
+                      <span class="acc-upcoming-desc">Perbarui sandi dan kode OTP login</span>
+                    </div>
+                    <span class="acc-upcoming-tag">Segera</span>
+                  </button>
+                  <button type="button" class="acc-upcoming-row" data-unsupported="Fitur manajemen sesi login lintas perangkat akan segera hadir.">
+                    <div class="flex flex-col min-w-0 text-left">
+                      <span class="acc-upcoming-title">Sesi login aktif</span>
+                      <span class="acc-upcoming-desc">Pantau &amp; keluar dari perangkat lain</span>
+                    </div>
+                    <span class="acc-upcoming-tag">Segera</span>
+                  </button>
+                  <button type="button" class="acc-upcoming-row" data-unsupported="Integrasi masuk dengan Google belum tersedia saat ini.">
+                    <div class="flex flex-col min-w-0 text-left">
+                      <span class="acc-upcoming-title">Masuk dengan Google</span>
+                      <span class="acc-upcoming-desc">Login cepat tanpa kata sandi</span>
+                    </div>
+                    <span class="acc-upcoming-tag">Segera</span>
+                  </button>
+                  <button type="button" class="acc-upcoming-row" data-unsupported="Fitur unduh arsip akun akan segera hadir.">
+                    <div class="flex flex-col min-w-0 text-left">
+                      <span class="acc-upcoming-title">Unduh arsip akun</span>
+                      <span class="acc-upcoming-desc">Ekspor salinan data profil Anda</span>
+                    </div>
+                    <span class="acc-upcoming-tag">Segera</span>
+                  </button>
+                  <button type="button" class="acc-upcoming-row is-danger" data-unsupported="Penghapusan akun permanen saat ini dibantu oleh tim dukungan Pibot untuk mencegah kehilangan data tidak sengaja.">
+                    <div class="flex flex-col min-w-0 text-left">
+                      <span class="acc-upcoming-title">Hapus akun permanen</span>
+                      <span class="acc-upcoming-desc">Tindakan dibantu tim dukungan</span>
+                    </div>
+                    <span class="acc-upcoming-tag">Segera</span>
+                  </button>
+                </div>
+              </article>
+            </div>
+          </section>

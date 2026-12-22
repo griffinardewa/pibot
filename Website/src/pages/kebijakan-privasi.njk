@@ -1,0 +1,240 @@
+---
+layout: "base.njk"
+permalink: "kebijakan-privasi.html"
+bundle: "legal"
+title: "Kebijakan Privasi — Pibot.id"
+description: "Kebijakan privasi lengkap Pibot.id berdasarkan seluruh arsitektur sistem: akun, dompet/transaksi, bot WhatsApp (pihak ketiga & API resmi Plan Custom), grup/moderasi, pesan/broadcast, bot Telegram, keamanan, retensi, dan hak UU PDP."
+bodyClass: "legal-document"
+---
+    <a class="skip-link" href="#konten">Lewati ke konten</a>
+    <header class="legal-header">
+      <div class="container legal-header-inner">
+        <a class="brand" href="index.html" aria-label="Pibot, beranda">
+          <span class="brand-mark" aria-hidden="true"><img src="logos/logo.svg" alt="" width="38" height="38" /></span>
+          <span class="brand-name">Pibot<span>.id</span></span>
+        </a>
+        <nav class="legal-nav" aria-label="Dokumen legal">
+          <a href="syarat-ketentuan.html">Syarat &amp; Ketentuan</a>
+          <a class="button button-small button-outline" href="index.html#paket">Lihat paket</a>
+        </nav>
+      </div>
+    </header>
+
+    <main class="legal-main" id="konten">
+      <article class="container legal-wrap">
+        <p class="legal-kicker">PIBOT.ID · DOKUMEN LEGAL</p>
+        <h1>Kebijakan Privasi</h1>
+        <p class="legal-intro">Dokumen ini merinci secara transparan seluruh data yang diproses oleh ekosistem Pibot.id — mulai dari website, dashboard akun, transaksi &amp; saldo, bot WhatsApp (Paket Reguler dan Plan Custom), bot kontrol Telegram, hingga sistem keamanan &amp; audit.</p>
+        <p class="legal-updated">Terakhir diperbarui: 22 Desember 2026</p>
+
+        <nav class="legal-toc" aria-label="Daftar isi kebijakan privasi">
+          <h2>Isi kebijakan</h2>
+          <ol>
+            <li><a href="#pengelola">Pengelola &amp; ruang lingkup</a></li>
+            <li><a href="#data">Rincian data yang diproses</a></li>
+            <li><a href="#tujuan">Tujuan penggunaan data</a></li>
+            <li><a href="#penyimpanan">Penyimpanan &amp; retensi</a></li>
+            <li><a href="#keamanan">Keamanan &amp; audit akses</a></li>
+            <li><a href="#pihak-ketiga">Layanan pihak ketiga</a></li>
+            <li><a href="#hak">Hak pengguna (UU PDP)</a></li>
+            <li><a href="#anak">Pengguna di bawah umur</a></li>
+            <li><a href="#perubahan">Perubahan kebijakan</a></li>
+            <li><a href="#kontak-privasi">Kontak &amp; permintaan data</a></li>
+          </ol>
+        </nav>
+
+        <div class="legal-sections">
+          <section id="pengelola">
+            <h2>1. Pengelola dan ruang lingkup</h2>
+            <p>Layanan <strong>Pibot.id</strong> dikelola secara independen dan <strong>tidak berafiliasi dengan WhatsApp LLC, Meta Platforms, Inc., maupun Telegram</strong>. Kebijakan ini berlaku bagi seluruh pengunjung situs, pemilik akun dashboard, reseller, admin grup, pengguna bot WhatsApp, dan pengguna bot kontrol Telegram.</p>
+            <p>Dokumen ini merupakan bagian yang tidak terpisahkan dari <a href="syarat-ketentuan.html">Syarat &amp; Ketentuan</a> Pibot.id. Pemrosesan data pada aplikasi WhatsApp dan Telegram itu sendiri tetap tunduk pada kebijakan privasi masing-masing platform.</p>
+          </section>
+
+          <section id="data">
+            <h2>2. Rincian data yang kami proses</h2>
+
+            <h3>a. Akun, autentikasi, dan riwayat login</h3>
+            <p>Saat mendaftar atau masuk ke dashboard, kami menyimpan nama akun, email/identitas login, peran akun (user/admin), kata sandi dalam bentuk hash (bukan teks asli), token sesi web (<em>web sessions</em>), serta riwayat login untuk keamanan akun. Kami juga dapat menyimpan catatan internal dukungan pada akun (<em>tenant notes</em>) saat menangani keluhan.</p>
+
+            <h3>b. Transaksi, langganan, dompet, promo, dan referral</h3>
+            <p>Untuk pengelolaan layanan berbayar, sistem mencatat riwayat paket &amp; langganan, event perubahan status paket, invoice, catatan pembayaran &amp; webhook pembayaran, pengajuan/status refund, add-on akun, saldo dompet dan buku besar transaksi (<em>wallet ledger</em>), penggunaan kode promo/referral, serta riwayat pengingat tagihan. Pibot.id tidak menyimpan nomor kartu kredit atau PIN perbankan pengguna.</p>
+
+            <h3>c. Bot WhatsApp (Paket Reguler pihak ketiga &amp; Plan Custom API resmi)</h3>
+            <p>Sistem menyimpan ID bot, label, pool/paket, nomor WhatsApp tertaut, status koneksi, kepemilikan instance/lease bot, kebijakan akses (daftar nomor admin WA dan izin kontrol WA), kebijakan perintah, override fitur, revisi pengaturan runtime, prefix, scope, dan nama footer stiker.</p>
+            <ul>
+              <li><strong>Paket Reguler (Free, Pro, Max — koneksi pihak ketiga):</strong> menyimpan kredensial sesi perangkat tertaut agar bot dapat menjaga koneksi ke WhatsApp.</li>
+              <li><strong>Plan Custom (API WhatsApp resmi / Cloud API):</strong> memproses identifier bisnis dan kredensial integrasi resmi Meta sesuai kesepakatan tertulis serta kebijakan WhatsApp Business Platform.</li>
+            </ul>
+
+            <h3>d. Kontak, antrean pesan, penjadwalan, dan broadcast</h3>
+            <p>Untuk menjalankan fitur otomasi, sistem dapat memproses daftar kontak yang berinteraksi dengan bot, metadata pesan &amp; tanda terima pengiriman (<em>receipts</em>), antrean pengiriman pesan (<em>jobs &amp; attempts</em>), jadwal pesan otomatis beserta riwayat eksekusinya, serta data kampanye broadcast termasuk daftar penerima dan status persetujuan (<em>opt-in</em>).</p>
+
+            <h3>e. Data grup dan moderasi WhatsApp</h3>
+            <p>Saat bot aktif di grup, sistem memproses ID grup (JID), nama grup, jumlah dan daftar anggota yang terlihat oleh bot, mode grup, konfigurasi proteksi (welcome, goodbye, antilink, antispam, antitoxic, antivirtex, antisticker, autokick), auto-reply grup, status mute anggota, riwayat peringatan (warnings), laporan anggota, jadwal aksi buka/tutup grup, log moderasi, serta statistik aktivitas harian anggota.</p>
+
+            <h3>f. Pemrosesan media dan utilitas</h3>
+            <p>Gambar, video, audio, stiker, teks, tautan, nomor resi, atau dokumen PDF yang dikirim ke fitur bot (seperti <code>.sticker</code>, <code>.brat</code>, <code>.bratvid</code>, <code>.qc</code>, <code>.smeme</code>, <code>.mix</code>, konversi audio/video, QR Code, PDF, downloader, dan <code>.resi</code>) diproses untuk menghasilkan balasan yang diminta. Jangan kirimkan data identitas sensitif, kata sandi, atau kode OTP ke chat bot.</p>
+
+            <h3>g. Bot kontrol Telegram dan dukungan</h3>
+            <p>Jika akun ditautkan ke Telegram, kami menyimpan Telegram User ID, username (jika ada), chat ID, pilihan bot aktif, dan token tautan sekali pakai. Pesan laporan yang dikirim melalui <code>/lapor</code> maupun tiket dashboard, beserta balasan tim dukungan dan pengumuman (<em>broadcast inbox</em>), disimpan untuk layanan bantuan.</p>
+
+            <h3>h. Keamanan, kuota, dan analitik operasional</h3>
+            <p>Sistem mencatat pemakaian kuota harian per akun/pengguna, metrik agregat harian (fitur, grup, pengguna, latensi, status berhasil/gagal), aturan blokir domain/IP, daftar blokir global (<em>bans</em>) beserta alasannya, serta log audit (<em>audit logs</em>) untuk keamanan dan pembuktian penegakan aturan.</p>
+          </section>
+
+          <section id="tujuan">
+            <h2>3. Tujuan penggunaan data</h2>
+            <ul>
+              <li>Menjalankan autentikasi akun, sinkronisasi lintas website, WhatsApp, dan Telegram, serta isolasi data antar tenant.</li>
+              <li>Mengoperasikan seluruh fitur bot yang diaktifkan pengguna, termasuk moderasi grup, otomasi jadwal, broadcast opt-in, pengolah media, stiker, PDF, QR Code, downloader, dan cek resi.</li>
+              <li>Memproses paket, invoice, saldo dompet, add-on, promo/referral, pengingat masa aktif, dan evaluasi pengajuan refund bersyarat.</li>
+              <li>Menangani laporan pengguna, tiket dukungan, pengiriman pengumuman, serta penyelesaian sengketa.</li>
+              <li>Mencegah spam, penipuan, penyalahgunaan rate limit, dan membuktikan dasar pembatasan/ban akun bila diperlukan.</li>
+              <li>Memantau stabilitas, kapasitas, dan performa layanan melalui statistik agregat.</li>
+            </ul>
+            <p>Pibot.id <strong>tidak menjual data pribadi pengguna</strong> kepada pihak ketiga untuk tujuan periklanan maupun pemasaran eksternal.</p>
+          </section>
+
+          <section id="penyimpanan">
+            <h2>4. Penyimpanan dan masa retensi</h2>
+            <ul>
+              <li><strong>Database &amp; antrean:</strong> Data akun, bot, grup, transaksi, tiket, moderasi, dan metrik disimpan pada basis data yang dipisahkan per akun (tenant).</li>
+              <li><strong>Token tautan Telegram:</strong> Bersifat sekali pakai dan memiliki masa berlaku terbatas.</li>
+              <li><strong>File media sementara:</strong> File kerja hasil pemrosesan video, audio, stiker, dan PDF di direktori sementara server dibersihkan otomatis apabila berumur lebih dari <strong>24 jam</strong>.</li>
+              <li><strong>Cache emoji &amp; mix emoji:</strong> Disimpan sementara di cache server untuk mempercepat pembuatan stiker dan mengurangi permintaan ke CDN/API eksternal.</li>
+              <li><strong>Data akun &amp; bot:</strong> Disimpan selama akun aktif. Saat pengguna memutus tautan (<code>/logout</code>) atau menghapus bot (<code>/delete</code>), sesi koneksi dan akses bot dihentikan.</li>
+              <li><strong>Arsip hukum &amp; kepatuhan:</strong> Catatan transaksi/invoice/refund, ledger dompet, log audit, alasan pembatasan/ban, dan riwayat tiket sengketa dapat disimpan lebih lama sepanjang diwajibkan hukum atau diperlukan untuk penyelesaian sengketa.</li>
+              <li><strong>Penghapusan data:</strong> Permintaan penghapusan data pribadi yang sah diproses paling lambat <strong>14 hari kerja</strong> setelah verifikasi kepemilikan akun selesai.</li>
+            </ul>
+          </section>
+
+          <section id="keamanan">
+            <h2>5. Keamanan dan audit akses</h2>
+            <p>Pibot.id menerapkan langkah pengamanan teknis dan operasional yang wajar, meliputi penyimpanan kata sandi ter-hash, autentikasi berbasis sesi, isolasi data antar tenant, pembatasan kecepatan perintah (<em>rate limiting</em>), aturan pemblokiran IP/domain berbahaya, validasi batas ukuran media, serta pencatatan log audit untuk tindakan penting.</p>
+            <p>Pengguna tetap bertanggung jawab menjaga kerahasiaan akun dashboard, perangkat yang tertaut ke WhatsApp/Telegram, dan daftar nomor admin yang diberi izin kontrol bot.</p>
+          </section>
+
+          <section id="pihak-ketiga">
+            <h2>6. Layanan pihak ketiga</h2>
+            <p>Beberapa fitur berkomunikasi dengan layanan eksternal berikut sesuai kebijakan privasi masing-masing:</p>
+            <ul>
+              <li><strong>WhatsApp (Meta)</strong> — platform pesan dan koneksi bot (perangkat tertaut pihak ketiga pada paket reguler, atau Cloud API resmi pada Plan Custom).</li>
+              <li><strong>Telegram</strong> — bot kontrol jarak jauh, tombol menu, notifikasi status, dan tiket bantuan.</li>
+              <li><strong>Google Fonts</strong> — aset font situs web yang diminta oleh browser saat halaman dibuka.</li>
+              <li><strong>Twemoji CDN (<code>cdn.jsdelivr.net</code>) &amp; Emoji Kitchen (<code>emojik.vercel.app</code>)</strong> — aset gambar emoji berwarna untuk stiker teks dan fitur <code>.mix</code>.</li>
+              <li><strong>BinderByte (<code>api.binderbyte.com</code>)</strong> — layanan pelacakan paket saat pengguna memakai fitur <code>.resi</code>.</li>
+              <li><strong>Layanan sumber downloader</strong> — hanya diakses ketika pengguna mengirim tautan ke fitur unduhan (YouTube, TikTok/TikWM, Instagram, Facebook, X/Twitter, Threads, Spotify, dan MediaFire).</li>
+              <li><strong>Penyedia hosting &amp; infrastruktur</strong> — server, basis data, dan antrean komunikasi antar layanan.</li>
+            </ul>
+            <ul class="legal-reference-list">
+              <li><a href="https://www.whatsapp.com/legal/privacy-policy" target="_blank" rel="noopener noreferrer">Kebijakan Privasi WhatsApp</a></li>
+              <li><a href="https://telegram.org/privacy" target="_blank" rel="noopener noreferrer">Kebijakan Privasi Telegram</a></li>
+              <li><a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">Kebijakan Privasi Google</a></li>
+            </ul>
+          </section>
+
+          <section id="hak">
+            <h2>7. Hak pengguna (UU PDP)</h2>
+            <p>Berdasarkan Undang-Undang Nomor 27 Tahun 2022 tentang Pelindungan Data Pribadi, kamu berhak untuk:</p>
+            <ul>
+              <li>Memperoleh informasi mengenai data pribadi kamu yang dikelola oleh Pibot.id.</li>
+              <li>Memperbarui atau memperbaiki data akun dan pengaturan bot melalui dashboard atau bot Telegram.</li>
+              <li>Menarik persetujuan atau memutus koneksi WhatsApp/Telegram kapan saja (misalnya lewat <code>/logout</code> atau <code>/delete</code>).</li>
+              <li>Mengajukan penghapusan data pribadi atau penutupan akun, dengan pengecualian data yang wajib disimpan berdasarkan hukum atau keperluan pembuktian sengketa.</li>
+              <li>Mengajukan keberatan atau pertanyaan terkait pemrosesan data pribadi kamu.</li>
+            </ul>
+            <p>Untuk data yang dikendalikan langsung oleh Meta/WhatsApp, Telegram, Google, atau penyedia eksternal lainnya, permintaan juga dapat diajukan langsung kepada penyedia terkait.</p>
+          </section>
+
+          <section id="anak">
+            <h2>8. Pengguna di bawah umur</h2>
+            <p>Layanan Pibot.id ditujukan bagi pengguna yang cakap melakukan pendaftaran dan transaksi sesuai hukum yang berlaku serta batas usia platform WhatsApp dan Telegram. Jika kamu mengetahui adanya data anak yang diberikan tanpa izin orang tua/wali, silakan laporkan agar dapat segera kami tindak lanjuti.</p>
+          </section>
+
+          <section id="perubahan">
+            <h2>9. Perubahan kebijakan</h2>
+            <p>Kebijakan ini dapat diperbarui sewaktu-waktu untuk menyesuaikan fitur baru, arsitektur layanan, atau regulasi. Tanggal pembaruan terbaru selalu dicantumkan di bagian atas halaman ini.</p>
+          </section>
+
+          <section id="kontak-privasi">
+            <h2>10. Kontak dan permintaan data</h2>
+            <p>Untuk pertanyaan privasi, koreksi, atau permintaan penghapusan data pribadi, hubungi pengelola <strong>Pibot.id</strong> melalui:</p>
+            <ul>
+              <li><strong>Tiket Bantuan di Dashboard</strong> (setelah login ke akun Pibot.id).</li>
+              <li><strong>Bot Kontrol Telegram</strong> melalui perintah <code>/lapor</code> (di chat pribadi bot).</li>
+            </ul>
+            <p>Kami dapat meminta verifikasi kepemilikan akun sebelum membuka atau menghapus data demi mencegah akses yang tidak sah.</p>
+          </section>
+
+          <section class="legal-law">
+            <h2>Acuan hukum</h2>
+            <p>Pengelolaan data pribadi di Indonesia mengacu pada <a href="https://peraturan.bpk.go.id/Details/229798/uu-no-27-tahun-2022?id=fnb" target="_blank" rel="noopener noreferrer">Undang-Undang Nomor 27 Tahun 2022 tentang Pelindungan Data Pribadi (UU PDP)</a>.</p>
+          </section>
+        </div>
+
+        <div class="legal-bottom-links">
+          <a href="index.html">Kembali ke Pibot.id</a>
+          <a href="syarat-ketentuan.html">Baca Syarat &amp; Ketentuan</a>
+        </div>
+      </article>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-main">
+        <div class="footer-brand">
+          <a class="brand" href="index.html" aria-label="Pibot, beranda"><span class="brand-mark" aria-hidden="true"><img src="logos/logo.svg" alt="" width="54" height="54" /></span><span class="brand-name">Pibot<span>.id</span></span></a>
+          <p>Bot WhatsApp untuk moderasi, media, dan pengelolaan grup.</p>
+          <div class="footer-socials" aria-label="Media sosial Pibot.id">
+            <a class="footer-social-link" href="https://www.instagram.com/pibot.id" target="_blank" rel="noopener noreferrer" aria-label="Instagram pibot.id" title="Instagram @pibot.id">
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069Zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073Zm0 5.838a6.162 6.162 0 1 0 0 12.324 6.162 6.162 0 0 0 0-12.324ZM12 16a4 4 0 1 1 0-8 4 4 0 0 1 0 8Zm6.406-11.845a1.44 1.44 0 1 0 0 2.881 1.44 1.44 0 0 0 0-2.881Z"/></svg>
+            </a>
+            <a class="footer-social-link" href="https://www.tiktok.com/@pibot.id" target="_blank" rel="noopener noreferrer" aria-label="TikTok pibot.id" title="TikTok @pibot.id">
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-2.88 2.5 2.89 2.89 0 0 1-2.89-2.89 2.89 2.89 0 0 1 2.89-2.89c.28 0 .54.04.79.1v-3.5a6.37 6.37 0 0 0-.79-.05A6.34 6.34 0 0 0 3.15 15.2a6.34 6.34 0 0 0 6.34 6.34 6.34 6.34 0 0 0 6.34-6.34V8.81a8.24 8.24 0 0 0 4.76 1.5V6.86a4.84 4.84 0 0 1-1-.17Z"/></svg>
+            </a>
+            <a class="footer-social-link" href="https://www.threads.net/@pibot.id" target="_blank" rel="noopener noreferrer" aria-label="Threads pibot.id" title="Threads @pibot.id">
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.186 24h-.007c-3.581-.024-6.334-1.205-8.184-3.509C2.35 18.44 1.5 15.586 1.472 12.01v-.017c.03-3.579.879-6.43 2.525-8.482C5.845 1.205 8.6.024 12.18 0h.014c2.746.02 5.043.725 6.826 2.098 1.677 1.29 2.858 3.13 3.509 5.467l-2.04.569c-1.104-3.96-3.898-5.984-8.304-6.015-2.91.022-5.11.936-6.54 2.717C4.307 6.504 3.616 8.914 3.59 12c.025 3.086.718 5.496 2.057 7.164 1.43 1.783 3.631 2.698 6.54 2.717 2.623-.02 4.358-.631 5.8-2.045 1.647-1.613 1.618-3.593 1.09-4.798-.31-.71-.873-1.3-1.634-1.75-.192 1.352-.622 2.446-1.284 3.272-.886 1.102-2.14 1.704-3.73 1.79-1.202.065-2.361-.218-3.259-.801-1.063-.689-1.685-1.74-1.752-2.964-.065-1.19.408-2.285 1.33-3.082.88-.76 2.119-1.207 3.583-1.291a13.853 13.853 0 0 1 3.02.142c-.126-.742-.375-1.332-.75-1.757-.513-.586-1.308-.883-2.359-.89h-.029c-.844 0-1.992.232-2.721 1.32l-1.757-1.18c.98-1.454 2.568-2.256 4.478-2.256h.044c3.194.02 5.097 1.975 5.287 5.388.108.046.216.094.321.142 1.49.7 2.58 1.761 3.154 3.07.797 1.82.871 4.79-1.548 7.158-1.85 1.81-4.094 2.628-7.277 2.65Zm1.003-11.69c-.242 0-.487.007-.739.021-1.836.103-2.98.946-2.916 2.143.067 1.256 1.452 1.839 2.784 1.767 1.224-.065 2.818-.543 3.086-3.71a10.5 10.5 0 0 0-2.215-.221Z"/></svg>
+            </a>
+          </div>
+        </div>
+        <nav class="footer-site-nav" aria-label="Navigasi situs">
+          <h2>Jelajahi</h2>
+          <a href="index.html#fitur">Fitur</a>
+          <a href="index.html#keunggulan">Keunggulan</a>
+          <a href="index.html#paket">Harga</a>
+          <a href="index.html#cara-kerja">Cara mulai</a>
+          <a href="index.html#reseller">Jual lagi</a>
+          <a href="index.html#faq">Pertanyaan umum</a>
+        </nav>
+        <nav class="footer-legal" aria-label="Dokumen legal">
+          <h2>Legal</h2>
+          <a href="kebijakan-privasi.html">Kebijakan Privasi</a>
+          <a href="syarat-ketentuan.html">Syarat &amp; Ketentuan</a>
+        </nav>
+        <div class="footer-contact">
+          <h2>Hubungi kami</h2>
+          <ul class="footer-contact-list">
+            <li>
+              <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6.6 4.8h2.6l1.2 3.3-1.6 1.5a11 11 0 0 0 5.6 5.6l1.5-1.6 3.3 1.2v2.6a1.6 1.6 0 0 1-1.7 1.6A14.5 14.5 0 0 1 5 6.5a1.6 1.6 0 0 1 1.6-1.7Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg>
+              <a href="https://wa.me/6281234567890" target="_blank" rel="noopener noreferrer">WhatsApp: +62 812-3456-7890</a>
+            </li>
+            <li>
+              <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="3.5" y="5.5" width="17" height="13" rx="2" stroke="currentColor" stroke-width="1.7"/><path d="m4.5 7 7.5 5.5L19.5 7" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              <a href="mailto:support@pibot.id">support@pibot.id</a>
+            </li>
+            <li>
+              <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m21 3-7.2 18-4.1-7.7L2 9.2 21 3Zm0 0L9.7 13.3" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              <a href="https://t.me/ID_Pibot" target="_blank" rel="noopener noreferrer">Telegram: @ID_Pibot</a>
+            </li>
+            <li>
+              <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="8.5" stroke="currentColor" stroke-width="1.7"/><path d="M12 7.5v4.8l3.2 1.9" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+              <span>Senin – Minggu, 09.00 – 21.00 WIB</span>
+            </li>
+            <li>
+              <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 20.5s6.5-5.6 6.5-10.5a6.5 6.5 0 1 0-13 0c0 4.9 6.5 10.5 6.5 10.5Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><circle cx="12" cy="10" r="2.2" stroke="currentColor" stroke-width="1.7"/></svg>
+              <span>Indonesia</span>
+            </li>
+          </ul>
+        </div>
+      </div>
+      <div class="container footer-bottom"><span>© <span id="current-year">2026</span> Pibot</span></div>
+    </footer>

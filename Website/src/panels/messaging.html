@@ -1,0 +1,358 @@
+<section class="workspace-section flex flex-col gap-4" data-section="messaging" hidden>
+            <div class="subtabs-bar flex items-center gap-1 border-b border-light-outline-variant overflow-x-auto" data-subtabs="messaging" role="tablist">
+              <button type="button" role="tab" class="subtab-btn h-9 px-3.5 border-b-2 border-light-primary text-light-primary font-label text-[13px] font-semibold whitespace-nowrap" data-subtab="direct">Kirim Pesan</button>
+              <button type="button" role="tab" class="subtab-btn h-9 px-3.5 border-b-2 border-transparent text-light-on-surface-variant hover:text-light-on-surface font-label text-[13px] whitespace-nowrap" data-subtab="broadcast">Broadcast</button>
+              <button type="button" role="tab" class="subtab-btn h-9 px-3.5 border-b-2 border-transparent text-light-on-surface-variant hover:text-light-on-surface font-label text-[13px] whitespace-nowrap" data-subtab="queue">Antrean</button>
+            </div>
+
+            <!-- Tab 1: Kirim Pesan (Sekarang + Jadwal) -->
+            <div class="subtab-pane flex flex-col gap-4" data-pane="messaging:direct">
+              <div class="gd-tabs">
+                <div class="gd-segmented" role="tablist" aria-label="Mode kirim pesan">
+                  <button type="button" role="tab" class="gd-seg-btn is-active" aria-selected="true" data-msg-dir-tab="now">Sekarang</button>
+                  <button type="button" role="tab" class="gd-seg-btn" aria-selected="false" data-msg-dir-tab="schedule">Jadwal</button>
+                </div>
+              </div>
+
+              <div data-msg-dir-panel="now" class="flex flex-col gap-4">
+                <div class="msg-grid-2">
+                <article class="um-card bg-light-surface-container-lowest border border-light-outline-variant rounded-xl p-5 flex flex-col gap-4">
+                  <header class="um-header">
+                    <div>
+                      <h2 class="um-title font-headline text-light-on-surface">Kirim teks</h2>
+                      <p class="gd-subtitle">Pesan langsung ke nomor WA atau grup.</p>
+                    </div>
+                  </header>
+                  <form id="form-send-text" class="flex flex-col gap-3">
+                    <div class="um-form-grid um-form-2col">
+                      <label class="um-field" for="send-kind">
+                        <span>Tujuan</span>
+                        <select id="send-kind" class="um-input">
+                          <option value="send">Kontak pribadi</option>
+                          <option value="sendgroup">Grup WhatsApp</option>
+                        </select>
+                      </label>
+                      <label id="send-target-phone-wrap" class="um-field" for="send-target">
+                        <span>Nomor WA</span>
+                        <input id="send-target" type="text" placeholder="6281234567890" class="um-input" />
+                      </label>
+                      <label id="send-target-group-wrap" hidden class="um-field" for="send-group-picker">
+                        <span>Pilih grup</span>
+                        <select id="send-group-picker" class="group-picker um-input"></select>
+                      </label>
+                    </div>
+                    <label class="um-field" for="send-text">
+                      <span>Isi pesan</span>
+                      <textarea id="send-text" rows="5" placeholder="Tulis pesan..." required class="um-textarea"></textarea>
+                    </label>
+                    <div class="pt-0.5">
+                      <button type="submit" class="gd-btn gd-btn-primary">Kirim pesan</button>
+                    </div>
+                  </form>
+                </article>
+
+                <article class="um-card bg-light-surface-container-lowest border border-light-outline-variant rounded-xl p-5 flex flex-col gap-4">
+                  <header class="um-header">
+                    <div>
+                      <h2 class="um-title font-headline text-light-on-surface">Kirim media</h2>
+                      <p class="gd-subtitle">Gambar, video, audio, atau dokumen (maks. 25 MB).</p>
+                    </div>
+                  </header>
+                  <form id="form-send-media" class="flex flex-col gap-3">
+                    <div class="um-form-grid um-form-2col">
+                      <label class="um-field" for="media-target">
+                        <span>Tujuan</span>
+                        <input id="media-target" type="text" placeholder="628123... atau @g.us" required class="um-input" />
+                      </label>
+                      <label class="um-field" for="media-group-picker">
+                        <span>Atau pilih grup</span>
+                        <select id="media-group-picker" class="group-picker-fill um-input" data-fill-target="#media-target"></select>
+                      </label>
+                    </div>
+                    <div class="um-field">
+                      <span>File</span>
+                      <label for="media-file" class="um-file-drop">
+                        <input id="media-file" type="file" required class="um-file-native" />
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="opacity-65 shrink-0" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+                        <span id="media-file-name" class="um-file-name">Pilih file dari perangkat</span>
+                      </label>
+                    </div>
+                    <label class="um-field" for="media-caption">
+                      <span>Caption (opsional)</span>
+                      <input id="media-caption" type="text" placeholder="Keterangan media" class="um-input" />
+                    </label>
+                    <div class="pt-0.5">
+                      <button type="submit" class="gd-btn gd-btn-primary">Kirim media</button>
+                    </div>
+                  </form>
+                </article>
+                </div>
+
+                <article class="um-card bg-light-surface-container-lowest border border-light-outline-variant rounded-xl p-5 flex flex-col gap-3">
+                  <header class="um-header">
+                    <div><h2 class="um-title font-headline text-light-on-surface">Riwayat pengiriman</h2><p class="gd-subtitle">Status pesan WhatsApp pada profil yang dipilih.</p></div>
+                    <button id="btn-refresh-messages" type="button" class="gd-btn gd-btn-secondary">Segarkan</button>
+                  </header>
+                  <div class="um-table-wrap overflow-x-auto"><table class="um-table w-full border-collapse text-left">
+                    <thead><tr><th>Tujuan</th><th>Pesan</th><th>Status</th><th>Waktu</th></tr></thead>
+                    <tbody id="messages-tbody"><tr><td colspan="4" class="um-empty">Memuat riwayat...</td></tr></tbody>
+                  </table></div>
+                </article>
+              </div>
+
+              <div data-msg-dir-panel="schedule" class="flex flex-col gap-4" hidden>
+                <div class="msg-grid-2">
+                  <article class="um-card bg-light-surface-container-lowest border border-light-outline-variant rounded-xl p-5 flex flex-col gap-4">
+                    <header class="um-header">
+                      <div>
+                        <h2 class="um-title font-headline text-light-on-surface">Jadwal pengingat</h2>
+                        <p class="gd-subtitle">Contoh format waktu: 10m, 21:00, atau besok 08:00.</p>
+                      </div>
+                    </header>
+
+                    <form id="form-schedule" class="flex flex-col gap-3">
+                      <div class="um-form-grid um-form-2col">
+                        <label class="um-field" for="sch-time">
+                          <span>Waktu</span>
+                          <input id="sch-time" placeholder="10m / 21:00" required class="um-input" />
+                        </label>
+                        <label class="um-field" for="sch-timezone">
+                          <span>Zona waktu</span>
+                          <select id="sch-timezone" class="um-input">
+                            <option value="Asia/Jakarta">WIB</option>
+                            <option value="Asia/Makassar">WITA</option>
+                            <option value="Asia/Jayapura">WIT</option>
+                          </select>
+                        </label>
+                      </div>
+                      <div class="um-form-grid um-form-2col">
+                        <label class="um-field" for="sch-frequency">
+                          <span>Pengulangan</span>
+                          <select id="sch-frequency" class="um-input">
+                            <option value="once">Sekali</option>
+                            <option value="daily">Harian</option>
+                            <option value="weekly">Mingguan</option>
+                          </select>
+                        </label>
+                        <label class="um-field" for="sch-target">
+                          <span>Tujuan</span>
+                          <input id="sch-target" placeholder="6281234567890" required class="um-input" />
+                        </label>
+                      </div>
+                      <label class="um-field" for="sch-group-picker">
+                        <span>Pilih grup cepat</span>
+                        <select id="sch-group-picker" class="group-picker-fill um-input" data-fill-target="#sch-target"></select>
+                      </label>
+                      <label class="um-field" for="sch-text">
+                        <span>Pesan</span>
+                        <textarea id="sch-text" rows="3" placeholder="Isi pengingat..." required class="um-textarea"></textarea>
+                      </label>
+                      <div class="flex flex-wrap items-center gap-2 pt-0.5">
+                        <button id="btn-schedule-submit" type="submit" class="gd-btn gd-btn-primary">Tambah</button>
+                        <button id="btn-schedule-cancel-edit" type="button" class="gd-btn gd-btn-secondary" hidden>Batal edit</button>
+                      </div>
+                    </form>
+                  </article>
+
+                  <article class="um-card bg-light-surface-container-lowest border border-light-outline-variant rounded-xl p-5 flex flex-col gap-3">
+                    <header class="um-header">
+                      <div>
+                        <h2 class="um-title font-headline text-light-on-surface">Daftar jadwal</h2>
+                        <p class="gd-subtitle">Jadwal pengingat aktif pada profil ini.</p>
+                      </div>
+                      <button type="button" id="btn-refresh-schedules" class="gd-btn gd-btn-secondary">Segarkan</button>
+                    </header>
+                    <div class="um-table-wrap overflow-x-auto">
+                      <table class="um-table w-full border-collapse text-left">
+                        <thead>
+                          <tr>
+                            <th>ID</th>
+                            <th>Target</th>
+                            <th>Pesan</th>
+                            <th>Waktu kirim</th>
+                            <th class="text-right">Aksi</th>
+                          </tr>
+                        </thead>
+                        <tbody id="schedules-tbody">
+                          <tr><td colspan="5" class="um-empty">Belum ada jadwal aktif.</td></tr>
+                        </tbody>
+                      </table>
+                    </div>
+                  </article>
+                </div>
+
+                <article class="um-card bg-light-surface-container-lowest border border-light-outline-variant rounded-xl p-5 flex flex-col gap-3">
+                  <header class="um-header">
+                    <div>
+                      <h2 class="um-title font-headline text-light-on-surface">Riwayat eksekusi</h2>
+                      <p class="gd-subtitle">Status pengiriman dari jadwal pengingat.</p>
+                    </div>
+                  </header>
+                  <div class="um-table-wrap overflow-x-auto">
+                    <table class="um-table w-full border-collapse text-left">
+                      <thead><tr><th>Jadwal</th><th>Waktu</th><th>Status</th><th>Catatan</th></tr></thead>
+                      <tbody id="schedule-runs-tbody"><tr><td colspan="4" class="um-empty">Belum ada eksekusi.</td></tr></tbody>
+                    </table>
+                  </div>
+                </article>
+              </div>
+            </div>
+
+            <!-- Tab 2: Broadcast (Kirim + Riwayat) -->
+            <div class="subtab-pane msg-bc-grid" data-pane="messaging:broadcast" hidden>
+              <article class="um-card bg-light-surface-container-lowest border border-light-outline-variant rounded-xl p-5 flex flex-col gap-4">
+                <header class="um-header">
+                  <div>
+                    <h2 class="um-title font-headline text-light-on-surface">Broadcast pengumuman</h2>
+                    <p class="gd-subtitle">Dikirim bertahap melalui pacer anti-ban agar nomor tetap aman.</p>
+                  </div>
+                </header>
+                <form id="form-broadcast" class="flex flex-col gap-3.5">
+                  <div class="um-field">
+                    <div class="um-field-head">
+                      <span class="um-field-label">Tujuan</span>
+                      <span class="bc-help" data-bc-help>
+                        <button type="button" class="bc-help-tip" id="bc-target-help-btn" aria-expanded="false" aria-controls="bc-target-help-pop" aria-label="Info tujuan broadcast">?</button>
+                        <span id="bc-target-help-pop" class="bc-help-popover" role="tooltip">
+                          Member pribadi menerima broadcast dengan <code>.subscribe</code> dan berhenti dengan <code>.unsubscribe</code>.
+                        </span>
+                      </span>
+                    </div>
+                    <input type="hidden" id="bc-target-type" value="users" />
+                    <div class="bc-target-group" role="radiogroup" aria-label="Tujuan broadcast">
+                      <button type="button" class="bc-target-pill is-active" role="radio" aria-checked="true" data-bc-target="users">
+                        <span>Member</span>
+                        <span class="bc-target-count tabular-nums" data-bc-count="users">–</span>
+                      </button>
+                      <button type="button" class="bc-target-pill" role="radio" aria-checked="false" data-bc-target="groups">
+                        <span>Grup</span>
+                        <span class="bc-target-count tabular-nums" data-bc-count="groups">–</span>
+                      </button>
+                      <button type="button" class="bc-target-pill" role="radio" aria-checked="false" data-bc-target="all">
+                        <span>Semua</span>
+                        <span class="bc-target-count tabular-nums" data-bc-count="all">–</span>
+                      </button>
+                    </div>
+                  </div>
+
+                  <div class="um-field">
+                    <label for="bc-text" class="um-field-label">Pesan</label>
+                    <div class="bc-composer">
+                      <textarea id="bc-text" rows="4" placeholder="Tulis pengumuman..." class="bc-composer-input"></textarea>
+                      <div class="bc-composer-bar">
+                        <label for="bc-media" class="bc-attach-btn">
+                          <input type="file" id="bc-media" class="um-file-native" />
+                          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m21.44 11.05-9.19 9.19a6 6 0 0 1-8.49-8.49l8.57-8.57A4 4 0 1 1 18 8.84l-8.59 8.57a2 2 0 0 1-2.83-2.83l8.49-8.48"/></svg>
+                          <span>Lampirkan file</span>
+                        </label>
+                        <div id="bc-media-chip" class="bc-file-chip" hidden>
+                          <span id="bc-media-name" class="bc-file-chip-name">Pilih file dari perangkat</span>
+                          <button type="button" id="bc-media-clear" class="bc-file-chip-clear" aria-label="Hapus lampiran">&times;</button>
+                        </div>
+                        <span id="bc-media-hint" class="bc-composer-hint">Maks. 25 MB</span>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="um-field">
+                    <span>Waktu kirim</span>
+                    <div class="gd-segmented" role="tablist" aria-label="Waktu kirim broadcast">
+                      <button type="button" role="tab" class="gd-seg-btn is-active" aria-selected="true" data-bc-when="now">Kirim sekarang</button>
+                      <button type="button" role="tab" class="gd-seg-btn" aria-selected="false" data-bc-when="schedule">Jadwalkan</button>
+                    </div>
+                    <div id="bc-schedule-panel" class="bc-schedule-panel" hidden>
+                      <div class="bc-preset-row">
+                        <button type="button" class="bc-preset-chip" data-bc-preset="1h">+1 jam</button>
+                        <button type="button" class="bc-preset-chip" data-bc-preset="besok 08:00">Besok 08:00</button>
+                        <button type="button" class="bc-preset-chip" data-bc-preset="besok 19:00">Besok 19:00</button>
+                      </div>
+                      <input id="bc-time" type="datetime-local" class="um-input" aria-label="Pilih tanggal dan jam WIB" />
+                    </div>
+                  </div>
+
+                  <div class="flex flex-wrap items-center gap-3 pt-0.5">
+                    <button id="btn-bc-submit" type="submit" class="gd-btn gd-btn-primary">Kirim broadcast</button>
+                    <div id="bc-report" class="font-label text-[12.5px] text-light-primary"></div>
+                  </div>
+                </form>
+              </article>
+
+              <article class="um-card bg-light-surface-container-lowest border border-light-outline-variant rounded-xl p-5 flex flex-col gap-4">
+                <header class="um-header">
+                  <div>
+                    <div class="flex items-center gap-2 flex-wrap">
+                      <h2 class="um-title font-headline text-light-on-surface">Riwayat siaran</h2>
+                      <span data-need-backend class="pb-badge-unimplemented">Belum ada dibot</span>
+                    </div>
+                    <p class="gd-subtitle">Hasil pengiriman broadcast: terkirim, gagal, dan status.</p>
+                  </div>
+                  <button type="button" id="bh-refresh" class="gd-btn gd-btn-secondary">Segarkan</button>
+                </header>
+                <p data-note hidden class="p-2.5 rounded-md bg-light-warning-container text-light-on-warning-container font-body text-[12px]"></p>
+                <div class="um-table-wrap overflow-x-auto">
+                  <table class="um-table w-full border-collapse text-left">
+                    <thead>
+                      <tr>
+                        <th>Waktu</th>
+                        <th>Pesan</th>
+                        <th class="text-right">Terkirim</th>
+                        <th class="text-right">Gagal</th>
+                        <th>Status</th>
+                        <th class="text-right">Aksi</th>
+                      </tr>
+                    </thead>
+                    <tbody id="bh-tbody">
+                      <tr><td colspan="6" class="um-empty">Memuat...</td></tr>
+                    </tbody>
+                  </table>
+                </div>
+                <div id="bh-detail" class="border border-light-outline-variant rounded-lg p-3 bg-light-surface-container-low/40 flex flex-col gap-2" hidden></div>
+              </article>
+            </div>
+
+            <!-- Tab 3: Antrean -->
+            <div class="subtab-pane msg-queue-grid" data-pane="messaging:queue" hidden>
+              <article class="um-card bg-light-surface-container-lowest border border-light-outline-variant rounded-xl p-5 flex flex-col gap-4">
+                <header class="um-header">
+                  <div>
+                    <h2 class="um-title font-headline text-light-on-surface">Batas kecepatan</h2>
+                    <p class="gd-subtitle">Jeda pengiriman agar nomor WhatsApp tetap aman.</p>
+                  </div>
+                </header>
+                <div class="um-form-grid um-form-2col">
+                  <label class="um-field" for="logs-delay-min">
+                    <span>Jeda min (ms)</span>
+                    <input id="logs-delay-min" type="number" min="200" value="1500" class="um-input font-mono" />
+                  </label>
+                  <label class="um-field" for="logs-delay-max">
+                    <span>Jeda maks (ms)</span>
+                    <input id="logs-delay-max" type="number" min="500" value="3000" class="um-input font-mono" />
+                  </label>
+                </div>
+                <label class="inline-flex items-center gap-2 text-[12px]">
+                  <input id="queue-typing-enabled" type="checkbox" class="rounded border-light-outline-variant" />
+                  <span>Indikator mengetik sebelum balasan</span>
+                </label>
+                <div class="flex flex-wrap gap-2">
+                  <button type="button" id="btn-logs-save-delay" class="gd-btn gd-btn-primary">Simpan</button>
+                  <button type="button" id="btn-logs-flush-queue" class="gd-btn um-btn-danger">Bersihkan antrean</button>
+                </div>
+              </article>
+
+              <article class="um-card bg-light-surface-container-lowest border border-light-outline-variant rounded-xl p-5 flex flex-col gap-4">
+                <header class="um-header">
+                  <div>
+                    <h2 class="um-title font-headline text-light-on-surface">Status antrean</h2>
+                    <p class="gd-subtitle">Pantau pengiriman pesan keluar.</p>
+                  </div>
+                  <div class="flex gap-2">
+                    <button type="button" id="btn-logs-q-pause" class="gd-btn gd-btn-secondary um-btn-sm">Jeda</button>
+                    <button type="button" id="btn-logs-q-resume" class="gd-btn gd-btn-primary um-btn-sm" hidden>Lanjutkan</button>
+                  </div>
+                </header>
+                <div id="logs-queue-output" class="flex flex-col gap-3">
+                  <div class="um-empty">Memuat status antrean...</div>
+                </div>
+              </article>
+            </div>
+          </section>

@@ -1,0 +1,524 @@
+<section class="workspace-section flex flex-col gap-6" data-section="settings" hidden>
+            <div class="subtabs-bar flex items-center gap-1 border-b border-light-outline-variant overflow-x-auto" data-subtabs="settings" role="tablist">
+              <button type="button" role="tab" class="subtab-btn h-10 px-4 border-b-2 border-light-primary text-light-primary font-label text-label-lg whitespace-nowrap" data-subtab="features">Daftar Fitur Bot</button>
+              <button type="button" role="tab" class="subtab-btn h-10 px-4 border-b-2 border-transparent text-light-on-surface-variant hover:text-light-on-surface font-label text-label-lg whitespace-nowrap" data-subtab="responses">Gaya &amp; Respons</button>
+              <button type="button" role="tab" class="subtab-btn h-10 px-4 border-b-2 border-transparent text-light-on-surface-variant hover:text-light-on-surface font-label text-label-lg whitespace-nowrap" data-subtab="antiban">Keamanan</button>
+              <button type="button" role="tab" class="subtab-btn h-10 px-4 border-b-2 border-transparent text-light-on-surface-variant hover:text-light-on-surface font-label text-label-lg whitespace-nowrap" data-subtab="notifications">Jadwal &amp; Notifikasi</button>
+              <button type="button" role="tab" hidden class="subtab-btn h-10 px-4 border-b-2 border-transparent text-light-on-surface-variant hover:text-light-on-surface font-label text-label-lg whitespace-nowrap" data-subtab="cmds">Manajer Perintah</button>
+              <button type="button" role="tab" hidden class="subtab-btn h-10 px-4 border-b-2 border-transparent text-light-on-surface-variant hover:text-light-on-surface font-label text-label-lg whitespace-nowrap" data-subtab="ai">AI Asisten</button>
+            </div>
+            <!-- Sub-tab: AI Asisten (botku.id parity, Belum ada dibot) -->
+            <div class="subtab-pane flex flex-col gap-5" data-pane="settings:ai" hidden>
+              <article class="pb-panel p-6 flex flex-col gap-5">
+                <div class="flex flex-wrap items-start justify-between gap-3">
+                  <div class="flex flex-col gap-1">
+                    <div class="flex items-center gap-2 flex-wrap">
+                      <h2 class="font-headline text-headline-md text-light-on-surface">AI Asisten &amp; Kredit AI</h2>
+                      <span class="pb-badge-unimplemented">Belum ada dibot</span>
+                    </div>
+                    <p class="font-body text-body-md text-light-on-surface-variant">Aktifkan asisten AI di chat pribadi atau grup, atur persona balasan, dan pantau pemakaian kredit AI.</p>
+                  </div>
+                  <div class="px-4 py-2 rounded-lg border border-light-outline-variant bg-light-surface-container-low text-right">
+                    <span class="block font-label text-[11px] text-light-on-surface-variant">Sisa Kredit AI</span>
+                    <strong class="font-headline text-[20px] tabular-nums text-light-on-surface">0</strong>
+                  </div>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                  <div class="flex flex-col gap-1.5">
+                    <label class="font-label text-label-sm text-light-on-surface">Persona / Instruksi Sistem</label>
+                    <textarea rows="3" disabled placeholder="Contoh: Kamu adalah asisten admin grup yang ramah, ringkas, dan menjawab dalam bahasa Indonesia." class="px-3 py-2 rounded-lg border border-light-outline-variant bg-light-surface-container-low font-body text-body-md opacity-75"></textarea>
+                  </div>
+                  <div class="flex flex-col gap-3 justify-between p-4 rounded-xl border border-light-outline-variant bg-light-surface-container-low">
+                    <div>
+                      <div class="font-label text-[14px] font-semibold text-light-on-surface">Pemicu Perintah AI</div>
+                      <p class="font-body text-[12.5px] text-light-on-surface-variant mt-1">Gunakan perintah <code>.ai</code> atau mention bot secara otomatis saat fitur ini sudah aktif di mesin bot WA.</p>
+                    </div>
+                    <span class="pb-badge-unimplemented self-start">Belum ada dibot</span>
+                  </div>
+                </div>
+              </article>
+            </div>
+
+            <!-- Sub-tab: Panggilan & Humanisasi (botku.id parity, Belum ada dibot) -->
+            <div class="subtab-pane flex flex-col gap-3" data-pane="settings:cmds" hidden>
+              <article class="um-card set-wide bg-light-surface-container-lowest border border-light-outline-variant rounded-xl p-5 shadow-sm flex flex-col gap-4">
+                <header class="um-header">
+                  <div>
+                    <div class="flex items-center gap-2 flex-wrap">
+                      <h2 class="um-title font-headline text-light-on-surface">Manajer perintah</h2>
+                      <span data-need-backend class="pb-badge-unimplemented">Belum ada dibot</span>
+                      <span id="cmd-count" class="gd-subtitle tabular-nums"></span>
+                    </div>
+                    <p class="gd-subtitle">Aktifkan atau batasi akses tiap perintah bot.</p>
+                    <p data-runtime-policy-sync class="gd-subtitle"></p>
+                  </div>
+                  <div class="um-search-wrap">
+                    <div class="group-search um-search">
+                      <span class="material-symbols-outlined" aria-hidden="true">search</span>
+                      <input id="cmd-search" type="search" placeholder="Cari perintah..." aria-label="Cari perintah" />
+                    </div>
+                    <button type="button" id="cmd-refresh" class="gd-btn gd-btn-secondary">Segarkan</button>
+                  </div>
+                </header>
+                <p data-note hidden class="p-2.5 rounded-md bg-light-warning-container text-light-on-warning-container font-body text-[12px]"></p>
+                <div class="um-table-wrap cmd-table-wrap">
+                  <table class="um-table cmd-table w-full border-collapse text-left">
+                    <thead>
+                      <tr>
+                        <th>Perintah</th>
+                        <th>Deskripsi</th>
+                        <th>Akses</th>
+                        <th class="text-right">Aktif</th>
+                      </tr>
+                    </thead>
+                    <tbody id="cmd-tbody">
+                      <tr><td colspan="4" class="um-empty">Memuat...</td></tr>
+                    </tbody>
+                  </table>
+                </div>
+              </article>
+            </div>
+
+
+            <!-- Sub-tab: Features -->
+            <div class="subtab-pane flex flex-col gap-4 set-wide" data-pane="settings:features">
+              <article class="um-card bg-light-surface-container-lowest border border-light-outline-variant rounded-xl p-5 flex flex-col gap-3">
+                <header class="um-header">
+                  <h2 class="um-title font-headline text-light-on-surface">Pengaturan umum</h2>
+                </header>
+                <div class="set-runtime-grid">
+                  <div class="um-field">
+                    <span class="set-field-label">Prefix</span>
+                    <div class="gd-segmented set-maint-seg" role="group" aria-label="Prefix perintah">
+                      <button type="button" data-rt-prefix="." class="gd-seg-btn flex-1 font-mono" aria-pressed="false">.</button>
+                      <button type="button" data-rt-prefix="!" class="gd-seg-btn flex-1 font-mono" aria-pressed="false">!</button>
+                      <button type="button" data-rt-prefix="/" class="gd-seg-btn flex-1 font-mono" aria-pressed="false">/</button>
+                      <button type="button" data-rt-prefix="#" class="gd-seg-btn flex-1 font-mono" aria-pressed="false">#</button>
+                    </div>
+                  </div>
+                  <div class="um-field">
+                    <span class="set-field-label">Jangkauan</span>
+                    <div class="gd-segmented set-maint-seg" role="group" aria-label="Jangkauan balasan">
+                      <button type="button" data-rt-scope="semua" class="gd-seg-btn flex-1" aria-pressed="false">Semua</button>
+                      <button type="button" data-rt-scope="pribadi" class="gd-seg-btn flex-1" aria-pressed="false">Pribadi</button>
+                      <button type="button" data-rt-scope="grup" class="gd-seg-btn flex-1" aria-pressed="false">Grup</button>
+                    </div>
+                  </div>
+                  <div class="um-field">
+                    <span class="set-field-label">Akses</span>
+                    <div class="gd-segmented set-maint-seg" role="group" aria-label="Akses bot">
+                      <button type="button" id="btn-rt-public-off" class="gd-seg-btn flex-1" aria-pressed="false">Privat</button>
+                      <button type="button" id="btn-rt-public-on" class="gd-seg-btn flex-1" aria-pressed="false">Publik</button>
+                    </div>
+                  </div>
+                  <div class="um-field">
+                    <span class="set-field-label">Status bot</span>
+                    <div class="gd-segmented set-maint-seg" role="group" aria-label="Status bot">
+                      <button type="button" id="btn-rt-maint-off" class="gd-seg-btn flex-1" aria-pressed="false">Normal</button>
+                      <button type="button" id="btn-rt-maint-on" class="gd-seg-btn flex-1" aria-pressed="false">Perawatan</button>
+                    </div>
+                  </div>
+                </div>
+              </article>
+
+              <div class="set-features-layout">
+                <article class="um-card bg-light-surface-container-lowest border border-light-outline-variant rounded-xl p-5 shadow-sm flex flex-col gap-3 min-w-0">
+                  <header class="um-header">
+                    <div class="gd-segmented" role="tablist" aria-label="Kategori fitur bot">
+                      <button type="button" role="tab" class="gd-seg-btn is-active" aria-selected="true" data-feat-tab="all">Semua</button>
+                      <button type="button" role="tab" class="gd-seg-btn" aria-selected="false" data-feat-tab="sticker">Stiker</button>
+                      <button type="button" role="tab" class="gd-seg-btn" aria-selected="false" data-feat-tab="downloader">Downloader</button>
+                      <button type="button" role="tab" class="gd-seg-btn" aria-selected="false" data-feat-tab="pdf">PDF</button>
+                      <button type="button" role="tab" class="gd-seg-btn" aria-selected="false" data-feat-tab="util">Utilitas</button>
+                    </div>
+                    <div class="flex items-center gap-2.5 flex-wrap">
+                      <span id="feat-count" class="feat-count tabular-nums" aria-live="polite"></span>
+                      <div class="group-search feat-search">
+                        <span class="material-symbols-outlined" aria-hidden="true">search</span>
+                        <input id="feat-search" type="search" aria-label="Cari fitur" placeholder="Cari fitur..." />
+                      </div>
+                    </div>
+                  </header>
+                  <div id="global-features-grid" class="gd-guards-grid"></div>
+                  <div id="feat-empty" class="feat-empty" hidden>Tidak ada fitur yang cocok.</div>
+                </article>
+
+                <aside class="wa-preview-wrap" aria-label="Pratinjau menu WhatsApp">
+                  <div class="wa-preview">
+                    <div class="wa-preview-header">
+                      <div class="wa-avatar" aria-hidden="true">P</div>
+                      <div class="wa-header-meta min-w-0">
+                        <strong class="wa-header-name truncate">Bot Pibot</strong>
+                        <span id="wa-preview-status" class="wa-header-status">online</span>
+                      </div>
+                      <span class="wa-preview-tag">Preview</span>
+                    </div>
+                    <div class="wa-preview-roles" role="tablist" aria-label="Tampilan menu berdasarkan peran">
+                      <button type="button" role="tab" class="wa-role-btn is-active" aria-selected="true" data-wa-role="member">Member</button>
+                      <button type="button" role="tab" class="wa-role-btn" aria-selected="false" data-wa-role="admin">Admin</button>
+                      <button type="button" role="tab" class="wa-role-btn" aria-selected="false" data-wa-role="owner">Owner</button>
+                    </div>
+                    <div class="wa-preview-body">
+                      <div class="wa-bubble wa-bubble-out">
+                        <span id="wa-preview-cmd" class="font-mono">.menu</span>
+                        <span class="wa-bubble-time">12:34 <span class="wa-check" aria-hidden="true">&#10003;&#10003;</span></span>
+                      </div>
+                      <div class="wa-bubble wa-bubble-in">
+                        <div id="wa-preview-menu" class="wa-menu-text">Memuat pratinjau...</div>
+                        <span class="wa-bubble-time">12:34</span>
+                      </div>
+                    </div>
+                  </div>
+                </aside>
+              </div>
+
+              <div class="msg-grid-2">
+                <article class="um-card bg-light-surface-container-lowest border border-light-outline-variant rounded-xl p-5 shadow-sm flex flex-col gap-3">
+                  <h2 class="um-title font-headline text-light-on-surface">Khusus per grup</h2>
+                  <p data-runtime-policy-sync class="gd-subtitle"></p>
+                  <form id="form-feat-group" class="um-form-grid um-form-2col items-end">
+                    <label class="um-field">
+                      <span>Fitur</span>
+                      <select name="feature" class="feature-select um-input"></select>
+                    </label>
+                    <label class="um-field">
+                      <span>Grup</span>
+                      <select name="groupJid" class="group-picker um-input" required></select>
+                    </label>
+                    <label class="um-field">
+                      <span>Status</span>
+                      <select name="enabled" class="um-input"><option value="true">Aktif</option><option value="false">Nonaktif</option></select>
+                    </label>
+                    <button type="submit" class="gd-btn gd-btn-primary">Terapkan</button>
+                  </form>
+                </article>
+                <article class="um-card bg-light-surface-container-lowest border border-light-outline-variant rounded-xl p-5 shadow-sm flex flex-col gap-3">
+                  <h2 class="um-title font-headline text-light-on-surface">Khusus per member</h2>
+                  <form id="form-feat-user" class="um-form-grid um-form-2col items-end">
+                    <label class="um-field">
+                      <span>Fitur</span>
+                      <select name="feature" class="feature-select um-input"></select>
+                    </label>
+                    <label class="um-field">
+                      <span>Nomor WA</span>
+                      <input name="user" placeholder="6281234567890" required class="um-input" />
+                    </label>
+                    <label class="um-field">
+                      <span>Status</span>
+                      <select name="enabled" class="um-input"><option value="true">Aktif</option><option value="false">Nonaktif</option></select>
+                    </label>
+                    <button type="submit" class="gd-btn gd-btn-primary">Terapkan</button>
+                  </form>
+                </article>
+              </div>
+
+              <!-- Cooldown Per-User (Not supported by bot yet) -->
+              <article class="um-card bg-light-surface-container-lowest border border-light-outline-variant rounded-xl p-5 shadow-sm flex flex-col gap-3">
+                <header class="um-header">
+                  <div>
+                    <div class="flex items-center gap-2 flex-wrap">
+                      <h2 class="um-title font-headline text-light-on-surface">Cooldown per member</h2>
+                      <span class="pb-badge-unimplemented">Segera Hadir</span>
+                    </div>
+                    <p class="gd-subtitle">Batasi jeda pemakaian perintah per member (detik).</p>
+                  </div>
+                </header>
+                <div class="set-cooldown-grid items-end">
+                  <label class="um-field">
+                    <span>Target grup</span>
+                    <select class="group-picker um-input" disabled></select>
+                  </label>
+                  <label class="um-field">
+                    <span>Jeda (detik)</span>
+                    <input type="number" value="5" disabled class="um-input font-mono" />
+                  </label>
+                  <button type="button" data-unsupported="Pengaturan jeda perintah per member sedang dalam pengembangan. Sementara waktu, gunakan Batas Kecepatan di tab Anti-Ban & Antrean." class="gd-btn gd-btn-secondary">Simpan</button>
+                </div>
+              </article>
+            </div>
+
+            <!-- Sub-tab: Responses -->
+            <!-- Sub-tab: Gaya & Respons (Template & Bahasa + Adaptasi Gaya Chat) -->
+            <div class="subtab-pane flex flex-col gap-4" data-pane="settings:responses" hidden>
+              <div class="gd-tabs">
+                <div class="gd-segmented" role="tablist" aria-label="Gaya & Respons">
+                  <button type="button" role="tab" class="gd-seg-btn is-active" aria-selected="true" data-set-resp-tab="template">Template &amp; Bahasa</button>
+                  <button type="button" role="tab" class="gd-seg-btn" aria-selected="false" data-set-resp-tab="learning">Adaptasi Gaya Chat</button>
+                </div>
+              </div>
+
+              <div data-set-resp-panel="template" class="flex flex-col gap-4">
+                <article class="bg-light-surface-container-lowest border border-light-outline-variant rounded-xl p-5 flex flex-col gap-4">
+                  <div class="flex flex-wrap items-center justify-between gap-3">
+                    <div>
+                      <h2 class="font-headline text-light-on-surface">Gaya Bahasa &amp; Bahasa Bot</h2>
+                      <p class="font-body text-body-md text-light-on-surface-variant">Sesuaikan karakter komunikasi bot Anda.</p>
+                    </div>
+                    <span id="resp-active-meta" class="badge badge-green">-</span>
+                  </div>
+                  <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <div class="flex flex-col gap-2">
+                      <span class="font-label text-label-lg">Gaya Bahasa</span>
+                      <div class="flex flex-wrap gap-2">
+                        <button type="button" data-style="simpel" class="h-8 px-3 rounded bg-light-surface-container-lowest border border-light-outline-variant font-label text-label-sm">Simpel</button>
+                        <button type="button" data-style="ramah" class="h-8 px-3 rounded bg-light-surface-container-lowest border border-light-outline-variant font-label text-label-sm">Ramah</button>
+                        <button type="button" data-style="profesional" class="h-8 px-3 rounded bg-light-surface-container-lowest border border-light-outline-variant font-label text-label-sm">Profesional</button>
+                      </div>
+                    </div>
+                    <div class="flex flex-col gap-2">
+                      <span class="font-label text-label-lg">Bahasa</span>
+                      <div class="flex flex-wrap gap-2">
+                        <button type="button" data-lang="id" class="h-8 px-3 rounded bg-light-surface-container-lowest border border-light-outline-variant font-label text-label-sm">Indonesia (id)</button>
+                        <button type="button" data-lang="en" class="h-8 px-3 rounded bg-light-surface-container-lowest border border-light-outline-variant font-label text-label-sm">English (en)</button>
+                      </div>
+                    </div>
+                  </div>
+                </article>
+
+                <article class="bg-light-surface-container-lowest border border-light-outline-variant rounded-xl p-5 flex flex-col gap-4">
+                  <h2 class="font-headline text-light-on-surface">Editor Template Pesan</h2>
+                  <div class="flex flex-col gap-1.5 max-w-sm">
+                    <label for="resp-key" class="font-label text-label-lg">Pilih Template</label>
+                    <select id="resp-key" class="h-10 px-3 rounded border border-light-outline-variant font-mono text-mono-md">
+                      <option value="greeting_private">greeting_private</option>
+                      <option value="greeting_group">greeting_group</option>
+                      <option value="welcome_default">welcome_default</option>
+                      <option value="help_header">help_header</option>
+                      <option value="maintenance">maintenance</option>
+                      <option value="unregistered">unregistered</option>
+                      <option value="expired">expired</option>
+                      <option value="Pesan Gagal Umum">Pesan Gagal Umum</option>
+                    </select>
+                  </div>
+                  <div class="flex flex-col gap-1.5">
+                    <label for="resp-text" class="font-label text-label-lg">Isi Teks</label>
+                    <textarea id="resp-text" rows="4" class="w-full p-3 rounded border border-light-outline-variant font-body text-body-md"></textarea>
+                  </div>
+                  <div class="flex flex-wrap gap-2">
+                    <button type="button" id="btn-resp-save" class="gd-btn gd-btn-primary">Simpan</button>
+                    <button type="button" id="btn-resp-preview" class="gd-btn gd-btn-secondary">Pratinjau</button>
+                    <button type="button" id="btn-resp-reset" class="gd-btn um-btn-danger">Reset default</button>
+                  </div>
+                  <pre id="resp-preview-box" class="p-4 rounded-lg bg-light-inverse-surface text-light-inverse-on-surface font-mono text-mono-md whitespace-pre-wrap overflow-x-auto">Pratinjau template tampil di sini.</pre>
+                </article>
+              </div>
+
+              <div data-set-resp-panel="learning" hidden class="grid grid-cols-1 lg:grid-cols-2 gap-4 items-start">
+                <article class="bg-light-surface-container-lowest border border-light-outline-variant rounded-xl p-5 flex flex-col gap-4">
+                  <div class="flex flex-wrap items-center justify-between gap-2">
+                    <h2 class="font-headline text-light-on-surface">Pembelajaran Gaya Bahasa</h2>
+                    <button type="button" id="btn-learn-export" class="gd-btn gd-btn-secondary um-btn-sm">Unduh Data</button>
+                  </div>
+                  <div id="learning-status-kv" class="grid grid-cols-1 sm:grid-cols-2 gap-3"></div>
+                  <div class="flex flex-col gap-2">
+                    <span class="font-label text-label-sm text-light-on-surface-variant">Level adaptasi</span>
+                    <div class="flex flex-wrap gap-2">
+                      <button type="button" data-adapt="rendah" class="gd-btn gd-btn-secondary um-btn-sm">Rendah</button>
+                      <button type="button" data-adapt="sedang" class="gd-btn gd-btn-secondary um-btn-sm">Sedang</button>
+                      <button type="button" data-adapt="tinggi" class="gd-btn gd-btn-secondary um-btn-sm">Tinggi</button>
+                    </div>
+                  </div>
+                </article>
+
+                <article class="bg-light-surface-container-lowest border border-light-outline-variant rounded-xl p-5 flex flex-col gap-4">
+                  <h2 class="font-headline text-light-on-surface">Inspeksi &amp; Reset Data Belajar</h2>
+                  <label class="um-field"><span>Nomor WA anggota</span><input id="learn-target" placeholder="6281234567890" class="um-input" /></label>
+                  <label class="um-field"><span>Atau pilih grup</span><select class="group-picker-fill um-input" data-fill-target="#learn-target"></select></label>
+                  <div class="flex flex-wrap gap-2">
+                    <button type="button" id="btn-learn-user" class="gd-btn gd-btn-primary um-btn-sm">Cek User</button>
+                    <button type="button" id="btn-learn-group" class="gd-btn gd-btn-secondary um-btn-sm">Cek Grup</button>
+                    <button type="button" id="btn-learn-reset" class="gd-btn gd-btn-secondary um-btn-sm">Reset Target</button>
+                    <button type="button" id="btn-learn-reset-all" class="gd-btn um-btn-danger um-btn-sm">Reset Semua</button>
+                  </div>
+                  <pre id="learn-output" class="p-4 rounded-lg bg-light-inverse-surface text-light-inverse-on-surface font-mono text-mono-md overflow-x-auto max-h-60">Masukkan target untuk memeriksa profil adaptasi.</pre>
+                </article>
+              </div>
+            </div>
+
+            <!-- Sub-tab: Keamanan (Anti-Ban + Panggilan & Humanisasi) -->
+            <div class="subtab-pane flex flex-col gap-4" data-pane="settings:antiban" hidden>
+              <div class="gd-tabs">
+                <div class="gd-segmented" role="tablist" aria-label="Keamanan & Pengiriman">
+                  <button type="button" role="tab" class="gd-seg-btn is-active" aria-selected="true" data-set-sec-tab="antiban">Anti-Ban</button>
+                  <button type="button" role="tab" class="gd-seg-btn" aria-selected="false" data-set-sec-tab="humanize">Panggilan &amp; Humanisasi</button>
+                </div>
+              </div>
+
+              <div data-set-sec-panel="antiban" class="flex flex-col gap-4">
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-4 items-start">
+                  <article class="bg-light-surface-container-lowest border border-light-outline-variant rounded-xl p-5 flex flex-col gap-4">
+                    <div class="flex flex-wrap items-center justify-between gap-3">
+                      <h2 class="font-headline text-light-on-surface">Status Anti-Ban &amp; Safe Mode</h2>
+                      <div class="flex gap-2">
+                        <button type="button" id="btn-ab-on" class="gd-btn gd-btn-primary um-btn-sm">ON</button>
+                        <button type="button" id="btn-ab-off" class="gd-btn um-btn-danger um-btn-sm">OFF</button>
+                      </div>
+                    </div>
+                    <div id="antiban-kv" class="grid grid-cols-1 sm:grid-cols-2 gap-3"></div>
+                    <div class="flex flex-wrap gap-2 pt-1">
+                      <button type="button" id="btn-safe-on" class="gd-btn gd-btn-secondary um-btn-sm">Safe Mode ON</button>
+                      <button type="button" id="btn-safe-off" class="gd-btn gd-btn-secondary um-btn-sm">Safe Mode OFF</button>
+                    </div>
+                  </article>
+
+                  <article class="bg-light-surface-container-lowest border border-light-outline-variant rounded-xl p-5 flex flex-col gap-4">
+                    <h2 class="font-headline text-light-on-surface">Jeda Pengiriman &amp; Batas Kecepatan</h2>
+                    <form id="form-delay" class="grid grid-cols-1 sm:grid-cols-3 gap-3 items-end">
+                      <label class="um-field"><span>Jeda min (ms)</span><input name="minMs" id="ab-min-ms" type="number" min="200" value="1500" required class="um-input font-mono" /></label>
+                      <label class="um-field"><span>Jeda maks (ms)</span><input name="maxMs" id="ab-max-ms" type="number" min="500" value="3000" required class="um-input font-mono" /></label>
+                      <button type="submit" class="gd-btn gd-btn-primary">Set delay</button>
+                    </form>
+                    <form id="form-ratelimit" class="grid grid-cols-1 sm:grid-cols-2 gap-3 items-end">
+                      <label class="um-field"><span>Batas pesan / menit</span><input name="rate" id="ab-rate" type="number" min="1" value="20" required class="um-input font-mono" /></label>
+                      <button type="submit" class="gd-btn gd-btn-primary">Set limit</button>
+                    </form>
+                  </article>
+                </div>
+
+                <article class="bg-light-surface-container-lowest border border-light-outline-variant rounded-xl p-5 flex flex-col gap-4">
+                  <div class="flex flex-wrap items-center justify-between gap-3">
+                    <h2 class="font-headline text-light-on-surface">Antrean Pesan Keluar</h2>
+                    <div class="flex flex-wrap gap-2">
+                      <button type="button" id="btn-q-refresh" class="gd-btn gd-btn-secondary um-btn-sm">Segarkan</button>
+                      <button type="button" id="btn-q-pause" class="gd-btn gd-btn-secondary um-btn-sm">Jeda</button>
+                      <button type="button" id="btn-q-resume" class="gd-btn gd-btn-primary um-btn-sm">Lanjutkan</button>
+                      <button type="button" id="btn-q-clear" class="gd-btn um-btn-danger um-btn-sm">Bersihkan</button>
+                    </div>
+                  </div>
+                  <div id="queue-output" class="flex flex-col gap-3">
+                    <div class="um-empty">Memuat status antrean...</div>
+                  </div>
+                </article>
+              </div>
+
+              <div data-set-sec-panel="humanize" hidden class="flex flex-col gap-4">
+                <article class="pb-panel p-5 flex flex-col gap-4">
+                  <div class="flex flex-col gap-1">
+                    <div class="flex items-center gap-2 flex-wrap">
+                      <h2 class="font-headline text-light-on-surface">Tolak Panggilan Otomatis (Anti-Call)</h2>
+                      <span class="pb-badge-unimplemented">Belum ada dibot</span>
+                    </div>
+                    <p class="font-body text-body-md text-light-on-surface-variant">Tentukan tindakan bot ketika seseorang menelepon nomor WhatsApp bot.</p>
+                  </div>
+                  <div class="pb-radio-grid cols-5" data-radio-group="anticall">
+                    <button type="button" class="pb-radio-card is-selected"><span class="pb-radio-card-title">Mati</span><span class="pb-radio-card-desc">Biarkan panggilan masuk normal.</span></button>
+                    <button type="button" class="pb-radio-card"><span class="pb-radio-card-title">Tolak</span><span class="pb-radio-card-desc">Tolak panggilan secara diam-diam.</span></button>
+                    <button type="button" class="pb-radio-card"><span class="pb-radio-card-title">Tolak + Pesan</span><span class="pb-radio-card-desc">Tolak lalu kirim pemberitahuan.</span></button>
+                    <button type="button" class="pb-radio-card"><span class="pb-radio-card-title">Tolak + Blokir</span><span class="pb-radio-card-desc">Tolak dan langsung blokir.</span></button>
+                    <button type="button" class="pb-radio-card"><span class="pb-radio-card-title">Lengkap</span><span class="pb-radio-card-desc">Tolak, pesan, lalu blokir.</span></button>
+                  </div>
+                </article>
+
+                <article class="pb-panel p-5 flex flex-col gap-4">
+                  <div class="flex flex-col gap-1">
+                    <div class="flex items-center gap-2 flex-wrap">
+                      <h2 class="font-headline text-light-on-surface">Salah Ketik Manusiawi</h2>
+                      <span class="pb-badge-unimplemented">Belum ada dibot</span>
+                    </div>
+                    <p class="font-body text-body-md text-light-on-surface-variant">Simulasi jeda ketikan dan koreksi ringan agar respons lebih natural.</p>
+                  </div>
+                  <div class="pb-radio-grid cols-4" data-radio-group="typo">
+                    <button type="button" class="pb-radio-card is-selected"><span class="pb-radio-card-title">Mati</span><span class="pb-radio-card-desc">Kirim teks persis tanpa typo.</span></button>
+                    <button type="button" class="pb-radio-card"><span class="pb-radio-card-title">Jarang</span><span class="pb-radio-card-desc">Sesekali pada balasan panjang.</span></button>
+                    <button type="button" class="pb-radio-card"><span class="pb-radio-card-title">Sedang</span><span class="pb-radio-card-desc">Seimbang untuk gaya santai.</span></button>
+                    <button type="button" class="pb-radio-card"><span class="pb-radio-card-title">Sering</span><span class="pb-radio-card-desc">Lebih sering meniru ketikan manual.</span></button>
+                  </div>
+                </article>
+              </div>
+            </div>
+
+            <!-- Sub-tab: Jadwal & Notifikasi (Notifikasi & Mute + Jam Operasional) -->
+            <div class="subtab-pane flex flex-col gap-4" data-pane="settings:notifications" hidden>
+              <div class="gd-tabs">
+                <div class="gd-segmented" role="tablist" aria-label="Jadwal & Notifikasi">
+                  <button type="button" role="tab" class="gd-seg-btn is-active" aria-selected="true" data-set-notif-tab="notif">Notifikasi &amp; Mute</button>
+                  <button type="button" role="tab" class="gd-seg-btn" aria-selected="false" data-set-notif-tab="hours">Jam Operasional</button>
+                </div>
+              </div>
+
+              <div data-set-notif-panel="notif" class="grid grid-cols-1 lg:grid-cols-2 gap-4 items-start">
+                <article class="bg-light-surface-container-lowest border border-light-outline-variant rounded-xl p-5 flex flex-col gap-4">
+                  <h2 class="font-headline text-light-on-surface">Forward Chat &amp; Alert</h2>
+                  <div id="notif-status-kv" class="grid grid-cols-1 sm:grid-cols-2 gap-3"></div>
+                  <div class="flex flex-col gap-2">
+                    <span class="font-label text-label-sm text-light-on-surface-variant">Mode forward</span>
+                    <div class="flex flex-wrap gap-2">
+                      <button type="button" data-forward="off" class="gd-btn gd-btn-secondary um-btn-sm">off</button>
+                      <button type="button" data-forward="private" class="gd-btn gd-btn-secondary um-btn-sm">private</button>
+                      <button type="button" data-forward="group" class="gd-btn gd-btn-secondary um-btn-sm">group</button>
+                      <button type="button" data-forward="all" class="gd-btn gd-btn-secondary um-btn-sm">all</button>
+                    </div>
+                  </div>
+                  <div id="notif-toggles" class="flex flex-col gap-2.5"></div>
+                </article>
+
+                <div class="flex flex-col gap-4">
+                  <article class="bg-light-surface-container-lowest border border-light-outline-variant rounded-xl p-5 flex flex-col gap-4">
+                    <h2 class="font-headline text-light-on-surface">Mode Senyap (Mute)</h2>
+                    <form id="form-mute" class="flex flex-wrap items-end gap-2">
+                      <label class="um-field"><span>Durasi (menit)</span><input id="mute-minutes" type="number" min="0" value="30" required class="um-input w-28 font-mono" /></label>
+                      <button type="submit" class="gd-btn gd-btn-secondary">Mute</button>
+                      <button type="button" id="btn-unmute" class="gd-btn gd-btn-secondary">Unmute</button>
+                    </form>
+                  </article>
+
+                  <article class="bg-light-surface-container-lowest border border-light-outline-variant rounded-xl p-5 flex flex-col gap-4">
+                    <h2 class="font-headline text-light-on-surface">Kata Kunci Pemicu Alert</h2>
+                    <form id="form-add-keyword" class="flex gap-2">
+                      <input id="kw-input" placeholder="urgent / order" required class="um-input flex-1" />
+                      <button type="submit" class="gd-btn gd-btn-primary">Tambah</button>
+                    </form>
+                    <div id="keywords-list" class="flex flex-wrap gap-2"></div>
+                  </article>
+
+                  <article class="bg-light-surface-container-lowest border border-light-outline-variant rounded-xl p-5 flex flex-col gap-4">
+                    <h2 class="font-headline text-light-on-surface">Nomor Prioritas (VIP)</h2>
+                    <form id="form-add-vip" class="flex gap-2">
+                      <input id="vip-input" placeholder="6281234567890" required class="um-input flex-1" />
+                      <button type="submit" class="gd-btn gd-btn-primary">Tambah</button>
+                    </form>
+                    <div id="vip-list" class="flex flex-wrap gap-2"></div>
+                  </article>
+                </div>
+              </div>
+
+              <div data-set-notif-panel="hours" data-pane="settings:hours" hidden>
+                <article class="bg-light-surface-container-lowest border border-light-outline-variant rounded-xl p-5 flex flex-col gap-4">
+                  <div class="flex flex-wrap items-start justify-between gap-3">
+                    <div class="flex flex-col gap-1">
+                      <div class="flex items-center gap-2 flex-wrap">
+                        <h2 class="font-headline text-light-on-surface">Jam Operasional</h2>
+                        <span data-need-backend class="pb-badge-unimplemented">Belum ada dibot</span>
+                      </div>
+                      <p class="font-body text-body-md text-light-on-surface-variant">Atur kapan bot aktif membalas. Di luar jam ini bot bisa diam atau mengirim pesan otomatis.</p>
+                    </div>
+                    <button type="button" role="switch" aria-checked="false" id="oh-enabled" aria-label="Aktifkan jam operasional" class="setting-switch"><i></i></button>
+                  </div>
+                  <p data-note hidden class="p-2.5 rounded-md bg-light-warning-container text-light-on-warning-container font-body text-[12px]"></p>
+                  <div class="flex flex-col gap-1.5">
+                    <span class="set-field-label">Hari aktif</span>
+                    <div class="flex flex-wrap gap-1.5" role="group" aria-label="Hari aktif">
+                      <button type="button" data-oh-day="1" aria-pressed="false" class="h-8 w-11 rounded-full border border-light-outline-variant font-label text-[12px]">Sen</button>
+                      <button type="button" data-oh-day="2" aria-pressed="false" class="h-8 w-11 rounded-full border border-light-outline-variant font-label text-[12px]">Sel</button>
+                      <button type="button" data-oh-day="3" aria-pressed="false" class="h-8 w-11 rounded-full border border-light-outline-variant font-label text-[12px]">Rab</button>
+                      <button type="button" data-oh-day="4" aria-pressed="false" class="h-8 w-11 rounded-full border border-light-outline-variant font-label text-[12px]">Kam</button>
+                      <button type="button" data-oh-day="5" aria-pressed="false" class="h-8 w-11 rounded-full border border-light-outline-variant font-label text-[12px]">Jum</button>
+                      <button type="button" data-oh-day="6" aria-pressed="false" class="h-8 w-11 rounded-full border border-light-outline-variant font-label text-[12px]">Sab</button>
+                      <button type="button" data-oh-day="7" aria-pressed="false" class="h-8 w-11 rounded-full border border-light-outline-variant font-label text-[12px]">Min</button>
+                    </div>
+                  </div>
+                  <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+                    <label class="um-field" for="oh-start"><span>Jam mulai</span><input id="oh-start" type="time" value="08:00" class="um-input" /></label>
+                    <label class="um-field" for="oh-end"><span>Jam selesai</span><input id="oh-end" type="time" value="17:00" class="um-input" /></label>
+                    <label class="um-field" for="oh-tz"><span>Zona waktu</span><select id="oh-tz" class="um-input"><option value="Asia/Jakarta">WIB (Jakarta)</option><option value="Asia/Makassar">WITA (Makassar)</option><option value="Asia/Jayapura">WIT (Jayapura)</option></select></label>
+                    <label class="um-field" for="oh-outside"><span>Di luar jam</span><select id="oh-outside" class="um-input"><option value="away">Kirim pesan otomatis</option><option value="silent">Diam (tidak membalas)</option></select></label>
+                  </div>
+                  <label id="oh-away-wrap" class="um-field" for="oh-away">
+                    <span>Pesan otomatis di luar jam</span>
+                    <textarea id="oh-away" rows="3" placeholder="Halo! Bot sedang di luar jam operasional. Kami balas di jam kerja ya." class="um-textarea"></textarea>
+                  </label>
+                  <div><button type="button" id="oh-save" class="gd-btn gd-btn-primary">Simpan jam operasional</button></div>
+                </article>
+              </div>
+            </div>
+          </section>

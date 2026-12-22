@@ -1,0 +1,7 @@
+node_modules/
+dist/
+reports/*
+!reports/benchmark-vite.json
+!reports/benchmark-gzip.json
+!reports/visual.json
+.runtime/

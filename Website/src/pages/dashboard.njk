@@ -1,0 +1,538 @@
+---
+layout: "base.njk"
+permalink: "dashboard.html"
+bundle: "dashboard"
+title: "Workspace — Pibot"
+description: "Pibot Cloud — Workspace Otomasi & Moderasi WhatsApp Multi-Sesi."
+bodyClass: "bg-light-surface text-light-on-surface font-body antialiased"
+---
+    <div id="dashboard-entry">
+      <div class="skeleton-dashboard" aria-hidden="true">
+        <aside class="skeleton-sidebar">
+          <div class="skeleton-brand"><span class="skeleton-brand-mark skeleton-block"></span><span class="skeleton-block skeleton-brand-line"></span></div>
+          <div class="skeleton-side-label"><span class="skeleton-block"></span></div>
+          <div class="skeleton-nav skeleton-nav-shortcuts">
+            <div><i></i><span class="skeleton-block skeleton-nav-line"></span></div>
+            <div><i></i><span class="skeleton-block skeleton-nav-line"></span></div>
+            <div><i></i><span class="skeleton-block skeleton-nav-line"></span></div>
+          </div>
+          <div class="skeleton-bot-switch"><span class="skeleton-avatar"></span><span class="skeleton-line"></span></div>
+          <div class="skeleton-nav">
+            <div class="is-current"><i></i><span class="skeleton-block skeleton-nav-line"></span></div>
+            <div><i></i><span class="skeleton-block skeleton-nav-line"></span></div>
+            <div><i></i><span class="skeleton-block skeleton-nav-line"></span></div>
+            <div><i></i><span class="skeleton-block skeleton-nav-line"></span></div>
+            <div><i></i><span class="skeleton-block skeleton-nav-line"></span></div>
+            <div><i></i><span class="skeleton-block skeleton-nav-line"></span></div>
+            <div><i></i><span class="skeleton-block skeleton-nav-line"></span></div>
+            <div><i></i><span class="skeleton-block skeleton-nav-line"></span></div>
+          </div>
+          <div class="skeleton-side-label"><span class="skeleton-block"></span></div>
+          <div class="skeleton-nav">
+            <div><i></i><span class="skeleton-block skeleton-nav-line"></span></div>
+            <div><i></i><span class="skeleton-block skeleton-nav-line"></span></div>
+          </div>
+          <div class="skeleton-side-footer"><span class="skeleton-avatar"></span><span class="skeleton-line"></span></div>
+        </aside>
+        <div class="skeleton-workspace">
+          <div class="skeleton-topbar">
+            <span class="skeleton-top-device"><i></i><b class="skeleton-line"></b></span>
+            <span class="skeleton-top-tools"><b class="skeleton-line"></b><i></i><i></i></span>
+          </div>
+          <div class="skeleton-content">
+            <div class="skeleton-page-title"><span class="skeleton-block skeleton-heading"></span><span class="skeleton-block skeleton-subtitle"></span></div>
+            <div class="skeleton-quick">
+              <div><span class="skeleton-block skeleton-heading"></span><span class="skeleton-block skeleton-subtitle"></span></div>
+              <div class="skeleton-quick-actions"><i></i><i></i><i></i></div>
+            </div>
+            <div class="skeleton-kpis">
+              <div><span class="skeleton-block skeleton-kpi-label"></span><i class="skeleton-block"></i><small class="skeleton-block"></small></div>
+              <div><span class="skeleton-block skeleton-kpi-label"></span><i class="skeleton-block"></i><small class="skeleton-block"></small></div>
+              <div><span class="skeleton-block skeleton-kpi-label"></span><i class="skeleton-block"></i><small class="skeleton-block"></small></div>
+              <div><span class="skeleton-block skeleton-kpi-label"></span><i class="skeleton-block"></i><small class="skeleton-block"></small></div>
+            </div>
+            <div class="skeleton-panels">
+              <div class="skeleton-panel skeleton-chart">
+                <span class="skeleton-block skeleton-heading"></span>
+                <span class="skeleton-block skeleton-subtitle"></span>
+                <div class="skeleton-plot">
+                  <svg viewBox="0 0 500 130" preserveAspectRatio="none">
+                    <path d="M0 104 C45 100 60 66 100 74 S162 96 200 60 S257 72 300 51 S355 70 400 37 S455 49 500 22" fill="none" stroke="currentColor" stroke-width="3"/>
+                    <path d="M0 118 C55 113 70 100 110 106 S170 101 205 94 S260 102 310 84 S370 94 410 75 S462 82 500 64" fill="none" stroke="currentColor" stroke-width="2" stroke-dasharray="6 6"/>
+                  </svg>
+                </div>
+                <span class="skeleton-block skeleton-subtitle"></span>
+              </div>
+              <div class="skeleton-panel skeleton-status">
+                <span class="skeleton-block skeleton-heading"></span>
+                <span class="skeleton-block skeleton-subtitle"></span>
+                <div class="skeleton-status-row"></div><div class="skeleton-status-row"></div><div class="skeleton-status-row"></div>
+              </div>
+            </div>
+            <div class="skeleton-bottom-panels">
+              <div class="skeleton-panel"><span class="skeleton-block skeleton-heading"></span><span class="skeleton-block skeleton-subtitle"></span></div>
+              <div class="skeleton-panel"><span class="skeleton-block skeleton-heading"></span><span class="skeleton-block skeleton-subtitle"></span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <p class="skeleton-live-status" role="status">
+        <span class="skeleton-status-checking">Memeriksa sesi…</span>
+        <span class="skeleton-status-loading">Memuat dashboard…</span>
+      </p>
+      <main class="entry-guest">
+        <div class="entry-guest-card">
+          <span class="entry-guest-brand">Pibot.id</span>
+          <h1>Mulai gunakan dashboard Pibot</h1>
+          <p>Buat akun untuk mengelola bot dan melihat aktivitas Anda.</p>
+          <div class="entry-actions">
+            <a href="daftar.html">Daftar akun</a>
+            <a href="login.html">Sudah punya akun? Masuk</a>
+          </div>
+        </div>
+      </main>
+      <main class="entry-error">
+        <span class="entry-guest-brand">Pibot.id</span>
+        <h1 id="entry-error-title">Dashboard belum dapat dimuat</h1>
+        <p id="entry-error-message">Periksa koneksi Anda, lalu coba lagi.</p>
+        <button type="button" onclick="location.reload()">Coba lagi</button>
+      </main>
+    </div>
+    <noscript><style>html[data-dashboard-entry] #dashboard-entry .entry-guest { display:grid !important; } html[data-dashboard-entry] #dashboard-entry .skeleton-live-status { display:none !important; }</style></noscript>
+    <div id="dashboard-loading" class="is-loading" role="status" aria-live="polite">
+      <span class="dashboard-loading-spinner" aria-hidden="true"></span>
+      <span>Memuat…</span>
+    </div>
+    <noscript><style>#dashboard-loading { display: none !important; }</style></noscript>
+    <a href="#dashboard-content" class="skip-link">Lewati ke konten utama</a>
+    <div class="dashboard-layout min-h-screen flex flex-col lg:grid lg:grid-cols-[252px_minmax(0,1fr)] bg-light-surface">
+      <div id="pb-mobile-nav-backdrop" class="pb-mobile-nav-backdrop lg:hidden" hidden aria-hidden="true"></div>
+
+      <!-- ============ SIDEBAR ============ -->
+      <aside id="pb-sidebar" aria-label="Navigasi utama" class="pb-sidebar bg-light-primary text-light-on-primary flex flex-col lg:h-screen lg:sticky lg:top-0 shrink-0">
+        <div class="pb-sidebar-brand justify-between">
+          <a href="index.html" class="pb-brand-link" aria-label="Pibot.id, beranda">
+            <span class="pb-brand-mark" aria-hidden="true">
+              <img src="logos/logo.svg" alt="" width="38" height="38" />
+            </span>
+            <span class="pb-brand-wordmark">Pibot<span>.id</span></span>
+          </a>
+          <button type="button" id="btn-mobile-nav-close" aria-label="Tutup menu" class="lg:hidden inline-flex items-center justify-center w-9 h-9 rounded-lg text-white/85 hover:text-white hover:bg-white/10 transition-colors">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">close</span>
+          </button>
+        </div>
+
+        <div class="flex-1 p-3 overflow-y-auto">
+          <div class="block">
+            <span class="pb-nav-label is-first">Workspace</span>
+          </div>
+          <nav class="flex flex-col gap-1 dashboard-nav-main" id="sidebar-nav">
+            <a href="#bots" data-section-link="bots" class="nav-item flex items-center gap-2.5 whitespace-nowrap">
+              <span class="material-symbols-outlined" aria-hidden="true">grid_view</span>
+              <span>Bot Saya</span>
+            </a>
+            <button type="button" id="btn-open-guide-drawer" class="nav-item flex items-center gap-2.5 whitespace-nowrap text-left">
+              <span class="material-symbols-outlined" aria-hidden="true">menu_book</span>
+              <span>Panduan</span>
+            </button>
+
+            <div id="sidebar-bot-group" hidden class="flex flex-col gap-1">
+              <button type="button" id="pb-side-switcher-btn" class="pb-side-switcher flex" aria-label="Ganti bot aktif">
+                <span id="pb-side-switcher-avatar" class="pb-side-switcher-avatar">P</span>
+                <span class="pb-side-switcher-info">
+                  <span id="pb-side-switcher-name" class="pb-side-switcher-name">Pilih Bot</span>
+                  <span id="pb-side-switcher-meta" class="pb-side-switcher-meta"><i></i><span>Offline</span></span>
+                </span>
+                <span class="material-symbols-outlined text-[16px] text-light-on-surface-variant shrink-0" aria-hidden="true">unfold_more</span>
+              </button>
+              <a href="#home" data-section-link="home" class="nav-item flex items-center gap-2.5 whitespace-nowrap">
+                <span class="material-symbols-outlined" aria-hidden="true">space_dashboard</span>
+                <span>Ringkasan</span>
+              </a>
+              <a href="#channels:wa" data-goto="channels:wa" class="nav-item flex items-center gap-2.5 whitespace-nowrap">
+                <span class="material-symbols-outlined" aria-hidden="true">qr_code_2</span>
+                <span>Koneksi WA</span>
+              </a>
+              <a href="#community" data-section-link="community" class="nav-item flex items-center gap-2.5 whitespace-nowrap">
+                <span class="material-symbols-outlined" aria-hidden="true">groups</span>
+                <span>Grup &amp; Member</span>
+              </a>
+              <a href="#messaging:direct" data-goto="messaging:direct" class="nav-item flex items-center gap-2.5 whitespace-nowrap">
+                <span class="material-symbols-outlined" aria-hidden="true">campaign</span>
+                <span>Pesan &amp; Siaran</span>
+              </a>
+              <a href="#settings:features" data-goto="settings:features" class="nav-item flex items-center gap-2.5 whitespace-nowrap">
+                <span class="material-symbols-outlined" aria-hidden="true">tune</span>
+                <span>Fitur &amp; Pengaturan</span>
+              </a>
+              <a href="#billing:stats" data-goto="billing:stats" class="nav-item flex items-center gap-2.5 whitespace-nowrap">
+                <span class="material-symbols-outlined" aria-hidden="true">bar_chart</span>
+                <span>Statistik</span>
+              </a>
+              <a href="#billing:paket" data-goto="billing:paket" class="nav-item flex items-center gap-2.5 whitespace-nowrap">
+                <span class="material-symbols-outlined" aria-hidden="true">storefront</span>
+                <span>Paket &amp; Tagihan</span>
+              </a>
+              <a href="#logs" data-section-link="logs" hidden class="nav-item flex items-center gap-2.5 whitespace-nowrap">
+                <span class="material-symbols-outlined" aria-hidden="true">receipt_long</span>
+                <span>Aktivitas &amp; Log</span>
+              </a>
+              <a href="#settings:responses" data-goto="settings:responses" hidden class="nav-item flex items-center gap-2.5 whitespace-nowrap">
+                <span class="material-symbols-outlined" aria-hidden="true">tune</span>
+                <span>Pengaturan Bot</span>
+              </a>
+            </div>
+
+            <div class="block">
+              <span class="pb-nav-label">Akun</span>
+            </div>
+            <a href="#account" data-section-link="account" class="nav-item flex items-center gap-2.5 whitespace-nowrap">
+              <span class="material-symbols-outlined" aria-hidden="true">manage_accounts</span>
+              <span>Profil</span>
+            </a>
+            <a href="#channels:personal" data-goto="channels:personal" class="nav-item flex items-center gap-2.5 whitespace-nowrap">
+              <span class="material-symbols-outlined" aria-hidden="true">hub</span>
+              <span>Kanal Pengelola</span>
+            </a>
+            <a href="#workspace" data-section-link="workspace" hidden class="nav-item flex items-center gap-2.5 whitespace-nowrap">
+              <span class="material-symbols-outlined" aria-hidden="true">workspaces</span>
+              <span>Pengaturan Workspace</span>
+            </a>
+            <a href="#api" data-section-link="api" hidden class="nav-item flex items-center gap-2.5 whitespace-nowrap">
+              <span class="material-symbols-outlined" aria-hidden="true">webhook</span>
+              <span>API &amp; Webhook</span>
+            </a>
+          </nav>
+        </div>
+
+        <div class="pb-sidebar-footer flex flex-col gap-1.5">
+          <div class="pb-user-card">
+            <span id="user-avatar-letter" class="w-8 h-8 rounded-full bg-light-mint-container text-light-on-mint-container grid place-items-center font-label text-label-sm font-bold shrink-0">A</span>
+            <div class="min-w-0 flex-1">
+              <strong id="user-display-name" class="block font-label text-[13.5px] font-semibold text-white truncate">Memuat...</strong>
+              <small id="user-display-role" class="block font-body text-[12px] text-[#C4F2D3] truncate">Pemilik Workspace</small>
+            </div>
+          </div>
+          <button type="button" data-logout class="pb-logout-btn">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">logout</span>
+            <span>Keluar</span>
+          </button>
+        </div>
+      </aside>
+
+      <!-- ============ MAIN WORKSPACE ============ -->
+      <main id="dashboard-content" class="min-w-0 flex flex-col min-h-screen">
+
+        <!-- Sticky Topbar -->
+        <header class="pb-topbar sticky top-0 z-20 px-3.5 sm:px-5 lg:px-8 flex items-center justify-between gap-2">
+          <div class="flex items-center gap-2 min-w-0 flex-1">
+            <button type="button" id="btn-mobile-nav-open" aria-label="Buka menu navigasi" aria-expanded="false" aria-controls="pb-sidebar" class="lg:hidden pb-topbar-btn inline-flex items-center justify-center w-[38px] border shrink-0">
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">menu</span>
+            </button>
+            <button type="button" id="btn-sidebar-toggle" aria-label="Buka atau tutup sidebar" title="Tutup/buka sidebar" class="hidden lg:inline-flex lg:absolute lg:left-0 lg:top-1/2 lg:-translate-x-1/2 lg:-translate-y-1/2 lg:z-30 items-center justify-center w-6 h-6 rounded-full bg-light-surface-container-lowest border border-light-outline-variant shadow-sm text-light-on-surface-variant hover:text-light-primary hover:border-light-primary/50 hover:bg-light-surface-container-low transition-all shrink-0">
+              <span class="material-symbols-outlined text-[14px] leading-none" aria-hidden="true">dock_to_left</span>
+            </button>
+            <div id="workspace-picker" hidden class="ws-picker relative inline-flex items-center min-w-0">
+              <select id="active-session-select" aria-label="Pilih perangkat WhatsApp" class="sr-only" tabindex="-1">
+                <option value="">Belum ada nomor WA</option>
+              </select>
+              <button
+                type="button"
+                id="ws-picker-trigger"
+                aria-haspopup="listbox"
+                aria-expanded="false"
+                class="ws-picker-trigger inline-flex items-center gap-1.5 sm:gap-2 px-2.5 sm:px-3 bg-light-surface-container-lowest border border-light-outline-variant hover:bg-light-surface-container-low hover:border-light-primary/50 shadow-sm transition-all duration-150 cursor-pointer min-w-0"
+              >
+                <span class="material-symbols-outlined text-[17px] leading-none text-light-primary shrink-0" aria-hidden="true">smartphone</span>
+                <span id="ws-picker-label" class="font-label text-[13px] font-semibold text-light-on-surface max-w-[130px] sm:max-w-[230px] truncate">Belum ada nomor WA</span>
+                <span class="ws-picker-chevron material-symbols-outlined text-[18px] leading-none text-light-on-surface-variant transition-transform duration-150 shrink-0" aria-hidden="true">expand_more</span>
+              </button>
+
+              <div id="ws-picker-menu" role="listbox" aria-label="Daftar perangkat WhatsApp" class="ws-picker-menu" hidden>
+                <div class="ws-picker-head">
+                  <span>Perangkat WhatsApp</span>
+                  <span id="ws-picker-count" class="ws-picker-count">0</span>
+                </div>
+                <div id="ws-picker-list" class="ws-picker-list"></div>
+                <div class="ws-picker-foot">
+                  <button type="button" id="ws-picker-add" class="ws-picker-add-btn">
+                    <span class="material-symbols-outlined text-[16px]" aria-hidden="true">add_circle</span>
+                    <span>Tambah Bot Baru</span>
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <span id="session-status-badge" hidden class="badge badge-muted hidden sm:inline-flex"><i class="badge-dot"></i> Offline</span>
+            <span id="bridge-status-badge" class="badge badge-muted hidden md:inline-flex"><i class="badge-dot"></i> Menghubungkan...</span>
+          </div>
+
+          <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
+            <button type="button" id="btn-quick-search" aria-label="Cari menu atau grup" class="pb-topbar-btn inline-flex items-center justify-center sm:justify-start gap-2 w-[38px] sm:w-auto sm:px-3 border transition-colors">
+              <span class="material-symbols-outlined text-[17px]" aria-hidden="true">search</span>
+              <span class="hidden sm:inline font-body text-[13px]">Cari menu, grup, aksi...</span>
+              <kbd class="hidden md:inline-flex bg-white border border-light-outline-variant font-mono text-light-on-surface-variant">Ctrl K</kbd>
+            </button>
+
+            <button type="button" id="btn-theme-toggle" aria-label="Ganti tema gelap atau terang" title="Ganti tema" class="pb-topbar-btn inline-flex items-center justify-center w-[38px] border shrink-0">
+              <span id="theme-toggle-icon" class="material-symbols-outlined text-[18px]" aria-hidden="true">dark_mode</span>
+            </button>
+
+            <button type="button" id="btn-topbar-notif" aria-label="Notifikasi sistem" class="pb-topbar-btn relative inline-flex items-center justify-center w-[38px] border shrink-0">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">notifications</span>
+              <span id="topbar-notif-dot" hidden class="absolute top-2 right-2 w-2 h-2 rounded-full bg-light-primary" aria-hidden="true"></span>
+            </button>
+
+            <button type="button" id="btn-refresh-view" aria-label="Segarkan tampilan" class="pb-topbar-btn inline-flex items-center justify-center gap-1.5 w-[38px] sm:w-auto sm:px-3 border font-label text-[13px] shrink-0">
+              <span class="material-symbols-outlined text-[17px]" aria-hidden="true">refresh</span>
+              <span class="hidden sm:inline">Segarkan</span>
+            </button>
+          </div>
+        </header>
+
+        <!-- Workspace Content Container -->
+        <div class="flex-1 w-full max-w-[1220px] mx-auto px-4 lg:px-8 pt-6 lg:pt-7 pb-16 flex flex-col gap-5">
+
+          <!-- System Banners -->
+          <div id="owner-wa-banner" hidden class="p-4 bg-light-warning-container border border-light-warning/40 text-light-on-warning-container flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+            <div class="flex items-start gap-3">
+              <span class="material-symbols-outlined text-[20px] text-light-warning mt-0.5 shrink-0" aria-hidden="true">person_alert</span>
+              <div class="font-body text-body-md">
+                <strong class="block font-label text-label-lg text-light-on-warning-container">Lengkapi Pengaturan: Daftarkan Nomor WA Pemilik</strong>
+                <span>Daftarkan nomor WhatsApp pribadi Anda sebagai pengelola resmi sebelum menautkan atau menjalankan bot.</span>
+              </div>
+            </div>
+            <form id="form-banner-owner-wa" class="flex flex-wrap items-center gap-2 shrink-0">
+              <input id="banner-owner-wa-input" type="text" placeholder="6281234567890" required class="h-[38px] w-48 px-3 border border-light-warning/60 bg-white text-light-on-surface font-mono text-mono-md" />
+              <button type="submit" class="h-[38px] px-4 bg-light-primary text-light-on-primary font-label text-label-sm hover:bg-light-primary-container whitespace-nowrap">Simpan Nomor</button>
+            </form>
+          </div>
+
+          <div id="expired-banner" hidden class="p-3.5 bg-light-error-container border border-light-error/30 text-light-on-error-container flex flex-wrap items-center justify-between gap-3">
+            <div class="font-body text-body-md">
+              <strong>Masa Aktif Paket Berakhir:</strong> Perpanjang paket Anda untuk mengaktifkan kembali kontrol bot dan moderasi grup.
+            </div>
+            <button type="button" data-goto="billing:paket" class="h-8 px-3.5 bg-light-error text-light-on-error font-label text-label-sm hover:opacity-90">Perpanjang Paket</button>
+          </div>
+
+          <div id="bridge-offline-banner" hidden class="p-3.5 bg-light-warning-container border border-light-warning/40 text-light-on-warning-container flex flex-wrap items-center justify-between gap-3">
+            <div id="bridge-offline-text" class="font-body text-body-md font-medium">Layanan bot sedang terputus. Mencoba menyambung kembali...</div>
+            <button type="button" id="btn-retry-bridge" class="h-8 px-3 bg-white border border-light-warning/50 text-light-warning font-label text-label-sm hover:bg-light-surface-container-low">Cek Ulang</button>
+          </div>
+
+          <!-- Page Header -->
+          <section class="pb-page-header flex flex-col sm:flex-row sm:items-end justify-between gap-4 pb-1">
+            <div class="flex flex-col gap-1 min-w-0">
+              <h1 id="view-title" class="font-headline text-headline-lg text-light-on-surface">Ringkasan Bot</h1>
+              <p id="view-desc" class="font-body text-body-md text-light-on-surface-variant max-w-2xl">
+                Pantau status perangkat, kuota grup, dan aktivitas moderasi bot Anda secara langsung.
+              </p>
+            </div>
+            <div id="heading-cta" class="flex items-center gap-2 shrink-0 flex-wrap">
+              <button type="button" data-goto="billing:stats" class="gd-btn gd-btn-secondary">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+                <span>Ekspor laporan</span>
+              </button>
+              <button type="button" data-goto="messaging:broadcast" class="gd-btn gd-btn-primary">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 11 18-5v12L3 14v-3z"/><path d="M11.6 16.8a3 3 0 1 1-5.8-1.6"/></svg>
+                <span>Buat siaran</span>
+              </button>
+            </div>
+          </section>
+
+          <!-- Modular Lazy-Loaded Pages Host -->
+          <div id="workspace-host" class="contents">
+{% include "home.njk" %}
+</div>
+
+          <!-- ==================== SECTION 1: BERANDA ==================== -->
+          
+
+          <!-- ==================== SECTION 1B: SEMUA BOT ==================== -->
+          
+
+          <!-- ==================== SECTION 2: PERANGKAT & KANAL ==================== -->
+          
+
+          <!-- ==================== SECTION 3: GRUP & MEMBER ==================== -->
+          
+
+          <!-- ==================== SECTION 4: PESAN & SIARAN ==================== -->
+          
+
+          <!-- ==================== SECTION 5: PENGATURAN BOT ==================== -->
+          
+
+          <!-- ==================== SECTION 6: ANALITIK & PAKET ==================== -->
+          
+
+          <!-- ==================== SECTION 7: AKUN & PROFIL ==================== -->
+          
+
+          <!-- ==================== SECTION 8: LOG & ANTREAN ==================== -->
+          
+
+          <!-- ==================== SECTION 9: API & WEBHOOK ==================== -->
+          
+
+        </div>
+      </main>
+    </div>
+
+    <!-- Toast Notification -->
+    <div id="dashboard-toast" role="status" aria-live="polite" hidden class="fixed bottom-6 right-6 z-50 max-w-md px-4 py-3 rounded-md bg-light-inverse-surface text-light-inverse-on-surface font-label text-label-lg shadow-lg"></div>
+
+    <!-- Modal Detail / Notifications -->
+    <div id="info-modal" hidden class="fixed inset-0 z-50 bg-black/35 flex items-center justify-center p-4">
+      <div role="dialog" aria-modal="true" class="w-full max-w-xl max-h-[85vh] overflow-y-auto bg-light-surface-container-lowest border border-light-outline-variant rounded-xl p-5 flex flex-col gap-4">
+        <div class="flex items-center justify-between gap-3 border-b border-light-outline-variant pb-3">
+          <h3 id="info-modal-title" class="font-headline text-[16px] font-semibold text-light-on-surface">Detail</h3>
+          <button type="button" id="info-modal-close" class="gd-btn gd-btn-secondary um-btn-sm">Tutup</button>
+        </div>
+        <div id="info-modal-body" class="flex flex-col gap-3"></div>
+      </div>
+    </div>
+
+    <!-- New Bot Profile Modal -->
+    <div id="new-bot-modal" hidden class="fixed inset-0 z-50 bg-black/35 flex items-center justify-center p-4">
+      <div role="dialog" aria-modal="true" aria-labelledby="new-bot-modal-title" class="w-full max-w-md bg-light-surface-container-lowest border border-light-outline-variant rounded-xl p-5 flex flex-col gap-4">
+        <div class="flex items-start justify-between gap-3">
+          <div class="flex flex-col gap-0.5">
+            <h3 id="new-bot-modal-title" class="font-headline text-[16px] font-semibold text-light-on-surface">Buat Bot Baru</h3>
+            <p id="new-bot-modal-desc" class="font-body text-[12.5px] opacity-70">Tentukan nama profil bot pertama Anda. Paket Free langsung aktif.</p>
+          </div>
+          <button type="button" id="new-bot-modal-close" aria-label="Tutup" class="gd-icon-btn shrink-0">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+          </button>
+        </div>
+        <form id="form-new-bot" class="flex flex-col gap-4">
+          <label class="um-field" for="new-bot-name-input">
+            <span>Nama profil bot</span>
+            <input id="new-bot-name-input" type="text" required maxlength="50" placeholder="Misalnya: Bot Admin Grup" class="um-input w-full" />
+          </label>
+          <div class="flex items-center justify-end gap-2">
+            <button type="button" id="new-bot-modal-cancel" class="gd-btn gd-btn-secondary">Batal</button>
+            <button type="submit" id="btn-create-bot-submit" class="gd-btn gd-btn-primary">Buat Bot</button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <!-- Edit Bot Profile Modal -->
+    <div id="edit-bot-modal" hidden class="fixed inset-0 z-50 bg-black/35 flex items-center justify-center p-4">
+      <div role="dialog" aria-modal="true" aria-labelledby="edit-bot-modal-title" class="w-full max-w-md bg-light-surface-container-lowest border border-light-outline-variant rounded-xl p-5 flex flex-col gap-4">
+        <div class="flex items-start justify-between gap-3">
+          <div class="flex flex-col gap-0.5">
+            <h3 id="edit-bot-modal-title" class="font-headline text-[16px] font-semibold text-light-on-surface">Ubah Nama Bot</h3>
+            <p class="font-body text-[12.5px] opacity-70">Perbarui nama profil agar mudah dikenali.</p>
+          </div>
+          <button type="button" id="edit-bot-modal-close" aria-label="Tutup" class="gd-icon-btn shrink-0">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+          </button>
+        </div>
+        <form id="form-edit-bot" class="flex flex-col gap-4">
+          <input id="edit-bot-id-input" type="hidden" />
+          <label class="um-field" for="edit-bot-name-input">
+            <span>Nama profil bot</span>
+            <input id="edit-bot-name-input" type="text" required maxlength="50" placeholder="Misalnya: Bot Admin Grup" class="um-input w-full" />
+          </label>
+          <div class="flex items-center justify-end gap-2">
+            <button type="button" id="edit-bot-modal-cancel" class="gd-btn gd-btn-secondary">Batal</button>
+            <button type="submit" id="btn-edit-bot-submit" class="gd-btn gd-btn-primary">Simpan</button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <!-- Action Confirmation Modal -->
+    <div id="action-dialog-modal" hidden class="fixed inset-0 z-50 bg-black/35 flex items-center justify-center p-4">
+      <div role="dialog" aria-modal="true" aria-labelledby="action-dialog-title" class="w-full max-w-md bg-light-surface-container-lowest border border-light-outline-variant rounded-xl p-5 flex flex-col gap-4">
+        <div class="flex items-start gap-3">
+          <div id="action-dialog-icon-wrap" class="w-9 h-9 rounded-lg bg-light-error-container text-light-on-error-container grid place-items-center shrink-0">
+            <span id="action-dialog-icon" aria-hidden="true"></span>
+          </div>
+          <div class="flex flex-col gap-1 min-w-0 flex-1">
+            <h3 id="action-dialog-title" class="font-headline text-[16px] font-semibold text-light-on-surface">Konfirmasi Tindakan</h3>
+            <p id="action-dialog-message" class="font-body text-[13px] opacity-75 leading-relaxed"></p>
+          </div>
+          <button type="button" id="action-dialog-close" aria-label="Tutup" class="gd-icon-btn shrink-0">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+          </button>
+        </div>
+        <div class="flex items-center justify-end gap-2 pt-1">
+          <button type="button" id="action-dialog-cancel" class="gd-btn gd-btn-secondary">Batal</button>
+          <button type="button" id="action-dialog-confirm" class="gd-btn gd-btn-primary">Lanjutkan</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Quick Search Modal (Ctrl+K) -->
+    <div id="search-modal" hidden class="fixed inset-0 z-50 bg-black/35 flex items-start justify-center pt-20 p-4">
+      <div role="dialog" aria-modal="true" class="w-full max-w-lg bg-light-surface-container-lowest border border-light-outline-variant rounded-xl overflow-hidden flex flex-col">
+        <div class="p-3 border-b border-light-outline-variant flex items-center gap-2">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="opacity-55 shrink-0" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+          <input id="quick-search-input" type="text" placeholder="Ketik nama menu atau grup..." class="flex-1 border-0 bg-transparent p-1 font-body text-[13.5px] focus:ring-0 focus:outline-none" />
+          <button type="button" id="search-modal-close" class="h-7 px-2 rounded-md bg-light-surface-container-low font-label text-[11px] opacity-75">ESC</button>
+        </div>
+        <div id="quick-search-results" class="max-h-72 overflow-y-auto divide-y divide-light-outline-variant"></div>
+      </div>
+    </div>
+
+    <!-- Panduan Slide-Over Drawer (botku.id style) -->
+    <div id="guide-drawer-backdrop" class="pb-drawer-backdrop" aria-hidden="true"></div>
+    <aside id="guide-drawer" class="pb-drawer" role="dialog" aria-modal="true" aria-label="Panduan Pibot">
+      <div class="h-14 px-5 border-b border-light-outline-variant flex items-center justify-between gap-2 shrink-0">
+        <strong class="font-headline text-[17px] text-light-on-surface">Panduan Pibot</strong>
+        <button type="button" id="btn-close-guide-drawer" aria-label="Tutup panduan" class="w-8 h-8 rounded-lg inline-flex items-center justify-center text-light-on-surface-variant hover:bg-light-surface-container-low">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">close</span>
+        </button>
+      </div>
+      <div class="flex-1 overflow-y-auto p-5 flex flex-col gap-5">
+        <div class="flex flex-col gap-2">
+          <span class="font-label text-[11px] uppercase tracking-wider text-light-on-surface-variant">Mulai Cepat</span>
+          <div class="pb-panel pb-rows-flow overflow-hidden">
+            <button type="button" data-goto="channels:wa" data-close-guide="1" class="pb-row-item">
+              <div>
+                <div class="font-label text-[14px] font-semibold text-light-on-surface">Cara Menyambungkan WhatsApp (QR &amp; Pairing)</div>
+                <div class="font-body text-[12px] text-light-on-surface-variant mt-0.5">Mulai Cepat · 2 menit baca</div>
+              </div>
+              <span class="material-symbols-outlined text-[18px] text-light-on-surface-variant shrink-0">chevron_right</span>
+            </button>
+            <button type="button" data-goto="channels:telegram" data-close-guide="1" class="pb-row-item">
+              <div>
+                <div class="font-label text-[14px] font-semibold text-light-on-surface">Menghubungkan Notifikasi Bot Telegram</div>
+                <div class="font-body text-[12px] text-light-on-surface-variant mt-0.5">Mulai Cepat · 2 menit baca</div>
+              </div>
+              <span class="material-symbols-outlined text-[18px] text-light-on-surface-variant shrink-0">chevron_right</span>
+            </button>
+            <button type="button" data-goto="billing:paket" data-close-guide="1" class="pb-row-item">
+              <div>
+                <div class="font-label text-[14px] font-semibold text-light-on-surface">Perbedaan Paket Free, Pro, dan Max</div>
+                <div class="font-body text-[12px] text-light-on-surface-variant mt-0.5">Mulai Cepat · 3 menit baca</div>
+              </div>
+              <span class="material-symbols-outlined text-[18px] text-light-on-surface-variant shrink-0">chevron_right</span>
+            </button>
+          </div>
+        </div>
+        <div class="flex flex-col gap-2">
+          <span class="font-label text-[11px] uppercase tracking-wider text-light-on-surface-variant">Fitur &amp; Tips</span>
+          <div class="pb-panel pb-rows-flow overflow-hidden">
+            <button type="button" data-goto="community:groups" data-close-guide="1" class="pb-row-item">
+              <div>
+                <div class="font-label text-[14px] font-semibold text-light-on-surface">Menjaga Grup Rapi dengan Moderasi Otomatis</div>
+                <div class="font-body text-[12px] text-light-on-surface-variant mt-0.5">Tips &amp; Trik · Antilink &amp; Welcome</div>
+              </div>
+              <span class="material-symbols-outlined text-[18px] text-light-on-surface-variant shrink-0">chevron_right</span>
+            </button>
+            <button type="button" data-goto="settings:antiban" data-close-guide="1" class="pb-row-item">
+              <div>
+                <div class="font-label text-[14px] font-semibold text-light-on-surface">Pengaturan Anti-Ban &amp; Batas Kecepatan</div>
+                <div class="font-body text-[12px] text-light-on-surface-variant mt-0.5">Tips &amp; Trik · Keamanan Nomor</div>
+              </div>
+              <span class="material-symbols-outlined text-[18px] text-light-on-surface-variant shrink-0">chevron_right</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </aside>
+

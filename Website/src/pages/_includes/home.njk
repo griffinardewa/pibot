@@ -1,0 +1,178 @@
+<section class="workspace-section flex flex-col gap-3.5" data-section="home">
+            <!-- Empty State: 0 Bot Terdaftar -->
+            <article id="home-empty-bot-card" hidden class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-6 shadow-sm flex flex-col items-start gap-4 max-w-2xl">
+              <div class="flex items-center gap-3">
+                <div class="w-11 h-11 rounded-xl bg-light-surface-container-low border border-light-outline-variant flex items-center justify-center text-light-primary shrink-0">
+                  <span class="material-symbols-outlined text-[24px]" aria-hidden="true">smart_toy</span>
+                </div>
+                <div class="flex flex-col gap-0.5">
+                  <h2 class="font-headline text-headline-md text-light-on-surface">Belum Ada Bot WhatsApp</h2>
+                  <p class="font-body text-body-md text-light-on-surface-variant">Tambahkan profil bot pertama Anda untuk mulai mengelola grup dan otomasi WhatsApp.</p>
+                </div>
+              </div>
+              <div class="w-full p-3.5 rounded-xl bg-[#F8FBF7] border border-[#DCE7DC] flex flex-col gap-2">
+                <span class="font-label text-label-sm text-light-on-surface">Langkah Memulai:</span>
+                <ol class="flex flex-col gap-1.5 font-body text-body-md text-light-on-surface-variant list-decimal list-inside">
+                  <li>Pastikan <strong>Nomor WA Pemilik</strong> sudah diatur agar akun Anda berhak menautkan bot.</li>
+                  <li>Klik <strong>Tambah Bot WhatsApp</strong> lalu scan QR Code atau masukkan Pairing Code.</li>
+                </ol>
+              </div>
+              <div class="flex flex-wrap items-center gap-2.5">
+                <button type="button" data-open-new-bot-modal="1" class="inline-flex items-center justify-center gap-2 h-9 px-4 rounded-lg bg-light-primary text-light-on-primary font-label text-label-sm hover:bg-light-primary-container transition-colors">
+                  <span class="material-symbols-outlined text-[18px] leading-none" aria-hidden="true">add_circle</span>
+                  <span>Tambah Bot WhatsApp</span>
+                </button>
+              </div>
+            </article>
+
+            <div id="home-active-content" class="flex flex-col gap-3.5">
+              <!-- Session controls (clean 1-line bar) -->
+              <article id="quick-control" class="home-ctrl-bar bg-light-surface-container-lowest border border-light-outline-variant rounded-xl px-3.5 py-2">
+                <div class="gd-segmented home-ctrl-seg" role="group" aria-label="Kontrol sesi bot">
+                  <button type="button" data-session-ctrl="start_session" aria-pressed="true" class="gd-seg-btn is-active home-ctrl-btn">
+                    <svg width="11" height="11" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg>
+                    <span>Aktifkan</span>
+                  </button>
+                  <button type="button" data-session-ctrl="stop_session" aria-pressed="false" class="gd-seg-btn home-ctrl-btn">
+                    <svg width="11" height="11" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="4" width="4" height="16"/><rect x="14" y="4" width="4" height="16"/></svg>
+                    <span>Jeda</span>
+                  </button>
+                  <button type="button" data-session-ctrl="restart_session" aria-pressed="false" class="gd-seg-btn home-ctrl-btn">
+                    <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>
+                    <span>Mulai ulang</span>
+                  </button>
+                </div>
+
+                <div class="home-status-strip">
+                  <span class="home-strip-item">Telegram: <strong id="home-tg-status">Belum tertaut</strong></span>
+                  <span class="home-strip-sep" aria-hidden="true">·</span>
+                  <span class="home-strip-item">Sistem: <strong id="home-maint-status">Normal</strong></span>
+                  <span class="home-strip-divider" aria-hidden="true"></span>
+                  <button type="button" data-goto="channels:wa" class="um-link-btn">Kelola sesi</button>
+                  <span class="home-strip-sep" aria-hidden="true">·</span>
+                  <button type="button" id="home-upgrade-btn" data-goto="billing:paket" class="um-link-btn home-link-primary">Upgrade</button>
+                </div>
+              </article>
+
+              <!-- 4 clean clickable KPI cards (no redundant pills) -->
+              <div class="home-kpi-grid">
+                <button type="button" data-goto="channels:wa" class="home-kpi-card bg-light-surface-container-lowest border border-light-outline-variant rounded-xl shadow-sm">
+                  <span class="home-kpi-label">Perangkat</span>
+                  <div id="kpi-conn-status" class="home-kpi-value">Memeriksa…</div>
+                  <div id="kpi-conn-phone" class="home-kpi-sub">Belum ada nomor tertaut</div>
+                </button>
+
+                <button type="button" id="home-quota-card" data-goto="community:groups" class="home-kpi-card bg-light-surface-container-lowest border border-light-outline-variant rounded-xl shadow-sm">
+                  <span class="home-kpi-label">Kuota grup</span>
+                  <div id="kpi-groups-ratio" class="home-kpi-value tabular-nums">0 / 2</div>
+                  <div id="kpi-plan-label" class="home-kpi-sub">Paket Free</div>
+                </button>
+
+                <button type="button" data-goto="community:users" class="home-kpi-card bg-light-surface-container-lowest border border-light-outline-variant rounded-xl shadow-sm">
+                  <span class="home-kpi-label">Member</span>
+                  <div id="kpi-active-users" class="home-kpi-value tabular-nums">0</div>
+                  <div id="kpi-msg-total-pill" class="home-kpi-sub">0 pesan</div>
+                </button>
+
+                <button type="button" data-goto="billing:stats" class="home-kpi-card bg-light-surface-container-lowest border border-light-outline-variant rounded-xl shadow-sm">
+                  <span class="home-kpi-label">Waktu aktif</span>
+                  <div id="kpi-uptime" class="home-kpi-value tabular-nums">00:00:00</div>
+                  <div id="kpi-runtime-mode" class="home-kpi-sub">Sedang berjalan</div>
+                </button>
+              </div>
+
+              <!-- Onboarding Quick 3 Steps -->
+              <article id="onboarding-steps-card" hidden class="bg-light-surface-container-lowest border border-light-outline-variant rounded-xl p-4 shadow-sm flex flex-col gap-3">
+                <div class="flex items-center justify-between gap-3 pb-2.5 border-b border-light-outline-variant/60">
+                  <div class="flex flex-col gap-0.5 min-w-0">
+                    <h2 class="um-title font-headline text-light-on-surface">Mulai dalam 3 langkah</h2>
+                    <p class="gd-subtitle">Urutan singkat untuk mengaktifkan bot WhatsApp Anda.</p>
+                  </div>
+                  <button type="button" id="btn-dismiss-onboarding" title="Sembunyikan panduan ini" class="gd-btn gd-btn-secondary um-btn-sm">Tutup</button>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
+                  <div id="step-tg" class="p-3.5 rounded-xl bg-[#F8FBF7] border border-[#DCE7DC] flex flex-col justify-between gap-2.5">
+                    <div class="flex flex-col gap-1">
+                      <h3 class="font-title text-[13.5px] font-semibold text-light-on-surface">1. Atur WA pemilik</h3>
+                      <p class="font-body text-[12px] leading-snug opacity-70">Daftarkan nomor pribadi pengelola sebelum menautkan bot.</p>
+                    </div>
+                    <div><button type="button" data-goto="channels:personal" class="gd-btn gd-btn-primary um-btn-sm">Atur nomor</button></div>
+                  </div>
+                  <div id="step-wa" class="p-3.5 rounded-xl bg-[#F8FBF7] border border-[#DCE7DC] flex flex-col justify-between gap-2.5">
+                    <div class="flex flex-col gap-1">
+                      <h3 class="font-title text-[13.5px] font-semibold text-light-on-surface">2. Tautkan bot WA</h3>
+                      <p class="font-body text-[12px] leading-snug opacity-70">Hubungkan perangkat via QR Code atau Pairing Code.</p>
+                    </div>
+                    <div><button type="button" data-goto="channels:wa" class="gd-btn gd-btn-secondary um-btn-sm">Tautkan</button></div>
+                  </div>
+                  <div id="step-group" class="p-3.5 rounded-xl bg-[#F8FBF7] border border-[#DCE7DC] flex flex-col justify-between gap-2.5">
+                    <div class="flex flex-col gap-1">
+                      <h3 class="font-title text-[13.5px] font-semibold text-light-on-surface">3. Aktifkan grup</h3>
+                      <p class="font-body text-[12px] leading-snug opacity-70">Pilih grup komunitas dan atur fitur moderasi otomatis.</p>
+                    </div>
+                    <div><button type="button" data-goto="community:groups" class="gd-btn gd-btn-secondary um-btn-sm">Kelola grup</button></div>
+                  </div>
+                </div>
+              </article>
+
+              <!-- Main Grid: Chart (left, hero) + Groups (right) -->
+              <div class="home-main-grid">
+                <article class="um-card home-chart-card bg-light-surface-container-lowest border border-light-outline-variant rounded-xl p-5 shadow-sm flex flex-col gap-3">
+                  <header class="um-header">
+                    <div>
+                      <h2 class="um-title font-headline text-light-on-surface">Aktivitas pesan</h2>
+                      <p class="gd-subtitle">Pesan masuk dan keluar dari bot aktif.</p>
+                    </div>
+                    <div class="gd-segmented" role="group" aria-label="Rentang waktu grafik">
+                      <button type="button" data-home-chart-days="7" aria-pressed="true" class="gd-seg-btn is-active">7 hari</button>
+                      <button type="button" data-home-chart-days="30" aria-pressed="false" class="gd-seg-btn">30 hari</button>
+                    </div>
+                  </header>
+
+                  <div id="home-activity-chart" class="home-chart-wrap w-full">
+                    <div class="um-empty">Memuat grafik aktivitas…</div>
+                  </div>
+
+                  <footer class="home-chart-footer">
+                    <div class="home-chart-legend">
+                      <span><i class="home-legend-line is-in" aria-hidden="true"></i><span id="home-inbound-legend">Masuk: 0</span></span>
+                      <span><i class="home-legend-line is-out" aria-hidden="true"></i><span id="home-outbound-legend">Keluar: 0</span></span>
+                    </div>
+                    <button type="button" data-goto="billing:stats" class="um-link-btn home-link-primary">Statistik lengkap →</button>
+                  </footer>
+                </article>
+
+                <article class="um-card bg-light-surface-container-lowest border border-light-outline-variant rounded-xl p-5 shadow-sm flex flex-col gap-3">
+                  <header class="um-header">
+                    <h2 class="um-title font-headline text-light-on-surface">Grup terdeteksi</h2>
+                    <button type="button" data-goto="community:groups" class="um-link-btn home-link-primary">Kelola semua</button>
+                  </header>
+                  <div class="um-table-wrap overflow-x-auto">
+                    <table class="um-table w-full border-collapse text-left">
+                      <thead>
+                        <tr>
+                          <th>Nama grup</th>
+                          <th>Mode</th>
+                          <th class="text-right">Status</th>
+                        </tr>
+                      </thead>
+                      <tbody id="home-groups-tbody">
+                        <tr><td colspan="3" class="um-empty">Memuat daftar grup...</td></tr>
+                      </tbody>
+                    </table>
+                  </div>
+                </article>
+              </div>
+
+              <!-- Recent Activity (compact footer card) -->
+              <article class="um-card bg-light-surface-container-lowest border border-light-outline-variant rounded-xl p-5 shadow-sm flex flex-col gap-2">
+                <header class="um-header">
+                  <h2 class="um-title font-headline text-light-on-surface">Aktivitas terbaru</h2>
+                  <button type="button" data-goto="logs:console" class="um-link-btn home-link-primary">Lihat semua</button>
+                </header>
+                <ul id="home-live-feed" class="home-feed-list">
+                  <li class="um-empty">Menunggu aktivitas bot...</li>
+                </ul>
+              </article>
+            </div>
+          </section>

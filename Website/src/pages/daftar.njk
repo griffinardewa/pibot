@@ -1,0 +1,82 @@
+---
+layout: "base.njk"
+permalink: "daftar.html"
+bundle: "auth"
+title: "Daftar — Pibot"
+description: "Buat akun Pibot."
+bodyClass: "auth-page"
+---
+    <a class="skip-link" href="#konten">Lewati ke konten</a>
+    <main class="auth-shell" id="konten">
+      <section class="auth-showcase" aria-labelledby="auth-welcome-title">
+        <a class="brand auth-brand" href="index.html" aria-label="Pibot, beranda">
+          <span class="brand-mark" aria-hidden="true"><img src="logos/logo.svg" alt="" width="38" height="38" /></span>
+          <span class="brand-name">Pibot<span>.id</span></span>
+        </a>
+        <div class="auth-art" aria-hidden="true">
+          <span class="auth-art-ring auth-art-ring-one"></span>
+          <span class="auth-art-ring auth-art-ring-two"></span>
+          <span class="auth-art-orb auth-art-orb-one"></span>
+          <span class="auth-art-orb auth-art-orb-two"></span>
+          <div class="auth-chat-card"><span class="auth-chat-label">PIBOT</span><strong>Grup lebih rapi,<br />chat lebih hidup.</strong><span class="auth-chat-status"><i></i> Moderasi aktif</span></div>
+        </div>
+        <div class="auth-showcase-copy">
+          <p class="auth-kicker">BOT WHATSAPP UNTUK KOMUNITAS</p>
+          <h1 id="auth-welcome-title">Mulai dari sini.</h1>
+          <p>Buat akun untuk mengelola grup dan aktivitas komunitas dengan lebih mudah.</p>
+        </div>
+        <p class="auth-showcase-foot">PIBOT <span>·</span> TEMAN UNTUK KOMUNITASMU</p>
+      </section>
+
+      <section class="auth-panel" aria-labelledby="register-title">
+        <div class="auth-card auth-card-register">
+          <h2 id="register-title">Buat akun baru</h2>
+          <p class="auth-card-intro">Daftar untuk mulai menggunakan <strong>pibot.id</strong></p>
+          <p class="auth-selected-plan" id="selected-plan" hidden></p>
+
+          <div class="auth-socials" aria-label="Pilihan daftar lainnya">
+            <button class="auth-social-button" type="button" data-auth-provider="Google" aria-describedby="register-feedback">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#4285F4" d="M21.35 12.23c0-.71-.06-1.39-.18-2.05H12v3.88h5.23a4.47 4.47 0 0 1-1.94 2.94v2.43h3.14c1.84-1.69 2.92-4.18 2.92-7.2Z"/><path fill="#34A853" d="M12 21.6c2.63 0 4.84-.87 6.45-2.35l-3.14-2.43c-.87.58-1.98.93-3.31.93-2.55 0-4.71-1.72-5.48-4.04H3.28v2.51A9.75 9.75 0 0 0 12 21.6Z"/><path fill="#FBBC05" d="M6.52 13.71a5.86 5.86 0 0 1 0-3.73V7.47H3.28a9.75 9.75 0 0 0 0 8.75l3.24-2.51Z"/><path fill="#EA4335" d="M12 5.94c1.43 0 2.71.49 3.72 1.47l2.79-2.79C16.84 3.03 14.63 2.1 12 2.1a9.75 9.75 0 0 0-8.72 5.37l3.24 2.51C7.29 7.66 9.45 5.94 12 5.94Z"/></svg>
+              <span>Lanjutkan dengan Google</span>
+            </button>
+            <button class="auth-social-button" type="button" data-auth-provider="Apple" aria-describedby="register-feedback">
+              <svg viewBox="2.5 2 19 19" aria-hidden="true"><path fill="currentColor" d="M16.37 12.53c.02 2.2 1.93 2.94 1.95 2.95-.02.05-.3 1.03-.99 2.04-.6.87-1.23 1.73-2.22 1.75-.97.02-1.28-.57-2.39-.57s-1.46.55-2.38.59c-.96.04-1.69-.94-2.3-1.81-1.25-1.79-2.2-5.05-.92-7.25a3.56 3.56 0 0 1 3.01-1.83c.94-.02 1.83.63 2.39.63.56 0 1.61-.78 2.72-.66.46.02 1.76.19 2.59 1.45-.07.04-1.55.91-1.53 2.71ZM14.6 7.37a3.34 3.34 0 0 0 .78-2.39 3.4 3.4 0 0 0-2.2 1.13 3.17 3.17 0 0 0-.8 2.3 2.83 2.83 0 0 0 2.22-1.04Z"/></svg>
+              <span>Lanjutkan dengan Apple</span>
+            </button>
+          </div>
+
+          <div class="auth-divider"><span>ATAU LEWAT EMAIL</span></div>
+          <form class="auth-form" id="register-form" data-auth-form data-feedback="register-feedback" data-form-kind="register">
+            <div class="auth-field">
+              <label for="register-name">Nama lengkap</label>
+              <input id="register-name" name="name" type="text" autocomplete="name" minlength="2" placeholder="Nama kamu atau nama komunitas" required />
+            </div>
+            <div class="auth-field">
+              <label for="register-email">Email</label>
+              <input id="register-email" name="email" type="email" autocomplete="email" placeholder="nama@email.com" required />
+            </div>
+            <div class="auth-field">
+              <label for="register-password">Kata sandi</label>
+              <div class="auth-password">
+                <input id="register-password" name="password" type="password" autocomplete="new-password" minlength="8" placeholder="Minimal 8 karakter" required />
+                <button class="auth-password-toggle" type="button" aria-label="Tampilkan kata sandi" aria-pressed="false" aria-controls="register-password">Tampilkan</button>
+              </div>
+            </div>
+            <div class="auth-field auth-confirm-field" id="register-confirm-field" hidden>
+              <label for="register-password-confirm">Ulangi kata sandi</label>
+              <div class="auth-password">
+                <input id="register-password-confirm" name="password-confirm" type="password" autocomplete="new-password" minlength="8" placeholder="Ulangi kata sandi" />
+                <button class="auth-password-toggle" type="button" aria-label="Tampilkan kata sandi" aria-pressed="false" aria-controls="register-password-confirm">Tampilkan</button>
+              </div>
+            </div>
+            <label class="auth-consent" for="register-consent">
+              <input id="register-consent" name="terms" type="checkbox" required />
+              <span>Dengan membuat akun, saya menyetujui <a href="syarat-ketentuan.html">Syarat &amp; Ketentuan</a> serta <a href="kebijakan-privasi.html">Kebijakan Privasi</a>.</span>
+            </label>
+            <button class="button button-primary button-full auth-submit" type="submit">Buat akun</button>
+            <div class="auth-panel-switch">Sudah punya akun? <a href="login.html" data-preserve-plan="login">Masuk</a></div>
+            <p class="auth-feedback" id="register-feedback" aria-live="polite">Buat akun untuk langsung mengakses dashboard penyewa.</p>
+          </form>
+        </div>
+      </section>
+    </main>

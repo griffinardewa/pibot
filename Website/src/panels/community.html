@@ -1,0 +1,501 @@
+<section class="workspace-section flex flex-col gap-4" data-section="community" hidden>
+            <div class="subtabs-bar flex items-center gap-1 border-b border-light-outline-variant overflow-x-auto" data-subtabs="community" role="tablist">
+              <button type="button" role="tab" class="subtab-btn h-9 px-3.5 border-b-2 border-light-primary text-light-primary font-label text-[13px] font-semibold whitespace-nowrap" data-subtab="groups">Grup &amp; Moderasi</button>
+              <button type="button" role="tab" class="subtab-btn h-9 px-3.5 border-b-2 border-transparent text-light-on-surface-variant hover:text-light-on-surface font-label text-[13px] whitespace-nowrap" data-subtab="users">Direktori Member</button>
+            </div>
+
+            <!-- Sub-tab: Grup & Moderasi -->
+            <div class="subtab-pane flex flex-col gap-4" data-pane="community:groups">
+              <div class="group-workspace">
+              <div class="group-directory-slot">
+              <article class="group-directory bg-light-surface-container-lowest border border-light-outline-variant rounded-xl p-4 shadow-sm">
+                <div class="group-dir-head">
+                  <div class="group-directory-heading">
+                    <div class="group-dir-title">
+                      <h2>Grup</h2>
+                      <span id="group-quota-text" class="group-quota-inline">0 / 2</span>
+                    </div>
+                    <button type="button" id="btn-sync-wa-groups" class="group-sync-button" aria-label="Sinkronkan grup" title="Sinkronkan dari WhatsApp">
+                      <span class="material-symbols-outlined" aria-hidden="true">sync</span>
+                    </button>
+                  </div>
+                  <div class="group-quota-track" aria-hidden="true"><div id="group-quota-bar" class="quota-bar-fill" style="width:0%"></div></div>
+                </div>
+                <div class="group-search">
+                  <span class="material-symbols-outlined" aria-hidden="true">search</span>
+                  <input id="groups-search" type="search" aria-label="Cari grup" placeholder="Cari grup..." />
+                </div>
+                <div class="group-directory-scroll">
+                  <div id="groups-tbody" class="group-list" aria-label="Daftar grup">
+                    <p class="group-list-message">Memuat daftar grup...</p>
+                  </div>
+                  <div class="group-pagination" hidden>
+                    <span id="groups-page-info">Halaman 1</span>
+                    <div>
+                      <button type="button" id="btn-groups-prev" aria-label="Halaman sebelumnya" title="Sebelumnya"><span class="material-symbols-outlined" aria-hidden="true">chevron_left</span></button>
+                      <button type="button" id="btn-groups-next" aria-label="Halaman berikutnya" title="Berikutnya"><span class="material-symbols-outlined" aria-hidden="true">chevron_right</span></button>
+                    </div>
+                  </div>
+                </div>
+              </article>
+              </div>
+
+              <!-- Detail Moderasi Grup -->
+              <article id="group-detail-empty" class="group-detail-empty bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-4 shadow-sm">
+                <button type="button" class="group-detail-back" data-group-back>← Kembali ke daftar grup</button>
+                <h2 class="font-headline text-[15px] font-semibold text-light-on-surface">Pengaturan grup</h2>
+                <p class="font-body text-[12px] text-light-on-surface-variant">Pilih grup aktif untuk melihat pengaturannya.</p>
+              </article>
+              <article id="group-detail-card" hidden class="gd-card bg-light-surface-container-lowest border border-light-outline-variant rounded-xl p-5 shadow-sm flex flex-col gap-4">
+                <button type="button" class="group-detail-back" data-group-back>← Kembali ke daftar grup</button>
+
+                <header class="gd-header">
+                  <div class="gd-identity">
+                    <h2 id="gd-title" class="font-headline text-light-on-surface">Pengaturan grup</h2>
+                    <p id="gd-subtitle" class="gd-subtitle">-</p>
+                  </div>
+                  <div class="group-detail-actions">
+                    <button type="button" id="btn-gd-on" class="gd-btn gd-btn-primary">Aktifkan</button>
+                    <button type="button" id="btn-gd-off" class="gd-btn gd-btn-secondary">Nonaktifkan</button>
+                    <details class="group-more">
+                      <summary class="gd-icon-btn" aria-label="Opsi lainnya" title="Opsi lainnya">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                          <circle cx="12" cy="5" r="2" />
+                          <circle cx="12" cy="12" r="2" />
+                          <circle cx="12" cy="19" r="2" />
+                        </svg>
+                      </summary>
+                      <div class="gd-menu-popover" role="menu" aria-label="Opsi lainnya">
+                        <button type="button" id="btn-gd-close-group" class="gd-menu-item" role="menuitem">
+                          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+                          <span>Tutup grup (Admin)</span>
+                        </button>
+                        <button type="button" id="btn-gd-open-group" class="gd-menu-item" role="menuitem">
+                          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 9.9-1"/></svg>
+                          <span>Buka grup (Semua)</span>
+                        </button>
+                        <button type="button" id="btn-gd-clone" class="gd-menu-item" role="menuitem">
+                          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+                          <span>Salin ke grup lain</span>
+                        </button>
+                        <div class="gd-menu-sep" role="separator"></div>
+                        <button type="button" id="btn-gd-lockdown" class="gd-menu-item gd-menu-danger" role="menuitem">
+                          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+                          <span>Mode darurat (Lockdown)</span>
+                        </button>
+                        <button type="button" id="btn-gd-leave" class="gd-menu-item gd-menu-danger" role="menuitem">
+                          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4" />
+                            <polyline points="16 17 21 12 16 7" />
+                            <line x1="21" y1="12" x2="9" y2="12" />
+                          </svg>
+                          <span>Keluarkan Bot</span>
+                        </button>
+                      </div>
+                    </details>
+                  </div>
+                </header>
+
+                <div id="gd-clone-bar" hidden class="gd-adv-body">
+                  <div class="flex items-end gap-2 flex-wrap">
+                    <label class="um-field flex-1 min-w-[180px]" for="gd-clone-target">
+                      <span>Salin seluruh pengaturan ke grup:</span>
+                      <select id="gd-clone-target" data-native-select="1" class="um-input"></select>
+                    </label>
+                    <button type="button" id="btn-gd-clone-confirm" class="gd-btn gd-btn-primary um-btn-sm">Salin sekarang</button>
+                    <button type="button" id="btn-gd-clone-cancel" class="gd-btn gd-btn-secondary um-btn-sm">Batal</button>
+                  </div>
+                </div>
+
+                <div class="gd-tabs">
+                  <div class="gd-segmented" role="tablist" aria-label="Pengaturan grup">
+                    <button type="button" role="tab" class="gd-seg-btn is-active" aria-selected="true" data-gd-tab="settings">Pengaturan</button>
+                    <button type="button" role="tab" class="gd-seg-btn" aria-selected="false" data-gd-tab="messages">Pesan &amp; aturan</button>
+                    <button type="button" role="tab" class="gd-seg-btn" aria-selected="false" data-gd-tab="warns">Peringatan</button>
+                    <button type="button" role="tab" class="gd-seg-btn" aria-selected="false" data-gd-tab="operations">Operasi grup</button>
+                  </div>
+                </div>
+
+                <div data-gd-panel="operations" hidden class="flex flex-col gap-4">
+                  <div class="gd-adv-body">
+                    <h3 class="font-semibold">Administrasi WhatsApp</h3>
+                    <div class="flex flex-wrap gap-2">
+                      <button type="button" data-native-group-action="open" class="gd-btn gd-btn-secondary">Buka grup</button>
+                      <button type="button" data-native-group-action="close" class="gd-btn gd-btn-secondary">Tutup grup</button>
+                      <button type="button" data-native-group-action="invite" class="gd-btn gd-btn-secondary">Lihat undangan</button>
+                      <button type="button" data-native-group-action="reset_invite" class="gd-btn gd-btn-secondary">Reset undangan</button>
+                      <button type="button" data-native-group-action="join_requests" class="gd-btn gd-btn-secondary">Permintaan masuk</button>
+                      <button type="button" data-native-group-action="members" class="gd-btn gd-btn-secondary">Sinkron anggota</button>
+                    </div>
+                    <label class="um-field"><span>Persetujuan masuk</span>
+                      <select id="gd-approval-mode" class="um-input" data-native-select="1"><option value="on">Wajib persetujuan</option><option value="off">Nonaktif</option></select>
+                    </label>
+                    <button type="button" data-native-group-action="approval" class="gd-btn gd-btn-primary um-btn-sm">Terapkan persetujuan</button>
+                    <p id="gd-action-status" role="status" class="text-[12px]"></p>
+                    <div id="gd-action-result" class="pw-list"></div>
+                    <label class="um-field"><span>Cari anggota</span><input id="gd-member-search" type="search" class="um-input" placeholder="JID atau nama" /></label>
+                    <div id="gd-member-list" class="pw-list max-h-64 overflow-auto"></div>
+                    <div class="flex flex-wrap gap-2">
+                      <label class="um-field"><span>Nomor atau JID</span><input id="gd-member-target" class="um-input" placeholder="628..." /></label>
+                      <label class="um-field"><span>Mute akses bot (menit, 0 = cabut)</span><input id="gd-member-mute" type="number" min="0" max="43200" value="60" class="um-input" /></label>
+                      <button id="gd-member-mute-save" type="button" class="gd-btn gd-btn-secondary">Terapkan mute</button>
+                    </div>
+                  </div>
+                  <div class="gd-adv-body"><div class="flex justify-between items-center"><h3 class="font-semibold">Laporan anggota</h3><button id="gd-report-refresh" type="button" class="gd-btn gd-btn-secondary um-btn-sm">Muat ulang</button></div><div id="gd-reports-list" class="pw-list"></div></div>
+                  <div class="gd-adv-body">
+                    <h3 class="font-semibold">Jadwal buka dan tutup</h3>
+                    <form id="gd-action-schedule" class="flex flex-col gap-2">
+                      <label class="um-field"><span>Operasi</span><select id="gd-schedule-action" class="um-input" data-native-select="1"><option value="open">Buka</option><option value="close">Tutup</option></select></label>
+                      <label class="um-field"><span>Waktu</span><input id="gd-schedule-time" type="text" required placeholder="07:00 atau 10m" class="um-input" /></label>
+                      <label class="um-field"><span>Zona waktu</span><select id="gd-schedule-timezone" class="um-input" data-native-select="1"><option value="Asia/Jakarta">WIB</option><option value="Asia/Makassar">WITA</option><option value="Asia/Jayapura">WIT</option></select></label>
+                      <label class="um-field"><span>Pengulangan</span><select id="gd-schedule-frequency" class="um-input" data-native-select="1"><option value="once">Sekali</option><option value="daily">Harian</option><option value="weekly">Mingguan</option></select></label>
+                      <button type="submit" class="gd-btn gd-btn-primary">Simpan jadwal</button>
+                    </form>
+                    <div id="gd-schedule-list" class="pw-list"></div>
+                  </div>
+                  <div class="gd-adv-body">
+                    <div class="flex items-center justify-between"><h3 class="font-semibold">Riwayat operasi</h3><button id="gd-operation-refresh" type="button" class="gd-btn gd-btn-secondary um-btn-sm">Muat ulang</button></div>
+                    <div id="gd-operations-list" class="pw-list max-h-64 overflow-auto"></div>
+                  </div>
+                </div>
+                <div data-gd-panel="settings" class="flex flex-col gap-4">
+                  <div class="gd-toolbar">
+                    <div class="gd-field">
+                      <span class="gd-field-label">Panggil</span>
+                      <div class="gd-segmented" role="group" aria-label="Cara panggil bot">
+                        <button type="button" data-gmode="tag" class="gd-seg-btn">@bot</button>
+                        <button type="button" data-gmode="bebas" class="gd-seg-btn">Bebas</button>
+                      </div>
+                    </div>
+                    <label class="gd-field" for="gd-mode-select">
+                      <span class="gd-field-label">Mode</span>
+                      <select id="gd-mode-select" class="gd-select">
+                        <option value="aktif">Standar</option>
+                        <option value="moderasi">Moderasi</option>
+                        <option value="hiburan">Hiburan</option>
+                        <option value="adminonly">Khusus Admin</option>
+                        <option value="hening">Hening</option>
+                        <option value="off">Off</option>
+                        <option value="kustom" disabled hidden>Kustom</option>
+                      </select>
+                    </label>
+                  </div>
+
+                  <div id="gd-guards" class="gd-guards-grid"></div>
+
+                  <details id="gd-mod-adv" class="gd-adv-details">
+                    <summary class="gd-adv-summary">
+                      <span>Filter lanjutan &amp; sanksi</span>
+                      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+                    </summary>
+                    <div class="gd-adv-body">
+                      <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                        <label class="um-field" for="gd-mod-link-mode">
+                          <span>Cakupan anti link</span>
+                          <select id="gd-mod-link-mode" class="um-input">
+                            <option value="all">Semua link</option>
+                            <option value="group_only">Hanya link grup WA</option>
+                          </select>
+                        </label>
+                        <label class="um-field" for="gd-mod-action">
+                          <span>Aksi pelanggaran</span>
+                          <select id="gd-mod-action" class="um-input">
+                            <option value="warn">Hapus &amp; beri warn</option>
+                            <option value="delete">Hapus pesan saja</option>
+                            <option value="kick">Langsung keluarkan</option>
+                          </select>
+                        </label>
+                      </div>
+                      <label class="um-field" for="gd-mod-whitelist">
+                        <span>Whitelist domain (pisahkan koma)</span>
+                        <input id="gd-mod-whitelist" type="text" placeholder="youtube.com, drive.google.com" class="um-input" />
+                      </label>
+                      <label class="um-field" for="gd-mod-badwords">
+                        <span>Kata terlarang tambahan (pisahkan koma)</span>
+                        <input id="gd-mod-badwords" type="text" placeholder="promo, pinjol, judol" class="um-input" />
+                      </label>
+                      <label class="um-field" for="gd-mod-exempt">
+                        <span>Pengecualian filter / VIP (nomor WA, pisahkan koma)</span>
+                        <input id="gd-mod-exempt" type="text" placeholder="6281234567890, 6289876543210" class="um-input font-mono" />
+                      </label>
+                      <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
+                        <label class="um-field" for="gd-mod-spam-max">
+                          <span>Maks pesan</span>
+                          <input id="gd-mod-spam-max" type="number" min="2" max="30" value="5" class="um-input" />
+                        </label>
+                        <label class="um-field" for="gd-mod-spam-win">
+                          <span>Rentang (dtk)</span>
+                          <input id="gd-mod-spam-win" type="number" min="2" max="120" value="6" class="um-input" />
+                        </label>
+                        <label class="um-field" for="gd-mod-sticker-max">
+                          <span>Maks stiker</span>
+                          <input id="gd-mod-sticker-max" type="number" min="2" max="30" value="5" class="um-input" />
+                        </label>
+                        <label class="um-field" for="gd-mod-virtex-len">
+                          <span>Batas virtex</span>
+                          <input id="gd-mod-virtex-len" type="number" min="500" max="20000" value="3500" class="um-input" />
+                        </label>
+                      </div>
+                      <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 pt-1">
+                        <label class="inline-flex items-center gap-2 text-[12px] cursor-pointer"><input id="gd-mod-forward" type="checkbox" class="rounded border-light-outline-variant" /><span>Anti pesan terusan (forward)</span></label>
+                        <label class="inline-flex items-center gap-2 text-[12px] cursor-pointer"><input id="gd-mod-channel" type="checkbox" class="rounded border-light-outline-variant" /><span>Anti link saluran WA</span></label>
+                        <label class="inline-flex items-center gap-2 text-[12px] cursor-pointer"><input id="gd-mod-caps" type="checkbox" class="rounded border-light-outline-variant" /><span>Anti huruf kapital berlebihan</span></label>
+                        <label class="inline-flex items-center gap-2 text-[12px] cursor-pointer"><input id="gd-mod-foreign" type="checkbox" class="rounded border-light-outline-variant" /><span>Tolak nomor asing (non +62)</span></label>
+                      </div>
+                      <fieldset class="flex flex-wrap gap-3 pt-2"><legend class="text-[12px] font-semibold">Jenis media diblokir</legend>
+                        <label><input type="checkbox" data-gd-media="image" /> Foto</label>
+                        <label><input type="checkbox" data-gd-media="video" /> Video</label>
+                        <label><input type="checkbox" data-gd-media="audio" /> Audio</label>
+                        <label><input type="checkbox" data-gd-media="document" /> Dokumen</label>
+                        <label><input type="checkbox" data-gd-media="sticker" /> Stiker</label>
+                        <label><input type="checkbox" data-gd-media="contact" /> Kontak</label>
+                        <label><input type="checkbox" data-gd-media="location" /> Lokasi</label>
+                      </fieldset>
+                      <label class="um-field"><span>Masa berlaku warning (hari, 0 = tanpa batas)</span><input id="gd-warning-expiry" class="um-input" type="number" min="0" max="365" value="0" /></label>
+                      <div class="flex justify-end pt-1">
+                        <button type="button" id="btn-gd-save-mod" class="gd-btn gd-btn-primary um-btn-sm">Simpan filter lanjutan</button>
+                      </div>
+                    </div>
+                  </details>
+                </div>
+
+                <div data-gd-panel="messages" hidden class="flex flex-col gap-3">
+                  <p class="text-[12px] opacity-65">Gunakan <code>(user)</code> untuk tag anggota dan <code>(group)</code> untuk nama grup.</p>
+                  <label class="um-field" for="gd-welcome-text">
+                    <span>Pesan sambutan</span>
+                    <textarea id="gd-welcome-text" rows="2" placeholder="Selamat datang (user) di grup *(group)*!" class="um-textarea"></textarea>
+                  </label>
+                  <label class="um-field" for="gd-goodbye-text">
+                    <span>Pesan keluar</span>
+                    <textarea id="gd-goodbye-text" rows="2" placeholder="Sampai jumpa (user), semoga sukses selalu!" class="um-textarea"></textarea>
+                  </label>
+                  <label class="um-field" for="gd-rules-text">
+                    <span>Aturan grup (<code>.rules</code>)</span>
+                    <textarea id="gd-rules-text" rows="3" placeholder="1. Saling menghormati&#10;2. Dilarang spam &amp; kirim tautan" class="um-textarea"></textarea>
+                  </label>
+                  <div class="flex justify-end pt-1">
+                    <button type="button" id="btn-gd-save-messages" class="gd-btn gd-btn-primary">Simpan pesan &amp; aturan</button>
+                  </div>
+
+                  <details id="gd-notes-adv" class="gd-adv-details">
+                    <summary class="gd-adv-summary">
+                      <span>Balasan otomatis / Notes per grup</span>
+                      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+                    </summary>
+                    <div class="gd-adv-body">
+                      <p class="text-[11.5px] opacity-65">Panggil dengan mengetik kata kunci atau <code>#kata</code> di dalam grup.</p>
+                      <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
+                        <label class="um-field" for="gd-note-kw">
+                          <span>Kata kunci</span>
+                          <input id="gd-note-kw" type="text" placeholder="harga / rekening" class="um-input" />
+                        </label>
+                        <label class="um-field" for="gd-note-match">
+                          <span>Pencocokan</span>
+                          <select id="gd-note-match" class="um-input">
+                            <option value="exact">Persis (atau #kata)</option>
+                            <option value="contains">Mengandung kata</option>
+                              <option value="trigger">Trigger #kata</option>
+                          </select>
+                        </label>
+                        <label class="um-field" for="gd-note-reply">
+                          <span>Isi balasan</span>
+                          <input id="gd-note-reply" type="text" placeholder="Tulis balasan otomatis..." class="um-input" />
+                        </label>
+                          <div class="um-field">
+                            <span>Media (opsional)</span>
+                            <label for="gd-note-media" class="um-file-drop">
+                              <input type="file" id="gd-note-media" class="um-file-native" />
+                              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="opacity-65 shrink-0" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+                              <span id="gd-note-media-name" class="um-file-name">Pilih file dari perangkat</span>
+                            </label>
+                          </div>
+                          <label class="um-field"><span>Akses note</span><select id="gd-note-role" class="um-input"><option value="all">Semua anggota</option><option value="admin">Admin</option><option value="owner">Pemilik bot</option></select></label>
+                          <label class="um-field"><span>Jeda balasan (detik)</span><input id="gd-note-cooldown" type="number" min="0" max="3600" value="0" class="um-input" /></label>
+                      </div>
+                      <div class="flex justify-end">
+                        <button type="button" id="btn-gd-note-add" class="gd-btn gd-btn-primary um-btn-sm">Tambah balasan</button>
+                      </div>
+                      <div id="gd-notes-list" class="pw-list">
+                        <div class="um-empty">Belum ada balasan otomatis di grup ini.</div>
+                      </div>
+                    </div>
+                  </details>
+                </div>
+
+                <div data-gd-panel="warns" data-pane="community:warns" hidden class="flex flex-col gap-3">
+                  <div class="flex items-center justify-between gap-2 flex-wrap">
+                    <span class="text-[12px] opacity-65">Batas peringatan otomatis &amp; riwayat member di grup ini.</span>
+                  </div>
+                  <select id="warn-group" hidden aria-label="Pilih grup" class="group-picker"><option value="">Memuat grup...</option></select>
+                  <p data-note hidden class="p-2.5 rounded-md bg-light-warning-container text-light-on-warning-container font-body text-[12px]"></p>
+                  <div class="flex items-end gap-2.5 flex-wrap">
+                    <label class="um-field" style="max-width: 170px;" for="warn-max">
+                      <span>Batas peringatan</span>
+                      <input id="warn-max" type="number" min="1" max="20" value="3" class="um-input" />
+                    </label>
+                    <button type="button" id="warn-save" class="gd-btn gd-btn-primary">Simpan batas</button>
+                    <span class="text-[11.5px] opacity-60 pb-2">Aktifkan <strong>Kick otomatis</strong> di tab Pengaturan agar bot mengeluarkan pelanggar.</span>
+                  </div>
+                  <div class="um-table-wrap overflow-x-auto border-t border-light-outline-variant/60 pt-2">
+                    <table class="um-table w-full border-collapse text-left">
+                      <thead>
+                        <tr>
+                          <th>Member</th>
+                          <th>Peringatan</th>
+                          <th>Terakhir</th>
+                          <th class="text-right">Aksi</th>
+                        </tr>
+                      </thead>
+                      <tbody id="warn-tbody">
+                        <tr><td colspan="4" class="um-empty">Memuat...</td></tr>
+                      </tbody>
+                    </table>
+                  </div>
+
+                  <div class="flex flex-col gap-2 pt-3 border-t border-light-outline-variant/60">
+                    <div class="flex items-center justify-between gap-2">
+                      <span class="pw-section-label">Log moderasi grup</span>
+                      <button type="button" id="btn-gd-modlog-refresh" class="um-link-btn">Segarkan</button>
+                    </div>
+                    <div id="gd-modlog-list" class="pw-list">
+                      <div class="um-empty">Belum ada aktivitas moderasi tercatat.</div>
+                    </div>
+                  </div>
+                </div>
+              </article>
+              </div>
+            </div>
+
+            <!-- Sub-tab: Direktori Member -->
+            <div class="subtab-pane flex flex-col gap-3" data-pane="community:users" hidden>
+              <article class="um-card bg-light-surface-container-lowest border border-light-outline-variant rounded-xl p-5 shadow-sm flex flex-col gap-4">
+                <header class="um-header">
+                  <div class="gd-segmented" role="tablist" aria-label="Tampilan Direktori Member">
+                    <button type="button" role="tab" class="gd-seg-btn is-active" aria-selected="true" data-um-tab="list">Daftar</button>
+                    <button type="button" role="tab" class="gd-seg-btn" aria-selected="false" data-um-tab="add">Tambah</button>
+                    <button type="button" role="tab" class="gd-seg-btn" aria-selected="false" data-um-tab="manage">Atur</button>
+                    <button type="button" role="tab" class="gd-seg-btn" aria-selected="false" data-um-tab="blocked">Diblokir</button>
+                  </div>
+                  <div class="um-search-wrap" data-um-panel="list">
+                    <div class="group-search um-search">
+                      <span class="material-symbols-outlined" aria-hidden="true">search</span>
+                      <input id="users-search" type="search" aria-label="Cari member" placeholder="Cari nomor atau catatan..." />
+                    </div>
+                    <button type="button" id="btn-users-search" class="gd-btn gd-btn-secondary">Cari</button>
+                  </div>
+                  <div data-um-panel="blocked" hidden>
+                    <button type="button" id="btn-refresh-ban" class="gd-btn gd-btn-secondary">Segarkan</button>
+                  </div>
+                </header>
+
+                <!-- View: Daftar -->
+                <div data-um-panel="list" class="flex flex-col gap-3">
+                  <div class="um-table-wrap overflow-x-auto">
+                    <table class="um-table w-full border-collapse text-left">
+                      <thead>
+                        <tr>
+                          <th>Member</th>
+                          <th>Paket</th>
+                          <th>Status</th>
+                          <th>Sisa</th>
+                          <th>Kuota</th>
+                          <th>Catatan</th>
+                          <th class="text-right">Aksi</th>
+                        </tr>
+                      </thead>
+                      <tbody id="users-tbody">
+                        <tr><td colspan="7" class="um-empty">Memuat data member...</td></tr>
+                      </tbody>
+                    </table>
+                  </div>
+                  <footer class="um-footer">
+                    <span id="users-page-info" class="um-page-info">Halaman 1</span>
+                    <div class="um-pager">
+                      <button type="button" id="btn-users-prev" class="gd-btn gd-btn-secondary um-btn-sm">Sebelumnya</button>
+                      <button type="button" id="btn-users-next" class="gd-btn gd-btn-secondary um-btn-sm">Berikutnya</button>
+                    </div>
+                  </footer>
+                </div>
+
+                <!-- View: Tambah / Perpanjang -->
+                <div data-um-panel="add" hidden class="um-subpanel">
+                  <form id="form-adduser" class="um-form-grid um-form-2col">
+                    <label class="um-field">
+                      <span>Nomor WA</span>
+                      <input name="target" placeholder="6281234567890" required class="um-input" />
+                    </label>
+                    <label class="um-field">
+                      <span>Durasi</span>
+                      <input name="duration" value="30d" required class="um-input" />
+                    </label>
+                    <label class="um-field">
+                      <span>Paket</span>
+                      <select name="tier" class="um-input">
+                        <option value="free">Free</option>
+                        <option value="pro" selected>Pro</option>
+                        <option value="max">Max</option>
+                      </select>
+                    </label>
+                    <label class="um-field">
+                      <span>Catatan</span>
+                      <input name="note" placeholder="Opsional" class="um-input" />
+                    </label>
+                    <div class="um-form-actions">
+                      <button type="submit" class="gd-btn gd-btn-primary">Simpan member</button>
+                    </div>
+                  </form>
+                </div>
+
+                <!-- View: Atur Paket, Limit & Blokir -->
+                <div data-um-panel="manage" hidden class="um-subpanel">
+                  <form id="form-user-quick" class="um-form-grid um-form-2col">
+                    <label class="um-field">
+                      <span>Nomor target</span>
+                      <input id="uq-target" placeholder="6281234567890" class="um-input" />
+                    </label>
+                    <label class="um-field">
+                      <span>Paket</span>
+                      <select id="uq-level" class="um-input">
+                        <option value="free">Free</option>
+                        <option value="pro">Pro</option>
+                        <option value="max">Max</option>
+                      </select>
+                    </label>
+                    <label class="um-field">
+                      <span>Limit harian</span>
+                      <input id="uq-limit" type="number" min="0" value="50" class="um-input" />
+                    </label>
+                    <label class="um-field">
+                      <span>Alasan blokir</span>
+                      <input id="uq-reason" placeholder="Spam" class="um-input" />
+                    </label>
+                  </form>
+                  <div class="um-quick-actions">
+                    <button type="button" id="btn-uq-info" class="gd-btn gd-btn-secondary um-btn-sm">Info</button>
+                    <button type="button" id="btn-uq-level" class="gd-btn gd-btn-primary um-btn-sm">Atur paket</button>
+                    <button type="button" id="btn-uq-limit" class="gd-btn gd-btn-secondary um-btn-sm">Atur limit</button>
+                    <button type="button" id="btn-uq-reset" class="gd-btn gd-btn-secondary um-btn-sm">Reset limit</button>
+                    <button type="button" id="btn-uq-reset-all" class="gd-btn gd-btn-secondary um-btn-sm">Reset semua</button>
+                    <button type="button" id="btn-uq-ban" class="gd-btn um-btn-danger um-btn-sm">Blokir</button>
+                    <button type="button" id="btn-uq-unban" class="gd-btn gd-btn-secondary um-btn-sm">Buka blokir</button>
+                  </div>
+                </div>
+                <!-- View: Daftar Blokir -->
+                <div data-um-panel="blocked" hidden class="um-table-wrap overflow-x-auto">
+                  <table class="um-table w-full border-collapse text-left">
+                    <thead>
+                      <tr>
+                        <th>Nomor</th>
+                        <th>Alasan</th>
+                        <th>Waktu blokir</th>
+                        <th class="text-right">Aksi</th>
+                      </tr>
+                    </thead>
+                    <tbody id="ban-tbody">
+                      <tr><td colspan="4" class="um-empty">Belum ada nomor diblokir.</td></tr>
+                    </tbody>
+                  </table>
+                </div>
+              </article>
+            </div>
+          </section>

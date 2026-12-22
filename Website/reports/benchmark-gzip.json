@@ -1,0 +1,692 @@
+{
+  "baseline": "gzip",
+  "runs": 5,
+  "network": {
+    "download": 500000,
+    "upload": 125000,
+    "latency": 100
+  },
+  "browser": "Chrome/159.0.8154.108",
+  "results": [
+    {
+      "route": "/",
+      "ready": {
+        "before": 703,
+        "after": 479,
+        "ratio": 1.47
+      },
+      "load": {
+        "before": 703,
+        "after": 479,
+        "ratio": 1.47
+      },
+      "dom": {
+        "before": 583,
+        "after": 469,
+        "ratio": 1.24
+      },
+      "transferred": {
+        "before": 132597,
+        "after": 84690,
+        "ratio": 1.57
+      }
+    },
+    {
+      "route": "/login.html",
+      "ready": {
+        "before": 599,
+        "after": 315,
+        "ratio": 1.9
+      },
+      "load": {
+        "before": 599,
+        "after": 315,
+        "ratio": 1.9
+      },
+      "dom": {
+        "before": 423,
+        "after": 307,
+        "ratio": 1.38
+      },
+      "transferred": {
+        "before": 108593,
+        "after": 52392,
+        "ratio": 2.07
+      }
+    },
+    {
+      "route": "/daftar.html",
+      "ready": {
+        "before": 601,
+        "after": 313,
+        "ratio": 1.92
+      },
+      "load": {
+        "before": 601,
+        "after": 313,
+        "ratio": 1.92
+      },
+      "dom": {
+        "before": 421,
+        "after": 296,
+        "ratio": 1.42
+      },
+      "transferred": {
+        "before": 108698,
+        "after": 52481,
+        "ratio": 2.07
+      }
+    },
+    {
+      "route": "/dashboard.html",
+      "ready": {
+        "before": 1107,
+        "after": 441,
+        "ratio": 2.51
+      },
+      "load": {
+        "before": 948,
+        "after": 640,
+        "ratio": 1.48
+      },
+      "dom": {
+        "before": 662,
+        "after": 441,
+        "ratio": 1.5
+      },
+      "transferred": {
+        "before": 217161,
+        "after": 154028,
+        "ratio": 1.41
+      }
+    },
+    {
+      "route": "/kebijakan-privasi.html",
+      "ready": {
+        "before": 646,
+        "after": 442,
+        "ratio": 1.46
+      },
+      "load": {
+        "before": 646,
+        "after": 442,
+        "ratio": 1.46
+      },
+      "dom": {
+        "before": 633,
+        "after": 441,
+        "ratio": 1.44
+      },
+      "transferred": {
+        "before": 103264,
+        "after": 48462,
+        "ratio": 2.13
+      }
+    },
+    {
+      "route": "/syarat-ketentuan.html",
+      "ready": {
+        "before": 633,
+        "after": 348,
+        "ratio": 1.82
+      },
+      "load": {
+        "before": 633,
+        "after": 348,
+        "ratio": 1.82
+      },
+      "dom": {
+        "before": 348,
+        "after": 341,
+        "ratio": 1.02
+      },
+      "transferred": {
+        "before": 103414,
+        "after": 48609,
+        "ratio": 2.13
+      }
+    }
+  ],
+  "samples": [
+    {
+      "route": "/",
+      "variant": "original",
+      "n": 0,
+      "dom": 585,
+      "ready": 712,
+      "load": 712,
+      "transferred": 136310
+    },
+    {
+      "route": "/",
+      "variant": "current",
+      "n": 0,
+      "dom": 478,
+      "ready": 486,
+      "load": 486,
+      "transferred": 84690
+    },
+    {
+      "route": "/",
+      "variant": "current",
+      "n": 1,
+      "dom": 552,
+      "ready": 571,
+      "load": 571,
+      "transferred": 84690
+    },
+    {
+      "route": "/",
+      "variant": "original",
+      "n": 1,
+      "dom": 583,
+      "ready": 703,
+      "load": 703,
+      "transferred": 132597
+    },
+    {
+      "route": "/",
+      "variant": "original",
+      "n": 2,
+      "dom": 595,
+      "ready": 703,
+      "load": 703,
+      "transferred": 132597
+    },
+    {
+      "route": "/",
+      "variant": "current",
+      "n": 2,
+      "dom": 469,
+      "ready": 478,
+      "load": 478,
+      "transferred": 84690
+    },
+    {
+      "route": "/",
+      "variant": "current",
+      "n": 3,
+      "dom": 461,
+      "ready": 474,
+      "load": 474,
+      "transferred": 84690
+    },
+    {
+      "route": "/",
+      "variant": "original",
+      "n": 3,
+      "dom": 566,
+      "ready": 713,
+      "load": 713,
+      "transferred": 132597
+    },
+    {
+      "route": "/",
+      "variant": "original",
+      "n": 4,
+      "dom": 570,
+      "ready": 680,
+      "load": 680,
+      "transferred": 132597
+    },
+    {
+      "route": "/",
+      "variant": "current",
+      "n": 4,
+      "dom": 466,
+      "ready": 479,
+      "load": 479,
+      "transferred": 84690
+    },
+    {
+      "route": "/login.html",
+      "variant": "original",
+      "n": 0,
+      "dom": 407,
+      "ready": 583,
+      "load": 583,
+      "transferred": 108593
+    },
+    {
+      "route": "/login.html",
+      "variant": "current",
+      "n": 0,
+      "dom": 307,
+      "ready": 315,
+      "load": 315,
+      "transferred": 52392
+    },
+    {
+      "route": "/login.html",
+      "variant": "current",
+      "n": 1,
+      "dom": 306,
+      "ready": 313,
+      "load": 313,
+      "transferred": 52392
+    },
+    {
+      "route": "/login.html",
+      "variant": "original",
+      "n": 1,
+      "dom": 423,
+      "ready": 596,
+      "load": 596,
+      "transferred": 108593
+    },
+    {
+      "route": "/login.html",
+      "variant": "original",
+      "n": 2,
+      "dom": 423,
+      "ready": 599,
+      "load": 599,
+      "transferred": 108593
+    },
+    {
+      "route": "/login.html",
+      "variant": "current",
+      "n": 2,
+      "dom": 311,
+      "ready": 318,
+      "load": 318,
+      "transferred": 52392
+    },
+    {
+      "route": "/login.html",
+      "variant": "current",
+      "n": 3,
+      "dom": 305,
+      "ready": 313,
+      "load": 313,
+      "transferred": 52392
+    },
+    {
+      "route": "/login.html",
+      "variant": "original",
+      "n": 3,
+      "dom": 406,
+      "ready": 606,
+      "load": 606,
+      "transferred": 108593
+    },
+    {
+      "route": "/login.html",
+      "variant": "original",
+      "n": 4,
+      "dom": 428,
+      "ready": 610,
+      "load": 610,
+      "transferred": 108593
+    },
+    {
+      "route": "/login.html",
+      "variant": "current",
+      "n": 4,
+      "dom": 308,
+      "ready": 317,
+      "load": 317,
+      "transferred": 52392
+    },
+    {
+      "route": "/daftar.html",
+      "variant": "original",
+      "n": 0,
+      "dom": 421,
+      "ready": 592,
+      "load": 592,
+      "transferred": 108698
+    },
+    {
+      "route": "/daftar.html",
+      "variant": "current",
+      "n": 0,
+      "dom": 307,
+      "ready": 318,
+      "load": 318,
+      "transferred": 52481
+    },
+    {
+      "route": "/daftar.html",
+      "variant": "current",
+      "n": 1,
+      "dom": 299,
+      "ready": 313,
+      "load": 313,
+      "transferred": 52481
+    },
+    {
+      "route": "/daftar.html",
+      "variant": "original",
+      "n": 1,
+      "dom": 416,
+      "ready": 601,
+      "load": 601,
+      "transferred": 108698
+    },
+    {
+      "route": "/daftar.html",
+      "variant": "original",
+      "n": 2,
+      "dom": 425,
+      "ready": 601,
+      "load": 601,
+      "transferred": 108698
+    },
+    {
+      "route": "/daftar.html",
+      "variant": "current",
+      "n": 2,
+      "dom": 252,
+      "ready": 302,
+      "load": 302,
+      "transferred": 52481
+    },
+    {
+      "route": "/daftar.html",
+      "variant": "current",
+      "n": 3,
+      "dom": 296,
+      "ready": 314,
+      "load": 314,
+      "transferred": 52481
+    },
+    {
+      "route": "/daftar.html",
+      "variant": "original",
+      "n": 3,
+      "dom": 434,
+      "ready": 600,
+      "load": 600,
+      "transferred": 108698
+    },
+    {
+      "route": "/daftar.html",
+      "variant": "original",
+      "n": 4,
+      "dom": 420,
+      "ready": 602,
+      "load": 602,
+      "transferred": 108698
+    },
+    {
+      "route": "/daftar.html",
+      "variant": "current",
+      "n": 4,
+      "dom": 243,
+      "ready": 291,
+      "load": 291,
+      "transferred": 52481
+    },
+    {
+      "route": "/dashboard.html",
+      "variant": "original",
+      "n": 0,
+      "dom": 647,
+      "ready": 1092,
+      "load": 912,
+      "transferred": 217161
+    },
+    {
+      "route": "/dashboard.html",
+      "variant": "current",
+      "n": 0,
+      "dom": 441,
+      "ready": 441,
+      "load": 640,
+      "transferred": 154028
+    },
+    {
+      "route": "/dashboard.html",
+      "variant": "current",
+      "n": 1,
+      "dom": 438,
+      "ready": 438,
+      "load": 636,
+      "transferred": 154028
+    },
+    {
+      "route": "/dashboard.html",
+      "variant": "original",
+      "n": 1,
+      "dom": 662,
+      "ready": 1107,
+      "load": 938,
+      "transferred": 217161
+    },
+    {
+      "route": "/dashboard.html",
+      "variant": "original",
+      "n": 2,
+      "dom": 658,
+      "ready": 1073,
+      "load": 948,
+      "transferred": 217161
+    },
+    {
+      "route": "/dashboard.html",
+      "variant": "current",
+      "n": 2,
+      "dom": 424,
+      "ready": 424,
+      "load": 625,
+      "transferred": 154028
+    },
+    {
+      "route": "/dashboard.html",
+      "variant": "current",
+      "n": 3,
+      "dom": 489,
+      "ready": 489,
+      "load": 778,
+      "transferred": 154028
+    },
+    {
+      "route": "/dashboard.html",
+      "variant": "original",
+      "n": 3,
+      "dom": 682,
+      "ready": 1195,
+      "load": 950,
+      "transferred": 217161
+    },
+    {
+      "route": "/dashboard.html",
+      "variant": "original",
+      "n": 4,
+      "dom": 710,
+      "ready": 1216,
+      "load": 984,
+      "transferred": 217161
+    },
+    {
+      "route": "/dashboard.html",
+      "variant": "current",
+      "n": 4,
+      "dom": 557,
+      "ready": 556,
+      "load": 895,
+      "transferred": 154028
+    },
+    {
+      "route": "/kebijakan-privasi.html",
+      "variant": "original",
+      "n": 0,
+      "dom": 689,
+      "ready": 701,
+      "load": 701,
+      "transferred": 103264
+    },
+    {
+      "route": "/kebijakan-privasi.html",
+      "variant": "current",
+      "n": 0,
+      "dom": 269,
+      "ready": 426,
+      "load": 426,
+      "transferred": 48462
+    },
+    {
+      "route": "/kebijakan-privasi.html",
+      "variant": "current",
+      "n": 1,
+      "dom": 271,
+      "ready": 437,
+      "load": 437,
+      "transferred": 48462
+    },
+    {
+      "route": "/kebijakan-privasi.html",
+      "variant": "original",
+      "n": 1,
+      "dom": 612,
+      "ready": 625,
+      "load": 625,
+      "transferred": 103264
+    },
+    {
+      "route": "/kebijakan-privasi.html",
+      "variant": "original",
+      "n": 2,
+      "dom": 636,
+      "ready": 650,
+      "load": 650,
+      "transferred": 103264
+    },
+    {
+      "route": "/kebijakan-privasi.html",
+      "variant": "current",
+      "n": 2,
+      "dom": 456,
+      "ready": 470,
+      "load": 470,
+      "transferred": 48462
+    },
+    {
+      "route": "/kebijakan-privasi.html",
+      "variant": "current",
+      "n": 3,
+      "dom": 441,
+      "ready": 442,
+      "load": 442,
+      "transferred": 48462
+    },
+    {
+      "route": "/kebijakan-privasi.html",
+      "variant": "original",
+      "n": 3,
+      "dom": 633,
+      "ready": 646,
+      "load": 646,
+      "transferred": 103264
+    },
+    {
+      "route": "/kebijakan-privasi.html",
+      "variant": "original",
+      "n": 4,
+      "dom": 619,
+      "ready": 637,
+      "load": 637,
+      "transferred": 103264
+    },
+    {
+      "route": "/kebijakan-privasi.html",
+      "variant": "current",
+      "n": 4,
+      "dom": 441,
+      "ready": 452,
+      "load": 452,
+      "transferred": 48462
+    },
+    {
+      "route": "/syarat-ketentuan.html",
+      "variant": "original",
+      "n": 0,
+      "dom": 354,
+      "ready": 633,
+      "load": 633,
+      "transferred": 103414
+    },
+    {
+      "route": "/syarat-ketentuan.html",
+      "variant": "current",
+      "n": 0,
+      "dom": 346,
+      "ready": 354,
+      "load": 354,
+      "transferred": 48609
+    },
+    {
+      "route": "/syarat-ketentuan.html",
+      "variant": "current",
+      "n": 1,
+      "dom": 341,
+      "ready": 348,
+      "load": 348,
+      "transferred": 48609
+    },
+    {
+      "route": "/syarat-ketentuan.html",
+      "variant": "original",
+      "n": 1,
+      "dom": 326,
+      "ready": 613,
+      "load": 613,
+      "transferred": 103414
+    },
+    {
+      "route": "/syarat-ketentuan.html",
+      "variant": "original",
+      "n": 2,
+      "dom": 348,
+      "ready": 636,
+      "load": 636,
+      "transferred": 103414
+    },
+    {
+      "route": "/syarat-ketentuan.html",
+      "variant": "current",
+      "n": 2,
+      "dom": 323,
+      "ready": 324,
+      "load": 324,
+      "transferred": 48609
+    },
+    {
+      "route": "/syarat-ketentuan.html",
+      "variant": "current",
+      "n": 3,
+      "dom": 301,
+      "ready": 302,
+      "load": 302,
+      "transferred": 48609
+    },
+    {
+      "route": "/syarat-ketentuan.html",
+      "variant": "original",
+      "n": 3,
+      "dom": 457,
+      "ready": 622,
+      "load": 622,
+      "transferred": 103414
+    },
+    {
+      "route": "/syarat-ketentuan.html",
+      "variant": "original",
+      "n": 4,
+      "dom": 334,
+      "ready": 637,
+      "load": 637,
+      "transferred": 103414
+    },
+    {
+      "route": "/syarat-ketentuan.html",
+      "variant": "current",
+      "n": 4,
+      "dom": 373,
+      "ready": 384,
+      "load": 384,
+      "transferred": 48609
+    }
+  ]
+}

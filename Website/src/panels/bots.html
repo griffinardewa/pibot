@@ -1,0 +1,93 @@
+<section class="workspace-section flex flex-col gap-4" data-section="bots" hidden>
+            <!-- Top action bar -->
+            <div class="home-ctrl-bar bg-light-surface-container-lowest border border-light-outline-variant rounded-xl px-4 py-2.5">
+              <div class="flex items-center gap-2 min-w-0">
+                <span id="all-bots-count" class="text-[13px] font-semibold text-light-on-surface tabular-nums shrink-0">0 bot</span>
+                <span class="home-strip-sep" aria-hidden="true">·</span>
+                <span class="text-[12.5px] opacity-65 truncate">Pilih bot untuk membuka pengaturannya.</span>
+              </div>
+              <div class="flex items-center gap-2 shrink-0">
+                <button type="button" data-goto="billing:paket" class="gd-btn gd-btn-secondary">Lihat paket</button>
+                <button type="button" id="btn-bots-add-new" data-open-new-bot-modal="1" class="gd-btn gd-btn-primary">
+                  + Tambah bot
+                </button>
+              </div>
+            </div>
+
+            <!-- 4 clean flat KPI cards -->
+            <div class="home-kpi-grid" aria-label="Ringkasan semua bot">
+              <div class="home-kpi-card bg-light-surface-container-lowest border border-light-outline-variant rounded-xl cursor-default">
+                <span class="home-kpi-label">Total bot</span>
+                <div id="bots-kpi-total" class="home-kpi-value tabular-nums">0</div>
+              </div>
+              <div class="home-kpi-card bg-light-surface-container-lowest border border-light-outline-variant rounded-xl cursor-default">
+                <span class="home-kpi-label">Terhubung</span>
+                <div id="bots-kpi-online" class="home-kpi-value tabular-nums">0 dari 0</div>
+              </div>
+              <div class="home-kpi-card bg-light-surface-container-lowest border border-light-outline-variant rounded-xl cursor-default">
+                <span class="home-kpi-label">Slot grup</span>
+                <div id="bots-kpi-slots" class="home-kpi-value tabular-nums">0 / 0</div>
+              </div>
+              <div class="home-kpi-card bg-light-surface-container-lowest border border-light-outline-variant rounded-xl cursor-default">
+                <span class="home-kpi-label">Server WhatsApp</span>
+                <div id="bots-kpi-bridge" class="home-kpi-value text-[1.1rem]">Memeriksa…</div>
+              </div>
+            </div>
+
+            <!-- Bot cards grid -->
+            <div id="all-bots-grid" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-3.5"></div>
+
+            <!-- Balanced bottom 2-column grid -->
+            <div class="bots-bottom-grid">
+              <article class="um-card bg-light-surface-container-lowest border border-light-outline-variant rounded-xl p-5 flex flex-col gap-2">
+                <header class="um-header">
+                  <h2 class="um-title font-headline text-light-on-surface">Langkah cepat</h2>
+                  <button type="button" data-goto="channels:wa" class="um-link-btn home-link-primary">Tautkan WA →</button>
+                </header>
+                <div class="flex flex-col">
+                  <button type="button" data-goto="channels:personal" class="home-feed-item text-left w-full hover:opacity-85 cursor-pointer">
+                    <div class="home-feed-body">
+                      <span class="home-feed-title">Atur nomor pemilik &amp; Telegram</span>
+                      <span class="home-feed-sub">Kontrol bot langsung lewat WhatsApp dan Telegram.</span>
+                    </div>
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="opacity-40 shrink-0" aria-hidden="true"><polyline points="9 18 15 12 9 6"/></svg>
+                  </button>
+                  <button type="button" data-goto="community:groups" class="home-feed-item text-left w-full hover:opacity-85 cursor-pointer">
+                    <div class="home-feed-body">
+                      <span class="home-feed-title">Atur moderasi grup</span>
+                      <span class="home-feed-sub">Anti link, kata kasar, dan pesan sambutan anggota baru.</span>
+                    </div>
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="opacity-40 shrink-0" aria-hidden="true"><polyline points="9 18 15 12 9 6"/></svg>
+                  </button>
+                  <button type="button" data-goto="billing:paket" class="home-feed-item text-left w-full hover:opacity-85 cursor-pointer">
+                    <div class="home-feed-body">
+                      <span class="home-feed-title">Bandingkan paket Free, Pro &amp; Max</span>
+                      <span class="home-feed-sub">Lihat kapasitas grup dan fitur tambahan.</span>
+                    </div>
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="opacity-40 shrink-0" aria-hidden="true"><polyline points="9 18 15 12 9 6"/></svg>
+                  </button>
+                </div>
+              </article>
+
+              <article class="um-card bg-light-surface-container-lowest border border-light-outline-variant rounded-xl p-5 flex flex-col gap-2">
+                <header class="um-header">
+                  <h2 class="um-title font-headline text-light-on-surface">Ringkasan akun</h2>
+                  <button type="button" data-goto="billing:paket" class="um-link-btn home-link-primary">Lihat paket →</button>
+                </header>
+                <div class="flex flex-col">
+                  <div class="home-feed-item justify-between">
+                    <span class="home-feed-sub !opacity-70 !text-[.82rem]">Bot aktif</span>
+                    <strong id="bots-acc-online" class="text-[.84rem] font-semibold tabular-nums">0 terhubung</strong>
+                  </div>
+                  <div class="home-feed-item justify-between">
+                    <span class="home-feed-sub !opacity-70 !text-[.82rem]">Paket berbayar</span>
+                    <strong id="bots-kpi-paid" class="text-[.84rem] font-semibold tabular-nums">0 dari 0</strong>
+                  </div>
+                  <div class="home-feed-item justify-between">
+                    <span class="home-feed-sub !opacity-70 !text-[.82rem]">Telegram kontrol</span>
+                    <strong id="bots-acc-tg" class="text-[.84rem] font-semibold">Belum tertaut</strong>
+                  </div>
+                </div>
+              </article>
+            </div>
+          </section>

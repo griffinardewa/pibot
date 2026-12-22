@@ -1,0 +1,210 @@
+/* ===== Pibot Global Custom Select Popover ===== */
+.pv-select-wrap {
+  position: relative;
+  display: inline-flex;
+  align-items: stretch;
+  width: 100%;
+  min-width: 0;
+}
+
+.pv-select-wrap.pv-inline {
+  width: auto;
+  min-width: 140px;
+}
+
+.pv-select-native-hidden {
+  position: absolute !important;
+  width: 1px !important;
+  height: 1px !important;
+  padding: 0 !important;
+  margin: -1px !important;
+  overflow: hidden !important;
+  clip: rect(0, 0, 0, 0) !important;
+  white-space: nowrap !important;
+  border: 0 !important;
+  pointer-events: none !important;
+  user-select: none !important;
+}
+
+.pv-select-trigger {
+  width: 100%;
+  min-height: 38px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 7px 11px 7px 12px;
+  border-radius: 8px;
+  border: 1px solid #C2CFC2;
+  background: #FFFFFF;
+  color: #181D18;
+  font-family: "Instrument Sans", system-ui, sans-serif;
+  font-size: 13.5px;
+  font-weight: 500;
+  line-height: 1.35;
+  text-align: left;
+  cursor: pointer;
+  transition: border-color 140ms ease, box-shadow 140ms ease, background-color 140ms ease;
+}
+
+.pv-select-trigger:hover:not(:disabled) {
+  border-color: #6E7A70;
+  background: #FAFDFA;
+}
+
+.pv-select-trigger:focus-visible,
+.pv-select-trigger.is-open {
+  outline: none;
+  border-color: #005F33;
+  background: #FFFFFF;
+  box-shadow: 0 0 0 3px rgba(0, 95, 51, 0.14);
+}
+
+.pv-select-trigger:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+  background: #EAEFE8;
+}
+
+.pv-select-label {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.pv-select-label.is-placeholder {
+  color: #6E7A70;
+}
+
+.pv-select-chevron {
+  width: 16px;
+  height: 16px;
+  flex-shrink: 0;
+  color: #6E7A70;
+  transition: transform 160ms ease, color 160ms ease;
+}
+
+.pv-select-trigger.is-open .pv-select-chevron {
+  transform: rotate(180deg);
+  color: #005F33;
+}
+
+/* Floating Portal Popover */
+.pv-select-portal {
+  position: fixed;
+  z-index: 9999;
+  min-width: 180px;
+  background: #FFFFFF;
+  border: 1px solid #DCE5DA;
+  border-radius: 12px;
+  box-shadow: 0 16px 36px -8px rgba(15, 29, 20, 0.16), 0 4px 12px rgba(15, 29, 20, 0.06);
+  overflow: hidden;
+  animation: pvSelectIn 130ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.pv-select-portal.is-up {
+  animation: pvSelectInUp 130ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@keyframes pvSelectIn {
+  from { opacity: 0; transform: translateY(-4px) scale(0.985); }
+  to   { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+@keyframes pvSelectInUp {
+  from { opacity: 0; transform: translateY(4px) scale(0.985); }
+  to   { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+.pv-select-search-box {
+  padding: 8px;
+  border-bottom: 1px solid #EAEFE8;
+  background: #F6FBF3;
+}
+
+.pv-select-search {
+  width: 100%;
+  height: 32px;
+  padding: 0 10px;
+  border-radius: 8px;
+  border: 1px solid #BECABE;
+  background: #FFFFFF;
+  color: #181D18;
+  font-size: 12px;
+  font-family: "Instrument Sans", system-ui, sans-serif;
+}
+
+.pv-select-search:focus {
+  outline: none;
+  border-color: #005F33;
+  box-shadow: 0 0 0 2px rgba(0, 95, 51, 0.12);
+}
+
+.pv-select-options {
+  max-height: 248px;
+  overflow-y: auto;
+  padding: 6px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.pv-select-option {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 8px 10px;
+  border: 0;
+  border-radius: 9px;
+  background: transparent;
+  color: #181D18;
+  font-family: "Instrument Sans", system-ui, sans-serif;
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 1.35;
+  text-align: left;
+  cursor: pointer;
+  transition: background-color 100ms ease, color 100ms ease;
+}
+
+.pv-select-option:hover:not(:disabled),
+.pv-select-option.is-highlighted:not(:disabled) {
+  background: #F0F5ED;
+}
+
+.pv-select-option.is-selected {
+  background: #E6F6EB;
+  color: #005F33;
+  font-weight: 600;
+}
+
+.pv-select-option:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.pv-select-option-text {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.pv-select-check {
+  width: 15px;
+  height: 15px;
+  flex-shrink: 0;
+  color: #005F33;
+}
+
+.pv-select-empty {
+  padding: 14px 10px;
+  text-align: center;
+  font-size: 12px;
+  color: #6E7A70;
+}

@@ -1,0 +1,234 @@
+[
+  {
+    "width": 1440,
+    "height": 900,
+    "route": "/",
+    "pixels": 0
+  },
+  {
+    "width": 1440,
+    "height": 900,
+    "route": "/login.html?paket=pro30",
+    "pixels": 0
+  },
+  {
+    "width": 1440,
+    "height": 900,
+    "route": "/daftar.html",
+    "pixels": 0
+  },
+  {
+    "width": 1440,
+    "height": 900,
+    "route": "/kebijakan-privasi.html",
+    "pixels": 0
+  },
+  {
+    "width": 1440,
+    "height": 900,
+    "route": "/syarat-ketentuan.html",
+    "pixels": 0
+  },
+  {
+    "width": 1440,
+    "height": 900,
+    "route": "/dashboard.html#home",
+    "pixels": 0
+  },
+  {
+    "width": 1440,
+    "height": 900,
+    "route": "/dashboard.html#bots",
+    "pixels": 0
+  },
+  {
+    "width": 1440,
+    "height": 900,
+    "route": "/dashboard.html#channels:wa",
+    "pixels": 0
+  },
+  {
+    "width": 1440,
+    "height": 900,
+    "route": "/dashboard.html#channels:telegram",
+    "pixels": 0
+  },
+  {
+    "width": 1440,
+    "height": 900,
+    "route": "/dashboard.html#community:groups",
+    "pixels": 0
+  },
+  {
+    "width": 1440,
+    "height": 900,
+    "route": "/dashboard.html#messaging:direct",
+    "pixels": 0
+  },
+  {
+    "width": 1440,
+    "height": 900,
+    "route": "/dashboard.html#settings:features",
+    "pixels": 0
+  },
+  {
+    "width": 1440,
+    "height": 900,
+    "route": "/dashboard.html#billing:stats",
+    "pixels": 0
+  },
+  {
+    "width": 1440,
+    "height": 900,
+    "route": "/dashboard.html#workspace",
+    "pixels": 0
+  },
+  {
+    "width": 1440,
+    "height": 900,
+    "route": "/dashboard.html#logs:console",
+    "pixels": 0
+  },
+  {
+    "width": 1440,
+    "height": 900,
+    "route": "/dashboard.html#account",
+    "pixels": 0
+  },
+  {
+    "width": 1440,
+    "height": 900,
+    "route": "/dashboard.html#api",
+    "pixels": 0
+  },
+  {
+    "width": 1440,
+    "height": 900,
+    "route": "/dashboard.html",
+    "guest": true,
+    "pixels": 0
+  },
+  {
+    "width": 1440,
+    "height": 900,
+    "route": "/dashboard.html#home",
+    "dark": true,
+    "pixels": 0
+  },
+  {
+    "width": 390,
+    "height": 844,
+    "route": "/",
+    "pixels": 0
+  },
+  {
+    "width": 390,
+    "height": 844,
+    "route": "/login.html?paket=pro30",
+    "pixels": 0
+  },
+  {
+    "width": 390,
+    "height": 844,
+    "route": "/daftar.html",
+    "pixels": 0
+  },
+  {
+    "width": 390,
+    "height": 844,
+    "route": "/kebijakan-privasi.html",
+    "pixels": 0
+  },
+  {
+    "width": 390,
+    "height": 844,
+    "route": "/syarat-ketentuan.html",
+    "pixels": 0
+  },
+  {
+    "width": 390,
+    "height": 844,
+    "route": "/dashboard.html#home",
+    "pixels": 0
+  },
+  {
+    "width": 390,
+    "height": 844,
+    "route": "/dashboard.html#bots",
+    "pixels": 0
+  },
+  {
+    "width": 390,
+    "height": 844,
+    "route": "/dashboard.html#channels:wa",
+    "pixels": 0
+  },
+  {
+    "width": 390,
+    "height": 844,
+    "route": "/dashboard.html#channels:telegram",
+    "pixels": 0
+  },
+  {
+    "width": 390,
+    "height": 844,
+    "route": "/dashboard.html#community:groups",
+    "pixels": 0
+  },
+  {
+    "width": 390,
+    "height": 844,
+    "route": "/dashboard.html#messaging:direct",
+    "pixels": 0
+  },
+  {
+    "width": 390,
+    "height": 844,
+    "route": "/dashboard.html#settings:features",
+    "pixels": 0
+  },
+  {
+    "width": 390,
+    "height": 844,
+    "route": "/dashboard.html#billing:stats",
+    "pixels": 0
+  },
+  {
+    "width": 390,
+    "height": 844,
+    "route": "/dashboard.html#workspace",
+    "pixels": 0
+  },
+  {
+    "width": 390,
+    "height": 844,
+    "route": "/dashboard.html#logs:console",
+    "pixels": 0
+  },
+  {
+    "width": 390,
+    "height": 844,
+    "route": "/dashboard.html#account",
+    "pixels": 0
+  },
+  {
+    "width": 390,
+    "height": 844,
+    "route": "/dashboard.html#api",
+    "pixels": 0
+  },
+  {
+    "width": 390,
+    "height": 844,
+    "route": "/dashboard.html",
+    "guest": true,
+    "pixels": 0
+  },
+  {
+    "width": 390,
+    "height": 844,
+    "route": "/dashboard.html#home",
+    "dark": true,
+    "pixels": 0
+  }
+]

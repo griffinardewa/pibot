@@ -1,0 +1,275 @@
+<section class="workspace-section flex flex-col gap-6" data-section="billing" hidden>
+            <div class="subtabs-bar flex items-center gap-1 border-b border-light-outline-variant overflow-x-auto" data-subtabs="billing" role="tablist">
+              <button type="button" role="tab" class="subtab-btn h-10 px-4 border-b-2 border-light-primary text-light-primary font-label text-label-lg whitespace-nowrap" data-subtab="stats">Statistik</button>
+              <button type="button" role="tab" class="subtab-btn h-10 px-4 border-b-2 border-transparent text-light-on-surface-variant hover:text-light-on-surface font-label text-label-lg whitespace-nowrap" data-subtab="paket">Paket &amp; Tagihan</button>
+              <button type="button" role="tab" hidden class="subtab-btn h-10 px-4 border-b-2 border-transparent text-light-on-surface-variant hover:text-light-on-surface font-label text-label-lg whitespace-nowrap" data-subtab="aicredits">Kredit AI &amp; Voucher</button>
+            </div>
+
+            <!-- Sub-tab: Kredit AI & Voucher (botku.id Toko parity, Belum ada dibot) -->
+            <div class="subtab-pane flex flex-col gap-4" data-pane="billing:aicredits" hidden>
+              <div class="grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_340px] gap-4 items-start">
+                <article class="bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-4 shadow-sm flex flex-col gap-3.5">
+                  <div class="flex items-center justify-between gap-2 pb-2.5 border-b border-light-outline-variant/60">
+                    <div class="flex flex-col gap-0.5 min-w-0">
+                      <h2 class="font-headline text-[15px] font-semibold text-light-on-surface">Paket Kredit AI</h2>
+                      <p class="font-body text-[12px] text-light-on-surface-variant">Tambahan kuota kredit AI untuk balasan cerdas di bot WhatsApp Anda.</p>
+                    </div>
+                    <span class="px-2 py-0.5 rounded-full bg-light-warning-container text-light-on-warning-container font-label text-[10.5px] font-semibold shrink-0">Segera Hadir</span>
+                  </div>
+                  <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+                    <div class="p-3.5 rounded-lg border border-light-outline-variant bg-light-surface-container-low/60 flex flex-col gap-1">
+                      <span class="font-label text-[11.5px] font-semibold text-light-on-surface-variant">Starter AI</span>
+                      <strong class="font-headline text-[19px] font-bold text-light-on-surface tabular-nums">10.000 Kredit</strong>
+                      <span class="font-body text-[11.5px] text-light-on-surface-variant">Untuk grup kecil &amp; uji coba.</span>
+                    </div>
+                    <div class="p-3.5 rounded-lg border border-[#B8DEC4] bg-[#F4FBF6] flex flex-col gap-1">
+                      <div class="flex items-center justify-between gap-1">
+                        <span class="font-label text-[11.5px] font-semibold text-light-primary">Pro AI</span>
+                        <span class="px-1.5 py-0.5 rounded bg-white border border-[#CBE4D0] font-label text-[9.5px] font-semibold text-light-primary">Populer</span>
+                      </div>
+                      <strong class="font-headline text-[19px] font-bold text-light-on-surface tabular-nums">50.000 Kredit</strong>
+                      <span class="font-body text-[11.5px] text-light-on-surface-variant">Untuk komunitas aktif harian.</span>
+                    </div>
+                    <div class="p-3.5 rounded-lg border border-light-outline-variant bg-light-surface-container-low/60 flex flex-col gap-1">
+                      <span class="font-label text-[11.5px] font-semibold text-light-on-surface-variant">Max AI</span>
+                      <strong class="font-headline text-[19px] font-bold text-light-on-surface tabular-nums">150.000 Kredit</strong>
+                      <span class="font-body text-[11.5px] text-light-on-surface-variant">Untuk banyak grup bertrafik tinggi.</span>
+                    </div>
+                  </div>
+                </article>
+                <article class="bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-4 shadow-sm flex flex-col gap-3">
+                  <div class="flex items-center justify-between gap-2 pb-2 border-b border-light-outline-variant/60">
+                    <h3 class="font-headline text-[15px] font-semibold text-light-on-surface">Ringkasan Kredit</h3>
+                    <span class="font-label text-[11px] text-light-on-surface-variant">Pratinjau</span>
+                  </div>
+                  <input type="text" disabled placeholder="Kode voucher (opsional)" class="h-8 px-2.5 rounded-md border border-light-outline-variant bg-light-surface-container-low font-mono text-[12px] opacity-75" />
+                  <div class="flex items-center justify-between text-[13px] pt-2 border-t border-light-outline-variant/60">
+                    <strong class="font-headline text-[14px] text-light-on-surface">Total</strong>
+                    <strong class="font-headline text-[16px] text-light-primary tabular-nums">Rp0</strong>
+                  </div>
+                  <button type="button" disabled class="h-9 rounded-md bg-light-surface-container border border-light-outline-variant text-light-on-surface-variant font-label text-[12.5px] opacity-75 cursor-not-allowed">Segera Tersedia</button>
+                </article>
+              </div>
+            </div>
+
+            <!-- Sub-tab: Stats & Backup -->
+            <div class="subtab-pane statistics-page" data-pane="billing:stats">
+              <article class="statistics-summary bg-light-surface-container-lowest border border-light-outline-variant rounded-xl p-5 flex flex-col gap-4">
+                <div class="flex flex-wrap items-center justify-between gap-3">
+                  <div class="statistics-intro">
+                    <h2>Ringkasan bot</h2>
+                    <p>Total dan metrik untuk bot yang sedang dipilih.</p>
+                  </div>
+                  <div class="flex flex-wrap items-center gap-3">
+                    <div class="statistics-report">
+                      <span>Laporan otomatis</span>
+                      <div class="statistics-report-options" role="group" aria-label="Jadwal laporan otomatis">
+                        <button type="button" data-autoreport="off" class="h-8 px-3 rounded bg-light-surface-container-lowest border border-light-outline-variant font-label text-label-sm">Off</button>
+                        <button type="button" data-autoreport="hourly" class="h-8 px-3 rounded bg-light-surface-container-lowest border border-light-outline-variant font-label text-label-sm">Per Jam</button>
+                        <button type="button" data-autoreport="daily" class="h-8 px-3 rounded bg-light-surface-container-lowest border border-light-outline-variant font-label text-label-sm">Harian</button>
+                      </div>
+                    </div>
+                    <div class="flex items-center gap-1.5">
+                      <button type="button" id="btn-stats-export-csv" class="gd-btn gd-btn-secondary um-btn-sm">Export CSV</button>
+                      <button type="button" id="btn-stats-export-json" class="gd-btn gd-btn-secondary um-btn-sm">JSON</button>
+                    </div>
+                  </div>
+                </div>
+                <div id="stats-kv" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3"></div>
+              </article>
+
+              <article class="statistics-activity bg-light-surface-container-lowest border border-light-outline-variant rounded-xl">
+                <div class="statistics-activity-heading">
+                  <div class="statistics-intro"><h2>Aktivitas pesan</h2><p>Grafik harian tersedia sejak pencatatan dimulai.</p></div>
+                  <div class="flex flex-wrap items-center gap-2">
+                    <select id="statistics-group-filter" data-native-select="1" aria-label="Filter grup" class="um-input min-w-[140px]">
+                      <option value="">Semua grup</option>
+                    </select>
+                    <label class="statistics-period">Periode
+                      <select id="statistics-period" data-native-select="1">
+                        <option value="0" selected>Sejak awal</option>
+                        <option value="1">Hari ini</option>
+                        <option value="7">7 hari</option>
+                        <option value="30">30 hari</option>
+                        <option value="90">90 hari</option>
+                      </select>
+                    </label>
+                  </div>
+                </div>
+                <div class="statistics-activity-body">
+                  <div class="statistics-plot">
+                    <div id="statistics-chart" class="statistics-chart" aria-label="Grafik pesan harian"></div>
+                    <div class="statistics-legend"><span>Pesan masuk</span><span>Pesan keluar</span></div>
+                    <p id="statistics-history-note" class="statistics-history-note" role="status"></p>
+                  </div>
+                  <div id="statistics-period-summary" class="statistics-period-summary"></div>
+                </div>
+              </article>
+
+              <!-- Insights: real averages, reply ratio, command success/latency & category share -->
+              <div class="stat-insights-grid">
+                <article class="um-card bg-light-surface-container-lowest border border-light-outline-variant rounded-xl p-5 flex flex-col gap-3">
+                  <header class="um-header">
+                    <h2 class="um-title font-headline text-light-on-surface">Rasio &amp; performa</h2>
+                  </header>
+                  <div id="statistics-metrics-grid" class="stat-metrics-grid"></div>
+                </article>
+                <article class="um-card bg-light-surface-container-lowest border border-light-outline-variant rounded-xl p-5 flex flex-col gap-3">
+                  <header class="um-header">
+                    <h2 class="um-title font-headline text-light-on-surface">Distribusi kategori fitur</h2>
+                  </header>
+                  <div id="statistics-category-bars" class="flex flex-col gap-2.5"></div>
+                </article>
+              </div>
+
+              <div class="statistics-rankings">
+                <article class="bg-light-surface-container-lowest border border-light-outline-variant rounded-xl">
+                  <div class="statistics-intro"><h2 id="statistics-feature-title">Perintah terpopuler</h2><p id="statistics-feature-description">Jumlah penggunaan perintah sejak awal.</p></div>
+                  <ol id="statistics-features" class="statistics-feature-list" aria-label="Peringkat perintah"></ol>
+                </article>
+                <article class="bg-light-surface-container-lowest border border-light-outline-variant rounded-xl">
+                  <div class="statistics-intro"><h2>Member teraktif</h2><p>Pesan dan perintah pada periode terpilih.</p></div>
+                  <div class="statistics-table-wrap"><table><thead><tr><th>Member</th><th>Pesan</th><th>Perintah</th></tr></thead><tbody id="statistics-members"></tbody></table></div>
+                </article>
+                <article class="bg-light-surface-container-lowest border border-light-outline-variant rounded-xl">
+                  <div class="statistics-intro"><h2>Grup teramai</h2><p>Jumlah pesan masuk per grup sejak pencatatan dimulai.</p></div>
+                  <div class="statistics-table-wrap"><table><thead><tr><th>Grup</th><th>Pesan</th></tr></thead><tbody id="statistics-groups"></tbody></table></div>
+                </article>
+              </div>
+
+              <!-- Advanced metrics awaiting backend tracking (honest empty states) -->
+              <article class="um-card bg-light-surface-container-lowest border border-light-outline-variant rounded-xl p-5 flex flex-col gap-3">
+                <header class="um-header">
+                  <div>
+                    <div class="flex items-center gap-2 flex-wrap">
+                      <h2 class="um-title font-headline text-light-on-surface">Metrik lanjutan</h2>
+                      <span data-need-backend class="pb-badge-unimplemented">Segera Hadir</span>
+                    </div>
+                    <p class="gd-subtitle">Akan terisi otomatis setelah pencatatan backend diaktifkan.</p>
+                  </div>
+                </header>
+                <div class="stat-advanced-grid">
+                  <div class="stat-adv-cell">
+                    <span>Jam tersibuk (24×7)</span>
+                    <strong>Belum tercatat</strong>
+                  </div>
+                  <div class="stat-adv-cell">
+                    <span>Moderasi otomatis</span>
+                    <strong>Belum tercatat</strong>
+                    <small>Anti link · spam · kata kasar · kick</small>
+                  </div>
+                  <div class="stat-adv-cell">
+                    <span>Pertumbuhan member</span>
+                    <strong>Belum tercatat</strong>
+                    <small>Masuk vs keluar grup</small>
+                  </div>
+                  <div class="stat-adv-cell">
+                    <span>Error detail perintah</span>
+                    <strong>Belum tercatat</strong>
+                    <small>Timeout · link gagal · limit habis</small>
+                  </div>
+                  <div class="stat-adv-cell">
+                    <span>Latency engine WA</span>
+                    <strong>Belum tercatat</strong>
+                    <small>Waktu dari pesan masuk ke balasan</small>
+                  </div>
+                  <div class="stat-adv-cell">
+                    <span>Efektivitas broadcast</span>
+                    <strong>Belum tercatat</strong>
+                    <small>Terkirim vs gagal tiap siaran</small>
+                  </div>
+                </div>
+              </article>
+            </div>
+
+            <!-- Sub-tab: Paket & Tagihan -->
+            <div class="subtab-pane flex flex-col gap-4" data-pane="billing:paket" hidden>
+              <!-- Dynamic Plan Cards -->
+              <div id="plans-cards-grid" class="grid grid-cols-1 md:grid-cols-3 lg:grid-cols-4 gap-3.5 items-stretch"></div>
+
+              <div class="billing-paket-grid">
+                <div class="flex flex-col gap-4 min-w-0">
+                  <article class="um-card bg-light-surface-container-lowest border border-light-outline-variant rounded-xl p-5 flex flex-col gap-3">
+                    <header class="um-header">
+                      <div>
+                        <h2 class="um-title font-headline text-light-on-surface">Paket bot aktif</h2>
+                        <p class="gd-subtitle">Kuota dan masa berlaku untuk bot yang sedang dipilih.</p>
+                      </div>
+                    </header>
+                    <div id="sub-status-kv" class="grid grid-cols-2 sm:grid-cols-4 gap-3 [&>div]:!p-0 [&>div]:!bg-transparent [&>div]:!border-0 [&>div]:!rounded-none [&>div>span]:!text-[11.5px] [&>div>span]:!opacity-60 [&>div>strong]:!text-[13.5px] [&>div>strong]:!font-semibold [&>div>strong]:!mt-0.5"></div>
+                  </article>
+
+                  <article class="um-card bg-light-surface-container-lowest border border-light-outline-variant rounded-xl p-5 flex flex-col gap-3 min-w-0">
+                    <header class="um-header">
+                      <div>
+                        <h2 class="um-title font-headline text-light-on-surface">Riwayat tagihan</h2>
+                        <p class="gd-subtitle">Daftar invoice dan status pembayaran Anda.</p>
+                      </div>
+                    </header>
+                    <div class="um-table-wrap overflow-x-auto">
+                      <table class="um-table w-full border-collapse text-left">
+                        <thead>
+                          <tr>
+                            <th>Invoice</th>
+                            <th>Paket</th>
+                            <th>Perangkat</th>
+                            <th>Nominal</th>
+                            <th>Status</th>
+                            <th>Tanggal</th>
+                          </tr>
+                        </thead>
+                        <tbody id="orders-tbody">
+                          <tr><td colspan="6" class="um-empty">Belum ada riwayat order.</td></tr>
+                        </tbody>
+                      </table>
+                    </div>
+                  </article>
+                </div>
+
+                <aside id="order-summary-card" class="um-card bg-light-surface-container-lowest border border-light-outline-variant rounded-xl p-5 flex flex-col gap-3.5">
+                  <header class="um-header">
+                    <div class="min-w-0">
+                      <h2 class="um-title font-headline text-light-on-surface">Ringkasan order</h2>
+                      <p id="order-summary-bot" class="gd-subtitle truncate">-</p>
+                    </div>
+                  </header>
+
+                  <form id="form-create-order" class="flex flex-col gap-2.5">
+                    <label class="um-field" for="order-plan-select">
+                      <span>Paket pilihan</span>
+                      <select id="order-plan-select" data-native-select="1" required class="um-input w-full"></select>
+                    </label>
+                    <div class="flex items-center gap-1.5">
+                      <input id="order-voucher-input" type="text" placeholder="Kode voucher (opsional)" class="um-input flex-1 min-w-0 font-mono uppercase" />
+                      <button type="button" id="btn-apply-voucher" class="gd-btn gd-btn-secondary">Pakai</button>
+                    </div>
+                    <p id="order-voucher-msg" hidden class="text-[11.5px] leading-snug"></p>
+                    <input id="order-note" type="text" placeholder="Catatan / atas nama (opsional)" class="um-input w-full" />
+                    <label class="um-field" for="order-payment-method">
+                      <span>Metode pembayaran</span>
+                      <select id="order-payment-method" class="um-input w-full" data-native-select="1"><option value="manual">Pembayaran manual</option><option value="wallet">Saldo akun</option></select>
+                    </label>
+                    <p id="order-wallet-balance" class="text-[12px]"></p>
+                  </form>
+
+                  <div class="flex flex-col gap-1.5 pt-3 border-t border-light-outline-variant/60 text-[12.5px]">
+                    <div class="flex items-center justify-between opacity-75">
+                      <span id="order-summary-plan-label" class="truncate">-</span>
+                      <span id="order-summary-plan-price" class="tabular-nums shrink-0">Rp0</span>
+                    </div>
+                    <span id="order-summary-subtotal" hidden>Rp0</span>
+                    <div id="order-summary-discount-row" hidden class="flex items-center justify-between text-light-primary">
+                      <span>Diskon voucher</span>
+                      <span id="order-summary-discount" class="tabular-nums">-Rp0</span>
+                    </div>
+                    <div class="flex items-center justify-between pt-2 border-t border-light-outline-variant/60">
+                      <strong class="text-[13.5px] font-semibold">Total bayar</strong>
+                      <strong id="order-summary-total" class="text-[16px] font-bold text-light-primary tabular-nums">Rp0</strong>
+                    </div>
+                  </div>
+
+                  <button type="button" id="btn-confirm-order" class="gd-btn gd-btn-primary w-full !h-9">Buat order</button>
+                </aside>
+              </div>
+            </div>
+          </section>

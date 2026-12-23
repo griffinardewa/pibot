@@ -1,4 +1,5 @@
 <<<<<<< HEAD
+<<<<<<< HEAD
 # Pibot.id
 
 Folder ini menyatukan **Website** (frontend Eleventy + PostCSS + esbuild + Fastify dan backend Go API di `Website/api`), **WhatsApp Bot**, dan **Telegram Bot** dalam satu susunan bersih.
@@ -47,3 +48,6 @@ Perintah tambahan:
 =======
 # Pibot.id
 >>>>>>> 20ba57859bd025a742673d823d4dc8aee162cb46
+=======
+# pibot
+>>>>>>> 9e3428cbbfe693a44da9323b5051d9faa8df4186

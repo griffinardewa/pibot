@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # Pibot.id
 
 Folder ini menyatukan **Website** (frontend Eleventy + PostCSS + esbuild + Fastify dan backend Go API di `Website/api`), **WhatsApp Bot**, dan **Telegram Bot** dalam satu susunan bersih.
@@ -43,3 +44,6 @@ Perintah tambahan:
 - `build-all.bat` — menjalankan Go unit tests, build binary ke `Website/.runtime/`, dan build frontend.
 - `restart-api.bat` — build ulang dan restart `pibot-api.exe` tanpa mematikan bot WA/Telegram.
 - `cd "Website" && npm run health` — cek ulang status API, database, WhatsApp, Telegram, dan event bus.
+=======
+# Pibot.id
+>>>>>>> 20ba57859bd025a742673d823d4dc8aee162cb46

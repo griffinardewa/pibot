@@ -18,6 +18,7 @@ import (
 
 	coreanalytics "pibot/shared/core/analytics"
 	"pibot/shared/core/bus"
+	"pibot/shared/core/business"
 	"pibot/shared/core/communication"
 	"pibot/shared/core/control"
 	coredb "pibot/shared/core/db"
@@ -146,6 +147,7 @@ func runManaged(ctx context.Context, cfg config.Config) {
 	controlSvc.SetCommunication(communication.New(pool))
 	mgr.SetGlobalSettings(settingsMgr)
 	mgr.SetMessaging(messaging.NewStore(pool, eventBus))
+	mgr.SetBusinessStore(business.NewStore(pool))
 	mgr.SetSQLDB(sqlDB)
 	analytics := coreanalytics.NewPostgresTracker(pool)
 	quota := coreguard.NewPostgresQuotaLedger(pool, 50, 0)

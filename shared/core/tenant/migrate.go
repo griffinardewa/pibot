@@ -78,6 +78,7 @@ CREATE TABLE IF NOT EXISTS bots (
     status          TEXT NOT NULL DEFAULT 'pending',
     power_level     TEXT NOT NULL DEFAULT 'active',
     pool            TEXT NOT NULL DEFAULT 'free',
+    bot_mode        TEXT NOT NULL DEFAULT 'community' CHECK (bot_mode IN ('community', 'business')),
     created_at      TIMESTAMPTZ NOT NULL DEFAULT NOW(),
     updated_at      TIMESTAMPTZ NOT NULL DEFAULT NOW()
 );
@@ -87,12 +88,176 @@ CREATE UNIQUE INDEX IF NOT EXISTS idx_bots_wa_jid_unique
     WHERE wa_jid <> '';
 
 ALTER TABLE bots ADD COLUMN IF NOT EXISTS wa_device_jid TEXT NOT NULL DEFAULT '';
+ALTER TABLE bots ADD COLUMN IF NOT EXISTS bot_mode TEXT NOT NULL DEFAULT 'community';
 CREATE UNIQUE INDEX IF NOT EXISTS idx_bots_wa_device_jid_unique
     ON bots (wa_device_jid) WHERE wa_device_jid <> '';
 CREATE INDEX IF NOT EXISTS idx_bots_active_restore ON bots (id)
     WHERE status IN ('pairing', 'connected', 'reconnecting');
 
 CREATE INDEX IF NOT EXISTS idx_bots_tenant_id ON bots (tenant_id);
+CREATE INDEX IF NOT EXISTS idx_bots_tenant_mode ON bots (tenant_id, bot_mode);
+
+CREATE TABLE IF NOT EXISTS business_profiles (
+    bot_id                  TEXT PRIMARY KEY REFERENCES bots(id) ON DELETE CASCADE,
+    tenant_id               TEXT NOT NULL REFERENCES tenants(id) ON DELETE CASCADE,
+    business_name           TEXT NOT NULL DEFAULT '',
+    category                TEXT NOT NULL DEFAULT '',
+    description             TEXT NOT NULL DEFAULT '',
+    address                 TEXT NOT NULL DEFAULT '',
+    timezone                TEXT NOT NULL DEFAULT 'Asia/Jakarta',
+    operating_hours         JSONB NOT NULL DEFAULT '{}'::jsonb,
+    away_message            TEXT NOT NULL DEFAULT '',
+    greeting_message        TEXT NOT NULL DEFAULT '',
+    payment_info            JSONB NOT NULL DEFAULT '{}'::jsonb,
+    order_notify_group_jid  TEXT NOT NULL DEFAULT '',
+    auto_pause_minutes      INT NOT NULL DEFAULT 30,
+    updated_at              TIMESTAMPTZ NOT NULL DEFAULT NOW()
+);
+
+CREATE INDEX IF NOT EXISTS idx_business_profiles_tenant ON business_profiles (tenant_id);
+
+CREATE TABLE IF NOT EXISTS business_faqs (
+    id          BIGSERIAL PRIMARY KEY,
+    bot_id      TEXT NOT NULL REFERENCES bots(id) ON DELETE CASCADE,
+    tenant_id   TEXT NOT NULL REFERENCES tenants(id) ON DELETE CASCADE,
+    keywords    TEXT[] NOT NULL DEFAULT '{}',
+    match_type  TEXT NOT NULL DEFAULT 'contains' CHECK (match_type IN ('contains', 'exact', 'starts_with')),
+    reply_text  TEXT NOT NULL,
+    priority    INT NOT NULL DEFAULT 0,
+    enabled     BOOLEAN NOT NULL DEFAULT TRUE,
+    hit_count   BIGINT NOT NULL DEFAULT 0,
+    created_at  TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+    updated_at  TIMESTAMPTZ NOT NULL DEFAULT NOW()
+);
+
+CREATE INDEX IF NOT EXISTS idx_business_faqs_bot_enabled
+    ON business_faqs (bot_id, enabled, priority DESC);
+CREATE INDEX IF NOT EXISTS idx_business_faqs_tenant
+    ON business_faqs (tenant_id);
+
+CREATE TABLE IF NOT EXISTS business_customers (
+    id              BIGSERIAL PRIMARY KEY,
+    bot_id          TEXT NOT NULL REFERENCES bots(id) ON DELETE CASCADE,
+    tenant_id       TEXT NOT NULL REFERENCES tenants(id) ON DELETE CASCADE,
+    jid             TEXT NOT NULL,
+    phone           TEXT NOT NULL DEFAULT '',
+    name            TEXT NOT NULL DEFAULT '',
+    address         TEXT NOT NULL DEFAULT '',
+    notes           TEXT NOT NULL DEFAULT '',
+    source          TEXT NOT NULL DEFAULT 'wa_dm',
+    total_orders    INT NOT NULL DEFAULT 0,
+    total_spent     BIGINT NOT NULL DEFAULT 0,
+    last_message_at TIMESTAMPTZ,
+    handoff_active  BOOLEAN NOT NULL DEFAULT FALSE,
+    handoff_until   TIMESTAMPTZ,
+    created_at      TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+    updated_at      TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+    UNIQUE (bot_id, jid)
+);
+
+CREATE INDEX IF NOT EXISTS idx_business_customers_bot_recent
+    ON business_customers (bot_id, last_message_at DESC NULLS LAST);
+CREATE INDEX IF NOT EXISTS idx_business_customers_tenant
+    ON business_customers (tenant_id);
+
+CREATE TABLE IF NOT EXISTS business_tags (
+    id          BIGSERIAL PRIMARY KEY,
+    bot_id      TEXT NOT NULL REFERENCES bots(id) ON DELETE CASCADE,
+    tenant_id   TEXT NOT NULL REFERENCES tenants(id) ON DELETE CASCADE,
+    name        TEXT NOT NULL,
+    color       TEXT NOT NULL DEFAULT '#16a34a',
+    created_at  TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+    UNIQUE (bot_id, name)
+);
+
+CREATE TABLE IF NOT EXISTS business_customer_tags (
+    customer_id BIGINT NOT NULL REFERENCES business_customers(id) ON DELETE CASCADE,
+    tag_id      BIGINT NOT NULL REFERENCES business_tags(id) ON DELETE CASCADE,
+    PRIMARY KEY (customer_id, tag_id)
+);
+
+CREATE TABLE IF NOT EXISTS business_products (
+    id          BIGSERIAL PRIMARY KEY,
+    bot_id      TEXT NOT NULL REFERENCES bots(id) ON DELETE CASCADE,
+    tenant_id   TEXT NOT NULL REFERENCES tenants(id) ON DELETE CASCADE,
+    sku         TEXT NOT NULL DEFAULT '',
+    name        TEXT NOT NULL,
+    category    TEXT NOT NULL DEFAULT '',
+    description TEXT NOT NULL DEFAULT '',
+    price       BIGINT NOT NULL DEFAULT 0 CHECK (price >= 0),
+    stock       INT NOT NULL DEFAULT 0 CHECK (stock >= 0),
+    is_preorder BOOLEAN NOT NULL DEFAULT FALSE,
+    active      BOOLEAN NOT NULL DEFAULT TRUE,
+    created_at  TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+    updated_at  TIMESTAMPTZ NOT NULL DEFAULT NOW()
+);
+
+CREATE INDEX IF NOT EXISTS idx_business_products_bot_active
+    ON business_products (bot_id, active, name ASC);
+CREATE INDEX IF NOT EXISTS idx_business_products_tenant
+    ON business_products (tenant_id);
+
+CREATE TABLE IF NOT EXISTS business_orders (
+    id               BIGSERIAL PRIMARY KEY,
+    invoice_no       TEXT NOT NULL,
+    bot_id           TEXT NOT NULL REFERENCES bots(id) ON DELETE CASCADE,
+    tenant_id        TEXT NOT NULL REFERENCES tenants(id) ON DELETE CASCADE,
+    customer_id      BIGINT REFERENCES business_customers(id) ON DELETE SET NULL,
+    customer_name    TEXT NOT NULL DEFAULT '',
+    customer_phone   TEXT NOT NULL DEFAULT '',
+    status           TEXT NOT NULL DEFAULT 'new' CHECK (status IN ('new', 'awaiting_payment', 'paid', 'shipped', 'completed', 'cancelled')),
+    items            JSONB NOT NULL DEFAULT '[]'::jsonb,
+    subtotal         BIGINT NOT NULL DEFAULT 0,
+    shipping_cost    BIGINT NOT NULL DEFAULT 0,
+    discount         BIGINT NOT NULL DEFAULT 0,
+    total            BIGINT NOT NULL DEFAULT 0,
+    shipping_address TEXT NOT NULL DEFAULT '',
+    courier          TEXT NOT NULL DEFAULT '',
+    tracking_no      TEXT NOT NULL DEFAULT '',
+    notes            TEXT NOT NULL DEFAULT '',
+    created_at       TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+    updated_at       TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+    UNIQUE (bot_id, invoice_no)
+);
+
+CREATE INDEX IF NOT EXISTS idx_business_orders_bot_status
+    ON business_orders (bot_id, status, created_at DESC);
+CREATE INDEX IF NOT EXISTS idx_business_orders_tenant
+    ON business_orders (tenant_id);
+
+CREATE TABLE IF NOT EXISTS business_messages (
+    id          BIGSERIAL PRIMARY KEY,
+    bot_id      TEXT NOT NULL REFERENCES bots(id) ON DELETE CASCADE,
+    tenant_id   TEXT NOT NULL REFERENCES tenants(id) ON DELETE CASCADE,
+    customer_id BIGINT REFERENCES business_customers(id) ON DELETE SET NULL,
+    jid         TEXT NOT NULL,
+    direction   TEXT NOT NULL CHECK (direction IN ('in', 'out')),
+    sender_type TEXT NOT NULL CHECK (sender_type IN ('customer', 'bot', 'admin')),
+    body        TEXT NOT NULL,
+    created_at  TIMESTAMPTZ NOT NULL DEFAULT NOW()
+);
+
+CREATE INDEX IF NOT EXISTS idx_business_messages_thread
+    ON business_messages (bot_id, jid, created_at DESC);
+CREATE INDEX IF NOT EXISTS idx_business_messages_tenant_date
+    ON business_messages (tenant_id, bot_id, created_at DESC);
+
+CREATE TABLE IF NOT EXISTS business_followups (
+    id               BIGSERIAL PRIMARY KEY,
+    bot_id           TEXT NOT NULL REFERENCES bots(id) ON DELETE CASCADE,
+    tenant_id        TEXT NOT NULL REFERENCES tenants(id) ON DELETE CASCADE,
+    name             TEXT NOT NULL,
+    trigger_type     TEXT NOT NULL DEFAULT 'unpaid_order' CHECK (trigger_type IN ('unpaid_order', 'completed_order')),
+    delay_hours      INT NOT NULL DEFAULT 3 CHECK (delay_hours >= 1 AND delay_hours <= 720),
+    message_template TEXT NOT NULL,
+    enabled          BOOLEAN NOT NULL DEFAULT TRUE,
+    sent_count       BIGINT NOT NULL DEFAULT 0,
+    created_at       TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+    updated_at       TIMESTAMPTZ NOT NULL DEFAULT NOW()
+);
+
+CREATE INDEX IF NOT EXISTS idx_business_followups_bot
+    ON business_followups (bot_id, enabled);
 
 CREATE TABLE IF NOT EXISTS bot_access_policies (
     bot_id               TEXT PRIMARY KEY REFERENCES bots(id) ON DELETE CASCADE,
@@ -339,8 +504,7 @@ CREATE TABLE IF NOT EXISTS plans (
 );
 
 INSERT INTO plans (id, name, price_idr, duration_days, max_bots, daily_quota, is_active, sort_order) VALUES
-    ('free', 'Free Plan', 0, 0, 1, 50, TRUE, 1),
-    ('paid', 'Paid Plan', 25000, 30, 5, 1000, TRUE, 2)
+    ('free', 'Free Plan', 0, 0, 1, 50, TRUE, 1)
 ON CONFLICT (id) DO NOTHING;
 
 CREATE TABLE IF NOT EXISTS promo_codes (

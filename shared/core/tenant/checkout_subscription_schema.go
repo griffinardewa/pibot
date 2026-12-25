@@ -9,6 +9,11 @@ INSERT INTO plans(id,name,price_idr,duration_days,max_bots,daily_quota,max_group
  ('pro30','Pro (30 Hari)',25000,30,5,1000,20,TRUE,3),
  ('max30','Max (30 Hari)',75000,30,10,5000,100,TRUE,4)
 ON CONFLICT(id) DO NOTHING;
+DELETE FROM plans p
+WHERE p.id = 'paid'
+  AND NOT EXISTS (SELECT 1 FROM bot_subscriptions bs WHERE bs.plan_id = p.id)
+  AND NOT EXISTS (SELECT 1 FROM invoices i WHERE i.plan_id = p.id);
+UPDATE plans SET is_active = FALSE, updated_at = NOW() WHERE id = 'paid' AND is_active = TRUE;
 ALTER TABLE tenants ADD COLUMN IF NOT EXISTS plan_scope TEXT NOT NULL DEFAULT 'legacy';
 ALTER TABLE invoices ADD COLUMN IF NOT EXISTS bot_id TEXT;
 ALTER TABLE invoices ADD COLUMN IF NOT EXISTS idempotency_key TEXT NOT NULL DEFAULT '';

@@ -192,6 +192,7 @@ func (r *PostgresRepository) createBot(ctx context.Context, b Bot, policy Access
 	if b.Pool == "" {
 		b.Pool = string(PlanFree)
 	}
+	b.BotMode = NormalizeBotMode(b.BotMode)
 
 	if enforceQuota {
 		var exists bool
@@ -206,10 +207,10 @@ func (r *PostgresRepository) createBot(ctx context.Context, b Bot, policy Access
 		b.Pool = string(PlanFree)
 	}
 	const insertBot = `
-		INSERT INTO bots (id, tenant_id, label, wa_jid, wa_device_jid, phone_number, status, power_level, pool, created_at, updated_at)
-		VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $10)`
+		INSERT INTO bots (id, tenant_id, label, wa_jid, wa_device_jid, phone_number, status, power_level, pool, bot_mode, created_at, updated_at)
+		VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $11)`
 	if _, err := tx.Exec(ctx, insertBot,
-		b.ID, b.TenantID, b.Label, b.WAJID, b.DeviceJID, b.PhoneNumber, string(b.Status), string(b.PowerLevel), b.Pool, now,
+		b.ID, b.TenantID, b.Label, b.WAJID, b.DeviceJID, b.PhoneNumber, string(b.Status), string(b.PowerLevel), b.Pool, b.BotMode, now,
 	); err != nil {
 		return fmt.Errorf("insert bot: %w", err)
 	}
@@ -232,7 +233,7 @@ func (r *PostgresRepository) createBot(ctx context.Context, b Bot, policy Access
 
 func (r *PostgresRepository) GetBot(ctx context.Context, tenantID, botID string) (Bot, error) {
 	const q = `
-		SELECT id, tenant_id, label, wa_jid, wa_device_jid, phone_number, status, power_level, pool, created_at, updated_at
+		SELECT id, tenant_id, label, wa_jid, wa_device_jid, phone_number, status, power_level, pool, bot_mode, created_at, updated_at
 		FROM bots
 		WHERE id = $1 AND tenant_id = $2`
 	return scanBot(r.pool.QueryRow(ctx, q, botID, tenantID))
@@ -240,7 +241,7 @@ func (r *PostgresRepository) GetBot(ctx context.Context, tenantID, botID string)
 
 func (r *PostgresRepository) GetBotByID(ctx context.Context, botID string) (Bot, error) {
 	const q = `
-		SELECT id, tenant_id, label, wa_jid, wa_device_jid, phone_number, status, power_level, pool, created_at, updated_at
+		SELECT id, tenant_id, label, wa_jid, wa_device_jid, phone_number, status, power_level, pool, bot_mode, created_at, updated_at
 		FROM bots
 		WHERE id = $1`
 	return scanBot(r.pool.QueryRow(ctx, q, botID))
@@ -253,7 +254,7 @@ func (r *PostgresRepository) ListBots(ctx context.Context, filter ListBotsFilter
 	}
 	offset := max(filter.Offset, 0)
 	const q = `
-		SELECT id, tenant_id, label, wa_jid, wa_device_jid, phone_number, status, power_level, pool, created_at, updated_at
+		SELECT id, tenant_id, label, wa_jid, wa_device_jid, phone_number, status, power_level, pool, bot_mode, created_at, updated_at
 		FROM bots
 		WHERE tenant_id = $1
 		ORDER BY created_at DESC
@@ -272,7 +273,7 @@ func (r *PostgresRepository) ListActiveBotsAfter(ctx context.Context, afterID st
 		limit = 100
 	}
 	const q = `
-		SELECT id, tenant_id, label, wa_jid, wa_device_jid, phone_number, status, power_level, pool, created_at, updated_at
+		SELECT id, tenant_id, label, wa_jid, wa_device_jid, phone_number, status, power_level, pool, bot_mode, created_at, updated_at
 		FROM bots
 		WHERE id > $1 AND status IN ('pairing', 'connected', 'reconnecting')
 		ORDER BY id
@@ -334,7 +335,7 @@ func (r *PostgresRepository) BindBotDevice(ctx context.Context, tenantID, botID,
 // ListBotSessionStates is used for periodic recovery of missed control commands.
 func (r *PostgresRepository) ListBotSessionStates(ctx context.Context, ids []string) ([]Bot, error) {
 	rows, err := r.pool.Query(ctx, `SELECT id, tenant_id, label, wa_jid, wa_device_jid, phone_number, status,
-		power_level, pool, created_at, updated_at FROM bots WHERE id=ANY($1::text[])`, ids)
+		power_level, pool, bot_mode, created_at, updated_at FROM bots WHERE id=ANY($1::text[])`, ids)
 	if err != nil {
 		return nil, err
 	}
@@ -602,7 +603,7 @@ func scanBot(row pgx.Row) (Bot, error) {
 	var out Bot
 	err := row.Scan(
 		&out.ID, &out.TenantID, &out.Label, &out.WAJID, &out.DeviceJID, &out.PhoneNumber,
-		&out.Status, &out.PowerLevel, &out.Pool, &out.CreatedAt, &out.UpdatedAt,
+		&out.Status, &out.PowerLevel, &out.Pool, &out.BotMode, &out.CreatedAt, &out.UpdatedAt,
 	)
 	if errors.Is(err, pgx.ErrNoRows) {
 		return Bot{}, ErrNotFound
@@ -610,6 +611,7 @@ func scanBot(row pgx.Row) (Bot, error) {
 	if err != nil {
 		return Bot{}, fmt.Errorf("scan bot: %w", err)
 	}
+	out.BotMode = NormalizeBotMode(out.BotMode)
 	return out, nil
 }
 

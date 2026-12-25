@@ -18,6 +18,7 @@ import (
 	coreanalytics "pibot/shared/core/analytics"
 	corebilling "pibot/shared/core/billing"
 	"pibot/shared/core/bus"
+	"pibot/shared/core/business"
 	"pibot/shared/core/communication"
 	"pibot/shared/core/control"
 	coreguard "pibot/shared/core/guard"
@@ -155,6 +156,7 @@ func NewRouterWithOptions(opts RouterOptions) http.Handler {
 	mux.HandleFunc("GET /api/system/public", publicPlatformHandler(opts.GlobalSettings, opts.Pool))
 	h.registerCommunication(mux, communication.New(opts.Pool))
 	h.registerBillingOrders(mux)
+	h.registerBusiness(mux, business.NewStore(opts.Pool))
 	mux.HandleFunc("GET /api/system/bans", h.handleListBans)
 	mux.HandleFunc("POST /api/system/bans", h.handleBanSubject)
 	mux.HandleFunc("DELETE /api/system/bans", h.handleUnbanSubject)

@@ -189,49 +189,74 @@ function loadBotsOverview() {
       const pct = Math.min(100, Math.round((activeG / Math.max(1, maxG)) * 100));
       const isFull = maxG > 0 && activeG >= maxG;
 
+      const isBusiness = s.botMode === "business";
+      const modeLabel = isBusiness ? "Bot Bisnis" : "Bot Komunitas";
+      const modeIcon = isBusiness ? "storefront" : "groups";
+      const modeClass = isBusiness ? "is-business" : "is-community";
+      const quotaLabel = isBusiness ? "Grup bisnis terpakai" : "Grup komunitas terpakai";
+      const statusLabel = linkedWa ? "Terhubung" : "Offline";
+
       return `
-      <article class="bot-card ${isSelected ? "is-selected" : ""}">
-        <div class="bot-card-top">
-          <div class="bot-card-id">
-            <div class="bot-card-name-row">
-              <span class="bot-dot ${linkedWa ? "is-online" : ""}" title="${linkedWa ? "Terhubung" : "Offline"}" aria-hidden="true"></span>
-              <strong class="bot-card-name">${esc(title)}</strong>
-            </div>
-            <span class="bot-card-phone">${esc(phone)}</span>
-          </div>
-          <details class="group-more bot-card-menu">
-            <summary class="gd-icon-btn" aria-label="Opsi bot ${esc(title)}" title="Opsi lainnya">
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-                <circle cx="12" cy="5" r="2" />
-                <circle cx="12" cy="12" r="2" />
-                <circle cx="12" cy="19" r="2" />
-              </svg>
-            </summary>
-            <div class="gd-menu-popover">
-              <button type="button" class="bot-menu-item" data-rename-bot="${esc(s.sessionId)}">Ubah nama</button>
-              <button type="button" class="bot-menu-item" data-config-bot="${esc(s.sessionId)}">Koneksi WA</button>
-              <button type="button" class="bot-menu-item" data-upgrade-bot="${esc(s.sessionId)}">Upgrade paket</button>
-              <div class="bot-menu-sep"></div>
-              <button type="button" class="gd-menu-danger" data-delete-bot="${esc(s.sessionId)}">Hapus bot</button>
-            </div>
-          </details>
+      <article class="bot-card ${modeClass} ${isSelected ? "is-selected" : ""}" data-bot-mode="${isBusiness ? "business" : "community"}">
+        <div class="bot-card-band">
+          <span class="bot-card-mode-pill">
+            <span class="material-symbols-outlined bot-card-mode-ico" aria-hidden="true">${modeIcon}</span>
+            <span>${modeLabel}</span>
+          </span>
+          <span class="bot-card-status ${linkedWa ? "is-online" : ""}">
+            <span class="bot-dot ${linkedWa ? "is-online" : ""}" aria-hidden="true"></span>
+            <span>${statusLabel}</span>
+          </span>
         </div>
 
-        <div class="bot-quota">
-          <div class="bot-quota-row">
-            <span>Grup terpakai</span>
-            <strong class="${isFull ? "is-full" : ""}">${activeG} / ${maxG}</strong>
+        <div class="bot-card-body">
+          <div class="bot-card-top">
+            <div class="bot-card-identity">
+              <div class="bot-card-avatar ${modeClass}" aria-hidden="true">
+                <span class="material-symbols-outlined">${modeIcon}</span>
+              </div>
+              <div class="bot-card-id">
+                <strong class="bot-card-name" title="${esc(title)}">${esc(title)}</strong>
+                <span class="bot-card-phone" title="${esc(phone)}">${esc(phone)}</span>
+              </div>
+            </div>
+            <details class="group-more bot-card-menu">
+              <summary class="gd-icon-btn" aria-label="Opsi bot ${esc(title)}" title="Opsi lainnya">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <circle cx="12" cy="5" r="2" />
+                  <circle cx="12" cy="12" r="2" />
+                  <circle cx="12" cy="19" r="2" />
+                </svg>
+              </summary>
+              <div class="gd-menu-popover">
+                <button type="button" class="bot-menu-item" data-rename-bot="${esc(s.sessionId)}">Ubah nama</button>
+                <button type="button" class="bot-menu-item" data-config-bot="${esc(s.sessionId)}">Koneksi WA</button>
+                <button type="button" class="bot-menu-item" data-upgrade-bot="${esc(s.sessionId)}">Upgrade paket</button>
+                <div class="bot-menu-sep"></div>
+                <button type="button" class="gd-menu-danger" data-delete-bot="${esc(s.sessionId)}">Hapus bot</button>
+              </div>
+            </details>
           </div>
-          <div class="bot-quota-track" aria-hidden="true">
-            <div class="bot-quota-fill ${isFull ? "is-full" : ""}" style="width:${pct}%"></div>
-          </div>
-        </div>
 
-        <div class="bot-card-foot">
-          <span class="bot-card-meta">${planKey.toUpperCase()}</span>
-          <button type="button" data-select-bot="${esc(s.sessionId)}" class="gd-btn ${isSelected ? "gd-btn-secondary" : "gd-btn-primary"} um-btn-sm">
-            ${isSelected ? "Buka" : "Pilih"}
-          </button>
+          <div class="bot-quota">
+            <div class="bot-quota-row">
+              <span>${quotaLabel}</span>
+              <strong class="${isFull ? "is-full" : ""}">${activeG} / ${maxG}</strong>
+            </div>
+            <div class="bot-quota-track" aria-hidden="true">
+              <div class="bot-quota-fill ${modeClass} ${isFull ? "is-full" : ""}" style="width:${pct}%"></div>
+            </div>
+          </div>
+
+          <div class="bot-card-foot">
+            <div class="bot-card-foot-meta">
+              <span class="bot-card-plan">${planKey.toUpperCase()}</span>
+              <span class="bot-card-type-text">${isBusiness ? "WA · Bisnis" : "WA · Komunitas"}</span>
+            </div>
+            <button type="button" data-select-bot="${esc(s.sessionId)}" class="gd-btn ${isSelected ? "gd-btn-secondary" : "gd-btn-primary"} um-btn-sm">
+              ${isSelected ? "Buka" : "Pilih"}
+            </button>
+          </div>
         </div>
       </article>`;
     })

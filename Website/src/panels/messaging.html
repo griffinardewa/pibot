@@ -1,5 +1,6 @@
 <section class="workspace-section flex flex-col gap-4" data-section="messaging" hidden>
             <div class="subtabs-bar flex items-center gap-1 border-b border-light-outline-variant overflow-x-auto" data-subtabs="messaging" role="tablist">
+              <button type="button" role="tab" class="subtab-btn h-9 px-3.5 border-b-2 border-transparent text-light-on-surface-variant hover:text-light-on-surface font-label text-[13px] whitespace-nowrap" data-goto="bizgroups" data-mode-only="business" aria-selected="false">Grup Bisnis</button>
               <button type="button" role="tab" class="subtab-btn h-9 px-3.5 border-b-2 border-light-primary text-light-primary font-label text-[13px] font-semibold whitespace-nowrap" data-subtab="direct">Kirim Pesan</button>
               <button type="button" role="tab" class="subtab-btn h-9 px-3.5 border-b-2 border-transparent text-light-on-surface-variant hover:text-light-on-surface font-label text-[13px] whitespace-nowrap" data-subtab="broadcast">Broadcast</button>
               <button type="button" role="tab" class="subtab-btn h-9 px-3.5 border-b-2 border-transparent text-light-on-surface-variant hover:text-light-on-surface font-label text-[13px] whitespace-nowrap" data-subtab="queue">Antrean</button>
@@ -91,9 +92,9 @@
                 <article class="um-card bg-light-surface-container-lowest border border-light-outline-variant rounded-xl p-5 flex flex-col gap-3">
                   <header class="um-header">
                     <div><h2 class="um-title font-headline text-light-on-surface">Riwayat pengiriman</h2><p class="gd-subtitle">Status pesan WhatsApp pada profil yang dipilih.</p></div>
-                    <button id="btn-refresh-messages" type="button" class="gd-btn gd-btn-secondary">Segarkan</button>
+                    <button id="btn-refresh-messages" type="button" aria-label="Segarkan" title="Segarkan" class="gd-btn gd-btn-secondary !px-2.5"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><path d="M21 3v6h-6"/></svg></button>
                   </header>
-                  <div class="um-table-wrap overflow-x-auto"><table class="um-table w-full border-collapse text-left">
+                  <div class="um-table-wrap msg-history-scroll"><table class="um-table w-full border-collapse text-left">
                     <thead><tr><th>Tujuan</th><th>Pesan</th><th>Status</th><th>Waktu</th></tr></thead>
                     <tbody id="messages-tbody"><tr><td colspan="4" class="um-empty">Memuat riwayat...</td></tr></tbody>
                   </table></div>
@@ -160,7 +161,7 @@
                         <h2 class="um-title font-headline text-light-on-surface">Daftar jadwal</h2>
                         <p class="gd-subtitle">Jadwal pengingat aktif pada profil ini.</p>
                       </div>
-                      <button type="button" id="btn-refresh-schedules" class="gd-btn gd-btn-secondary">Segarkan</button>
+                      <button type="button" id="btn-refresh-schedules" aria-label="Segarkan" title="Segarkan" class="gd-btn gd-btn-secondary !px-2.5"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><path d="M21 3v6h-6"/></svg></button>
                     </header>
                     <div class="um-table-wrap overflow-x-auto">
                       <table class="um-table w-full border-collapse text-left">
@@ -286,7 +287,7 @@
                     </div>
                     <p class="gd-subtitle">Hasil pengiriman broadcast: terkirim, gagal, dan status.</p>
                   </div>
-                  <button type="button" id="bh-refresh" class="gd-btn gd-btn-secondary">Segarkan</button>
+                  <button type="button" id="bh-refresh" aria-label="Segarkan" title="Segarkan" class="gd-btn gd-btn-secondary !px-2.5"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><path d="M21 3v6h-6"/></svg></button>
                 </header>
                 <p data-note hidden class="p-2.5 rounded-md bg-light-warning-container text-light-on-warning-container font-body text-[12px]"></p>
                 <div class="um-table-wrap overflow-x-auto">

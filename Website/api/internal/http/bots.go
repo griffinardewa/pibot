@@ -321,6 +321,7 @@ func (h *apiHandler) handleCreateBot(w http.ResponseWriter, r *http.Request) {
 	}
 	var body struct {
 		Label          string   `json:"label"`
+		BotMode        string   `json:"bot_mode"`
 		OwnerWAJIDs    []string `json:"owner_wa_jids"`
 		PublicFeatures *bool    `json:"public_features"`
 		GroupEnabled   *bool    `json:"group_enabled"`
@@ -341,6 +342,7 @@ func (h *apiHandler) handleCreateBot(w http.ResponseWriter, r *http.Request) {
 	b, pol, err := h.ctrl.CreateBot(r.Context(), actor, control.CreateBotRequest{
 		TenantID:       actor.TenantID,
 		Label:          strings.TrimSpace(body.Label),
+		BotMode:        body.BotMode,
 		OwnerWAJIDs:    body.OwnerWAJIDs,
 		PublicFeatures: pub,
 		GroupEnabled:   grp,
@@ -555,6 +557,7 @@ func serializeSessions(bots []tenant.Bot, services serviceHealthSnapshot, manage
 			"status":    status,
 			"waJid":     b.WAJID,
 			"planCode":  planCode,
+			"botMode":   tenant.NormalizeBotMode(b.BotMode),
 			"maxGroups": maxGroups,
 		})
 	}

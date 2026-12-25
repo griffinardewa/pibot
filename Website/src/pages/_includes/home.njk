@@ -26,6 +26,10 @@
             </article>
 
             <div id="home-active-content" class="flex flex-col gap-3.5">
+              <div class="subtabs-bar flex items-center gap-1 border-b border-light-outline-variant overflow-x-auto" data-mode-only="business" role="tablist" aria-label="Ringkasan bisnis">
+                <button type="button" role="tab" aria-selected="true" class="subtab-btn h-9 px-3.5 border-b-2 border-light-primary text-light-primary font-label text-[13px] font-semibold whitespace-nowrap">Ringkasan</button>
+                <button type="button" role="tab" aria-selected="false" data-goto="billing:stats" class="subtab-btn h-9 px-3.5 border-b-2 border-transparent text-light-on-surface-variant hover:text-light-on-surface font-label text-[13px] whitespace-nowrap">Laporan &amp; Ekspor</button>
+              </div>
               <!-- Session controls (clean 1-line bar) -->
               <article id="quick-control" class="home-ctrl-bar bg-light-surface-container-lowest border border-light-outline-variant rounded-xl px-3.5 py-2">
                 <div class="gd-segmented home-ctrl-seg" role="group" aria-label="Kontrol sesi bot">
@@ -63,13 +67,13 @@
                 </button>
 
                 <button type="button" id="home-quota-card" data-goto="community:groups" class="home-kpi-card bg-light-surface-container-lowest border border-light-outline-variant rounded-xl shadow-sm">
-                  <span class="home-kpi-label">Kuota grup</span>
+                  <span class="home-kpi-label" data-label-business="Grup bisnis" data-label-community="Kuota grup">Kuota grup</span>
                   <div id="kpi-groups-ratio" class="home-kpi-value tabular-nums">0 / 2</div>
                   <div id="kpi-plan-label" class="home-kpi-sub">Paket Free</div>
                 </button>
 
-                <button type="button" data-goto="community:users" class="home-kpi-card bg-light-surface-container-lowest border border-light-outline-variant rounded-xl shadow-sm">
-                  <span class="home-kpi-label">Member</span>
+                <button type="button" id="home-member-card" data-goto="community:users" class="home-kpi-card bg-light-surface-container-lowest border border-light-outline-variant rounded-xl shadow-sm">
+                  <span class="home-kpi-label" data-label-business="Pelanggan" data-label-community="Member">Member</span>
                   <div id="kpi-active-users" class="home-kpi-value tabular-nums">0</div>
                   <div id="kpi-msg-total-pill" class="home-kpi-sub">0 pesan</div>
                 </button>

@@ -210,9 +210,23 @@ function updateHeaderSessionState() {
   const botGroup = $("#sidebar-bot-group");
   if (botGroup) botGroup.hidden = !hasBots;
 
+  const activeMode = sess?.botMode === "business" ? "business" : "community";
+  document.documentElement.dataset.botMode = hasBots ? activeMode : "community";
+  document.querySelectorAll("[data-label-business][data-label-community]").forEach((el) => {
+    el.textContent = activeMode === "business" ? el.dataset.labelBusiness : el.dataset.labelCommunity;
+  });
+  document.dispatchEvent(new CustomEvent("pibot:bot-mode-change", { detail: { mode: activeMode } }));
+  const homeQuotaCard = $("#home-quota-card");
+  if (homeQuotaCard) homeQuotaCard.dataset.goto = activeMode === "business" ? "bizgroups" : "community:groups";
+  const homeMemberCard = $("#home-member-card");
+  if (homeMemberCard) homeMemberCard.dataset.goto = activeMode === "business" ? "customers" : "community:users";
+
   syncHomeEmptyState();
 
-  const planCodeUp = (sess?.planCode || "free").toUpperCase();
+  const planCodeRaw = String(sess?.planCode || state.user?.plan || "free").toLowerCase();
+  const planCodeUp = planCodeRaw.toUpperCase();
+  const planLabel = planCodeRaw.startsWith("max") ? "Pibot Max" : planCodeRaw.startsWith("pro") || planCodeRaw === "paid" ? "Pibot Pro" : "Pibot Free";
+  if ($("#user-display-role")) $("#user-display-role").textContent = planLabel;
   const planPill = $("#sidebar-plan-pill");
   if (planPill) planPill.textContent = planCodeUp;
   const enginePlanPill = $("#engine-plan-pill");

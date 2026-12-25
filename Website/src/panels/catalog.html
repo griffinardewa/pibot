@@ -1,0 +1,107 @@
+<section class="workspace-section flex flex-col gap-4" data-section="catalog" hidden>
+  <div class="subtabs-bar flex items-center gap-1 border-b border-light-outline-variant overflow-x-auto" role="tablist" aria-label="Toko dan Pesanan">
+    <button type="button" role="tab" aria-selected="true" class="subtab-btn h-9 px-3.5 border-b-2 border-light-primary text-light-primary font-label text-[13px] font-semibold whitespace-nowrap">Katalog Produk</button>
+    <button type="button" role="tab" aria-selected="false" data-goto="orders" class="subtab-btn h-9 px-3.5 border-b-2 border-transparent text-light-on-surface-variant hover:text-light-on-surface font-label text-[13px] whitespace-nowrap inline-flex items-center gap-1.5">
+      <span>Pesanan &amp; Nota</span>
+      <span class="biz-tab-badge tabular-nums" data-orders-pending-badge hidden>0</span>
+    </button>
+  </div>
+
+  <article class="um-card bg-light-surface-container-lowest border border-light-outline-variant rounded-xl p-5 flex flex-col gap-4">
+    <header class="biz-toolbar">
+      <div>
+        <h2 class="um-title font-headline text-light-on-surface">Daftar Katalog</h2>
+        <p class="gd-subtitle">Pelanggan cek produk via <code>katalog</code> dan pesan via <code>order KODE jumlah</code>.</p>
+      </div>
+      <div class="biz-toolbar-actions">
+        <input id="biz-prod-search" type="search" placeholder="Cari produk / SKU..." class="um-input w-48 sm:w-56" aria-label="Cari produk atau SKU" />
+        <button type="button" id="btn-biz-prod-refresh" aria-label="Segarkan" title="Segarkan" class="gd-btn gd-btn-secondary !px-2.5"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><path d="M21 3v6h-6"/></svg></button>
+        <button type="button" id="btn-biz-prod-toggle-form" class="gd-btn gd-btn-primary">+ Tambah Produk</button>
+      </div>
+    </header>
+
+    <div class="biz-pill-row" role="tablist" aria-label="Filter katalog produk">
+      <button type="button" class="biz-pill-btn is-active" data-prod-pill="all">Semua <span class="biz-pill-count" id="biz-prod-stat-total">0</span></button>
+      <button type="button" class="biz-pill-btn" data-prod-pill="active">Aktif <span class="biz-pill-count" id="biz-prod-stat-active">0</span></button>
+      <button type="button" class="biz-pill-btn" data-prod-pill="preorder">Pre-Order <span class="biz-pill-count" id="biz-prod-stat-po">0</span></button>
+      <button type="button" class="biz-pill-btn" data-prod-pill="empty">Stok Habis <span class="biz-pill-count" id="biz-prod-stat-empty">0</span></button>
+    </div>
+
+    <div class="um-table-wrap overflow-x-auto">
+      <table class="um-table w-full border-collapse text-left">
+        <thead>
+          <tr>
+            <th>SKU</th>
+            <th>Produk</th>
+            <th>Harga</th>
+            <th>Stok</th>
+            <th>Status</th>
+            <th class="text-right">Aksi</th>
+          </tr>
+        </thead>
+        <tbody id="biz-prod-tbody">
+          <tr><td colspan="6" class="um-empty">Memuat katalog...</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </article>
+
+  <!-- Modal Tambah / Edit Produk -->
+  <div id="biz-prod-form-wrap" hidden class="fixed inset-0 z-50 bg-black/40 flex items-center justify-center p-4">
+    <div role="dialog" aria-modal="true" aria-labelledby="biz-prod-form-title" class="w-full max-w-xl max-h-[90vh] overflow-y-auto bg-light-surface-container-lowest border border-light-outline-variant rounded-xl p-5 shadow-xl flex flex-col gap-4">
+      <div class="flex items-center justify-between gap-3 border-b border-light-outline-variant pb-3">
+        <strong id="biz-prod-form-title" class="font-headline text-[16px] font-semibold text-light-on-surface">Tambah Produk Baru</strong>
+        <button type="button" id="btn-biz-prod-cancel" aria-label="Tutup" class="gd-icon-btn shrink-0">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+      <form id="form-biz-product" class="flex flex-col gap-3">
+        <input type="hidden" id="biz-prod-id" value="" />
+        <div class="um-form-grid um-form-2col">
+          <label class="um-field" for="biz-prod-name">
+            <span>Nama produk / jasa</span>
+            <input id="biz-prod-name" type="text" required placeholder="Contoh: Kopi Susu Gula Aren 1L" class="um-input" />
+          </label>
+          <label class="um-field" for="biz-prod-sku">
+            <span>Kode SKU (dipakai untuk order WA)</span>
+            <input id="biz-prod-sku" type="text" placeholder="Contoh: KP01" class="um-input font-mono uppercase" />
+          </label>
+        </div>
+        <div class="um-form-grid um-form-2col">
+          <label class="um-field" for="biz-prod-price">
+            <span>Harga (Rupiah)</span>
+            <input id="biz-prod-price" type="number" min="0" required value="0" class="um-input" />
+          </label>
+          <label class="um-field" for="biz-prod-stock">
+            <span>Stok</span>
+            <input id="biz-prod-stock" type="number" min="0" value="10" class="um-input" />
+          </label>
+        </div>
+        <div class="um-form-grid um-form-2col">
+          <label class="um-field" for="biz-prod-category">
+            <span>Kategori (opsional)</span>
+            <input id="biz-prod-category" type="text" placeholder="Minuman, Pakaian, Jasa..." class="um-input" />
+          </label>
+          <div class="flex items-center gap-5 pt-5">
+            <label class="inline-flex items-center gap-2 text-[13px] cursor-pointer">
+              <input id="biz-prod-preorder" type="checkbox" class="w-4 h-4" />
+              <span>Pre-Order</span>
+            </label>
+            <label class="inline-flex items-center gap-2 text-[13px] cursor-pointer">
+              <input id="biz-prod-active" type="checkbox" checked class="w-4 h-4" />
+              <span>Aktif dijual</span>
+            </label>
+          </div>
+        </div>
+        <label class="um-field" for="biz-prod-desc">
+          <span>Deskripsi singkat (opsional)</span>
+          <textarea id="biz-prod-desc" rows="2" placeholder="Ukuran, bahan, atau catatan pengiriman..." class="um-textarea"></textarea>
+        </label>
+        <div class="flex items-center justify-end gap-2 pt-2 border-t border-light-outline-variant">
+          <button type="button" data-prod-modal-close class="gd-btn gd-btn-secondary">Batal</button>
+          <button type="submit" id="btn-biz-prod-submit" class="gd-btn gd-btn-primary">Simpan Produk</button>
+        </div>
+      </form>
+    </div>
+  </div>
+</section>

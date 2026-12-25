@@ -1,0 +1,57 @@
+<section class="workspace-section flex flex-col gap-4" data-section="inbox" hidden>
+  <div class="subtabs-bar flex items-center gap-1 border-b border-light-outline-variant overflow-x-auto" role="tablist" aria-label="Pelanggan dan CS">
+    <button type="button" role="tab" aria-selected="true" class="subtab-btn h-9 px-3.5 border-b-2 border-light-primary text-light-primary font-label text-[13px] font-semibold whitespace-nowrap">Inbox CS</button>
+    <button type="button" role="tab" aria-selected="false" data-goto="customers" class="subtab-btn h-9 px-3.5 border-b-2 border-transparent text-light-on-surface-variant hover:text-light-on-surface font-label text-[13px] whitespace-nowrap">Data Pelanggan</button>
+  </div>
+  <article class="inbox-shell bg-light-surface-container-lowest">
+    <aside class="inbox-sidebar" aria-label="Daftar percakapan">
+      <header class="inbox-pane-head">
+        <div class="flex items-center gap-2 min-w-0">
+          <h2 class="um-title font-headline text-light-on-surface truncate">Inbox CS</h2>
+          <span id="inbox-thread-count" class="inbox-count tabular-nums" aria-live="polite">0</span>
+        </div>
+        <button type="button" id="btn-inbox-refresh" aria-label="Segarkan" title="Segarkan" class="gd-btn gd-btn-secondary um-btn-sm !px-2 shrink-0"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><path d="M21 3v6h-6"/></svg></button>
+      </header>
+
+      <div class="inbox-filter-wrap">
+        <div class="inbox-segmented" role="tablist" aria-label="Filter percakapan">
+          <button type="button" class="inbox-seg-btn is-active" data-inbox-filter="all" role="tab" aria-selected="true">Semua</button>
+          <button type="button" class="inbox-seg-btn" data-inbox-filter="handoff" role="tab" aria-selected="false">Butuh Admin</button>
+          <button type="button" class="inbox-seg-btn" data-inbox-filter="bot" role="tab" aria-selected="false">Bot Aktif</button>
+        </div>
+      </div>
+
+      <div id="inbox-thread-list" class="inbox-thread-list">
+        <div class="inbox-empty">
+          <p>Memuat percakapan...</p>
+        </div>
+      </div>
+    </aside>
+
+    <div class="inbox-main">
+      <header id="inbox-chat-header" class="inbox-pane-head inbox-chat-head" hidden>
+        <div class="flex items-center gap-2.5 min-w-0">
+          <div id="inbox-chat-avatar" class="inbox-avatar is-sm" aria-hidden="true">-</div>
+          <div class="min-w-0">
+            <h2 id="inbox-chat-name" class="um-title font-headline text-light-on-surface truncate">-</h2>
+            <p id="inbox-chat-phone" class="gd-subtitle font-mono truncate">-</p>
+          </div>
+        </div>
+        <button type="button" id="btn-inbox-handoff" class="gd-btn gd-btn-secondary um-btn-sm shrink-0">Ambil Alih</button>
+      </header>
+
+      <div id="inbox-messages" class="inbox-messages">
+        <div class="inbox-empty">
+          <span class="inbox-empty-icon material-symbols-outlined" aria-hidden="true">forum</span>
+          <strong>Pilih percakapan</strong>
+          <p>Pilih pelanggan di sebelah kiri untuk melihat riwayat chat dan membalas langsung sebagai admin.</p>
+        </div>
+      </div>
+
+      <form id="form-inbox-reply" class="inbox-composer" hidden>
+        <textarea id="inbox-reply-input" rows="2" required placeholder="Tulis balasan admin..." class="um-textarea inbox-reply-input"></textarea>
+        <button type="submit" id="btn-inbox-send" class="gd-btn gd-btn-primary shrink-0">Kirim</button>
+      </form>
+    </div>
+  </article>
+</section>

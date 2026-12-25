@@ -48,6 +48,7 @@ func (s *Service) SetGlobalSettings(m *settings.Manager) { s.settings = m }
 type CreateBotRequest struct {
 	TenantID         string
 	Label            string
+	BotMode          string
 	OwnerWAJIDs      []string
 	OwnerTelegramIDs []int64
 	PublicFeatures   bool
@@ -73,6 +74,7 @@ func (s *Service) CreateBot(ctx context.Context, actor tenant.Actor, req CreateB
 
 	botID := s.allocateBotID(ctx, req.TenantID)
 	now := time.Now().UTC()
+	botMode := tenant.NormalizeBotMode(req.BotMode)
 	b := tenant.Bot{
 		ID:         botID,
 		TenantID:   req.TenantID,
@@ -80,8 +82,19 @@ func (s *Service) CreateBot(ctx context.Context, actor tenant.Actor, req CreateB
 		Status:     bot.StatusPending,
 		PowerLevel: bot.PowerActive,
 		Pool:       string(t.Plan),
+		BotMode:    botMode,
 		CreatedAt:  now,
 		UpdatedAt:  now,
+	}
+
+	var defaultDisabled []string
+	if botMode == tenant.BotModeBusiness {
+		// Hide entertainment commands by default for a professional business profile.
+		defaultDisabled = []string{
+			"sticker", "stickeraudio", "addaudio", "toimg", "tovid", "toaudio",
+			"meme", "smeme", "brat", "bratvid", "qc", "mix",
+			"twitter", "tiktok", "youtube", "threads", "facebook", "instagram", "spotify", "mediafire",
+		}
 	}
 
 	normOwners := make([]string, 0, len(req.OwnerWAJIDs))
@@ -96,6 +109,7 @@ func (s *Service) CreateBot(ctx context.Context, actor tenant.Actor, req CreateB
 		TenantID:         req.TenantID,
 		PublicFeatures:   req.PublicFeatures,
 		GroupEnabled:     req.GroupEnabled,
+		DisabledFeatures: defaultDisabled,
 		OwnerWAJIDs:      normOwners,
 		AllowedWAJIDs:    []string{},
 		OwnerTelegramIDs: slices.Clone(req.OwnerTelegramIDs),

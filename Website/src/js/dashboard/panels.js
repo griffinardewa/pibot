@@ -4,12 +4,18 @@ import { watchBotCards } from "./bots.js";
 const panels = {
   account: () => import("../../panels/account.html"),
   api: () => import("../../panels/api.html"),
+  automation: () => import("../../panels/automation.html"),
   billing: () => import("../../panels/billing.html"),
+  bizgroups: () => import("../../panels/bizgroups.html"),
   bots: () => import("../../panels/bots.html"),
+  catalog: () => import("../../panels/catalog.html"),
   channels: () => import("../../panels/channels.html"),
   community: () => import("../../panels/community.html"),
+  customers: () => import("../../panels/customers.html"),
+  inbox: () => import("../../panels/inbox.html"),
   logs: () => import("../../panels/logs.html"),
   messaging: () => import("../../panels/messaging.html"),
+  orders: () => import("../../panels/orders.html"),
   settings: () => import("../../panels/settings.html"),
   workspace: () => import("../../panels/workspace.html"),
 };

@@ -18,6 +18,7 @@ import (
 	waLog "go.mau.fi/whatsmeow/util/log"
 	_ "modernc.org/sqlite"
 
+	"pibot/shared/core/business"
 	"pibot/shared/core/control"
 	coreguard "pibot/shared/core/guard"
 	"pibot/shared/core/messaging"
@@ -38,6 +39,7 @@ type Service struct {
 	client            *whatsmeow.Client
 	messageSender     messageSender
 	messageStore      *messaging.Store
+	businessStore     *business.Store
 	messageLease      func(context.Context) bool
 	messageLeaseToken string
 	queueMu           sync.Mutex

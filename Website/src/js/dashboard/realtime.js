@@ -357,7 +357,10 @@ async function performRefreshBootstrap({ silent = false, initialAuthData = null 
     state.capabilities = data.capabilities?.version === 1 && Array.isArray(data.capabilities.actions)
       ? data.capabilities : null;
     if ($("#user-display-name")) $("#user-display-name").textContent = state.user.name;
-    if ($("#user-display-role")) $("#user-display-role").textContent = "Pemilik Workspace";
+    if ($("#user-display-role")) {
+      const userPlan = String(state.user.plan || state.user.planCode || "free").toLowerCase();
+      $("#user-display-role").textContent = userPlan.startsWith("max") ? "Pibot Max" : userPlan.startsWith("pro") || userPlan === "paid" ? "Pibot Pro" : "Pibot Free";
+    }
     if ($("#user-avatar-letter")) $("#user-avatar-letter").textContent = (state.user.name || "A").slice(0, 1).toUpperCase();
 
     updateBridgeBadge(Boolean(data.bridge?.connected), data.bridge?.error || "");

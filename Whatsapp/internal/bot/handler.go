@@ -9,6 +9,7 @@ import (
 
 	"pibot/shared/core/control"
 	"pibot/shared/core/messaging"
+	"pibot/shared/core/tenant"
 
 	"go.mau.fi/whatsmeow"
 	"go.mau.fi/whatsmeow/proto/waE2E"
@@ -222,8 +223,30 @@ func (s *Service) onMessage(ctx context.Context, evt *events.Message) {
 		activePrefix = guard.Policy.EffectivePrefix()
 		activeScope = guard.Policy.EffectiveScope()
 	}
+	isBusinessMode := guard != nil && tenant.NormalizeBotMode(guard.Bot.BotMode) == tenant.BotModeBusiness
 	lookupCmd := normalizeCommandWithPrefix(cmd, activePrefix)
 	spec, found := s.lookupCommand(lookupCmd)
+	if isBusinessMode {
+		if isGroupChat(evt) {
+			if !found {
+				// Let non-command group messages run through existing anti-link/anti-spam/welcome protections.
+			} else {
+				switch spec.FeatureKey {
+				case "open", "close", "note", "noteadd", "notedel", "notelist", "groupschedule", "resi", "menu", "ping":
+					// allowed business group commands
+				default:
+					return
+				}
+			}
+		} else if found {
+			switch spec.FeatureKey {
+			case "resi", "menu", "ping":
+				// allowed business DM utility commands
+			default:
+				return
+			}
+		}
+	}
 	if guard != nil && string(guard.Bot.PowerLevel) == "safe" && (!found || (spec.FeatureKey != "menu" && spec.FeatureKey != "ping")) {
 		return
 	}
@@ -233,6 +256,9 @@ func (s *Service) onMessage(ctx context.Context, evt *events.Message) {
 			return
 		}
 		if !hasCommandPrefix(cmd, activePrefix) && !strings.HasPrefix(cmd, ".") && !strings.HasPrefix(cmd, "/") {
+			if s.handleBusinessDM(ctx, evt, text) {
+				return
+			}
 			if s.runtimeFeatureAllowed("autoreply", "automation") {
 				replyText = s.globalSettings.MatchReply(text)
 			}

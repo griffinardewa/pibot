@@ -17,6 +17,30 @@ const SECTION_META = {
     "Grup & Member",
     "Kelola kuota grup aktif, moderasi otomatis, direktori member, dan daftar blokir.",
   ],
+  automation: [
+    "Otomasi & FAQ",
+    "Atur balasan otomatis berbasis kata kunci, sapaan pelanggan baru, dan jam operasional toko.",
+  ],
+  customers: [
+    "Pelanggan (CRM)",
+    "Kelola kontak pelanggan, label segmentasi, catatan, dan status handoff ke admin.",
+  ],
+  catalog: [
+    "Katalog Produk",
+    "Kelola produk/jasa, kode SKU, harga, dan stok agar pelanggan bisa cek & pesan langsung di WhatsApp.",
+  ],
+  orders: [
+    "Pesanan & Nota",
+    "Pantau pesanan masuk dari WhatsApp, konfirmasi pembayaran, dan input resi pengiriman.",
+  ],
+  bizgroups: [
+    "Grup Bisnis",
+    "Kelola grup reseller, VIP, dan pre-order dengan anti-link kompetitor, buka-tutup order, dan pengumuman cepat.",
+  ],
+  inbox: [
+    "Inbox CS",
+    "Pantau percakapan pelanggan dari WhatsApp dan balas langsung sebagai admin kapan saja.",
+  ],
   messaging: [
     "Pesan & Siaran",
     "Kirim pesan teks atau media, jalankan siaran pengumuman, dan atur pengingat terjadwal.",
@@ -49,6 +73,12 @@ const DEFAULT_SUBTAB = {
   bots: "",
   channels: "wa",
   community: "groups",
+  automation: "faq",
+  customers: "",
+  catalog: "",
+  orders: "",
+  bizgroups: "",
+  inbox: "",
   messaging: "direct",
   settings: "features",
   billing: "stats",

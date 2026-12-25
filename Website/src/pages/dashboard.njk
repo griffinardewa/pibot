@@ -128,7 +128,7 @@ bodyClass: "bg-light-surface text-light-on-surface font-body antialiased"
           </div>
           <nav class="flex flex-col gap-1 dashboard-nav-main" id="sidebar-nav">
             <a href="#bots" data-section-link="bots" class="nav-item flex items-center gap-2.5 whitespace-nowrap">
-              <span class="material-symbols-outlined" aria-hidden="true">grid_view</span>
+              <span class="material-symbols-outlined" aria-hidden="true">smart_toy</span>
               <span>Bot Saya</span>
             </a>
             <button type="button" id="btn-open-guide-drawer" class="nav-item flex items-center gap-2.5 whitespace-nowrap text-left">
@@ -147,30 +147,46 @@ bodyClass: "bg-light-surface text-light-on-surface font-body antialiased"
               </button>
               <a href="#home" data-section-link="home" class="nav-item flex items-center gap-2.5 whitespace-nowrap">
                 <span class="material-symbols-outlined" aria-hidden="true">space_dashboard</span>
-                <span>Ringkasan</span>
+                <span data-label-business="Ringkasan" data-label-community="Ringkasan">Ringkasan</span>
+              </a>
+              <a href="#inbox" data-section-link="inbox" data-mode-only="business" class="nav-item flex items-center gap-2.5 whitespace-nowrap">
+                <span class="material-symbols-outlined" aria-hidden="true">support_agent</span>
+                <span>Pelanggan &amp; CS</span>
+              </a>
+              <a href="#catalog" data-section-link="catalog" data-mode-only="business" class="nav-item flex items-center gap-2.5 whitespace-nowrap">
+                <span class="material-symbols-outlined" aria-hidden="true">storefront</span>
+                <span>Toko &amp; Pesanan</span>
+              </a>
+              <a href="#community" data-section-link="community" data-mode-only="community" class="nav-item flex items-center gap-2.5 whitespace-nowrap">
+                <span class="material-symbols-outlined" aria-hidden="true">groups</span>
+                <span>Grup &amp; Member</span>
+              </a>
+              <a href="#bizgroups" data-section-link="bizgroups" data-mode-only="business" class="nav-item flex items-center gap-2.5 whitespace-nowrap">
+                <span class="material-symbols-outlined" aria-hidden="true">groups</span>
+                <span>Grup &amp; Pesan</span>
+              </a>
+              <a href="#messaging:direct" data-goto="messaging:direct" data-mode-only="community" class="nav-item flex items-center gap-2.5 whitespace-nowrap">
+                <span class="material-symbols-outlined" aria-hidden="true">campaign</span>
+                <span>Pesan &amp; Siaran</span>
+              </a>
+              <a href="#automation:faq" data-section-link="automation" data-mode-only="business" class="nav-item flex items-center gap-2.5 whitespace-nowrap">
+                <span class="material-symbols-outlined" aria-hidden="true">quickreply</span>
+                <span>Otomasi &amp; FAQ</span>
               </a>
               <a href="#channels:wa" data-goto="channels:wa" class="nav-item flex items-center gap-2.5 whitespace-nowrap">
                 <span class="material-symbols-outlined" aria-hidden="true">qr_code_2</span>
                 <span>Koneksi WA</span>
               </a>
-              <a href="#community" data-section-link="community" class="nav-item flex items-center gap-2.5 whitespace-nowrap">
-                <span class="material-symbols-outlined" aria-hidden="true">groups</span>
-                <span>Grup &amp; Member</span>
-              </a>
-              <a href="#messaging:direct" data-goto="messaging:direct" class="nav-item flex items-center gap-2.5 whitespace-nowrap">
-                <span class="material-symbols-outlined" aria-hidden="true">campaign</span>
-                <span>Pesan &amp; Siaran</span>
-              </a>
-              <a href="#settings:features" data-goto="settings:features" class="nav-item flex items-center gap-2.5 whitespace-nowrap">
+              <a href="#settings:features" data-goto="settings:features" data-mode-only="community" class="nav-item flex items-center gap-2.5 whitespace-nowrap">
                 <span class="material-symbols-outlined" aria-hidden="true">tune</span>
                 <span>Fitur &amp; Pengaturan</span>
               </a>
-              <a href="#billing:stats" data-goto="billing:stats" class="nav-item flex items-center gap-2.5 whitespace-nowrap">
+              <a href="#billing:stats" data-goto="billing:stats" data-mode-only="community" class="nav-item flex items-center gap-2.5 whitespace-nowrap">
                 <span class="material-symbols-outlined" aria-hidden="true">bar_chart</span>
                 <span>Statistik</span>
               </a>
               <a href="#billing:paket" data-goto="billing:paket" class="nav-item flex items-center gap-2.5 whitespace-nowrap">
-                <span class="material-symbols-outlined" aria-hidden="true">storefront</span>
+                <span class="material-symbols-outlined" aria-hidden="true">credit_card</span>
                 <span>Paket &amp; Tagihan</span>
               </a>
               <a href="#logs" data-section-link="logs" hidden class="nav-item flex items-center gap-2.5 whitespace-nowrap">
@@ -210,7 +226,7 @@ bodyClass: "bg-light-surface text-light-on-surface font-body antialiased"
             <span id="user-avatar-letter" class="w-8 h-8 rounded-full bg-light-mint-container text-light-on-mint-container grid place-items-center font-label text-label-sm font-bold shrink-0">A</span>
             <div class="min-w-0 flex-1">
               <strong id="user-display-name" class="block font-label text-[13.5px] font-semibold text-white truncate">Memuat...</strong>
-              <small id="user-display-role" class="block font-body text-[12px] text-[#C4F2D3] truncate">Pemilik Workspace</small>
+              <small id="user-display-role" class="block font-body text-[12px] text-[#C4F2D3] truncate">Pibot Free</small>
             </div>
           </div>
           <button type="button" data-logout class="pb-logout-btn">
@@ -283,9 +299,8 @@ bodyClass: "bg-light-surface text-light-on-surface font-body antialiased"
               <span id="topbar-notif-dot" hidden class="absolute top-2 right-2 w-2 h-2 rounded-full bg-light-primary" aria-hidden="true"></span>
             </button>
 
-            <button type="button" id="btn-refresh-view" aria-label="Segarkan tampilan" class="pb-topbar-btn inline-flex items-center justify-center gap-1.5 w-[38px] sm:w-auto sm:px-3 border font-label text-[13px] shrink-0">
-              <span class="material-symbols-outlined text-[17px]" aria-hidden="true">refresh</span>
-              <span class="hidden sm:inline">Segarkan</span>
+            <button type="button" id="btn-refresh-view" aria-label="Segarkan tampilan" title="Segarkan" class="pb-topbar-btn inline-flex items-center justify-center w-[38px] border shrink-0">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><path d="M21 3v6h-6"/></svg>
             </button>
           </div>
         </header>
@@ -406,9 +421,30 @@ bodyClass: "bg-light-surface text-light-on-surface font-body antialiased"
           </button>
         </div>
         <form id="form-new-bot" class="flex flex-col gap-4">
+          <div class="um-field">
+            <span>Pilih mode bot</span>
+            <div class="mode-picker-grid" role="radiogroup" aria-label="Mode penggunaan bot">
+              <label class="mode-picker-card">
+                <input type="radio" name="new-bot-mode" value="business" checked class="sr-only" />
+                <span class="mode-picker-icon material-symbols-outlined" aria-hidden="true">storefront</span>
+                <span class="mode-picker-body">
+                  <strong>Mode Bisnis / UMKM</strong>
+                  <small>CS otomatis, order, resi, &amp; grup reseller. Hiburan disembunyikan.</small>
+                </span>
+              </label>
+              <label class="mode-picker-card">
+                <input type="radio" name="new-bot-mode" value="community" class="sr-only" />
+                <span class="mode-picker-icon material-symbols-outlined" aria-hidden="true">groups</span>
+                <span class="mode-picker-body">
+                  <strong>Mode Komunitas / Grup</strong>
+                  <small>Moderasi grup, stiker, meme, downloader, &amp; utilitas lengkap.</small>
+                </span>
+              </label>
+            </div>
+          </div>
           <label class="um-field" for="new-bot-name-input">
-            <span>Nama profil bot</span>
-            <input id="new-bot-name-input" type="text" required maxlength="50" placeholder="Misalnya: Bot Admin Grup" class="um-input w-full" />
+            <span id="new-bot-name-label">Nama toko atau profil bot</span>
+            <input id="new-bot-name-input" type="text" required maxlength="50" placeholder="Misalnya: Toko Kopi Senja" class="um-input w-full" />
           </label>
           <div class="flex items-center justify-end gap-2">
             <button type="button" id="new-bot-modal-cancel" class="gd-btn gd-btn-secondary">Batal</button>
@@ -517,14 +553,28 @@ bodyClass: "bg-light-surface text-light-on-surface font-body antialiased"
         <div class="flex flex-col gap-2">
           <span class="font-label text-[11px] uppercase tracking-wider text-light-on-surface-variant">Fitur &amp; Tips</span>
           <div class="pb-panel pb-rows-flow overflow-hidden">
-            <button type="button" data-goto="community:groups" data-close-guide="1" class="pb-row-item">
+            <button type="button" data-goto="automation:faq" data-mode-only="business" data-close-guide="1" class="pb-row-item">
+              <div>
+                <div class="font-label text-[14px] font-semibold text-light-on-surface">Menyiapkan Auto-Reply FAQ &amp; Jam Operasional</div>
+                <div class="font-body text-[12px] text-light-on-surface-variant mt-0.5">Bisnis · Balas otomatis 24 jam</div>
+              </div>
+              <span class="material-symbols-outlined text-[18px] text-light-on-surface-variant shrink-0">chevron_right</span>
+            </button>
+            <button type="button" data-goto="catalog" data-mode-only="business" data-close-guide="1" class="pb-row-item">
+              <div>
+                <div class="font-label text-[14px] font-semibold text-light-on-surface">Cara Menambah Katalog &amp; Terima Order WA</div>
+                <div class="font-body text-[12px] text-light-on-surface-variant mt-0.5">Bisnis · Perintah katalog &amp; order</div>
+              </div>
+              <span class="material-symbols-outlined text-[18px] text-light-on-surface-variant shrink-0">chevron_right</span>
+            </button>
+            <button type="button" data-goto="community:groups" data-mode-only="community" data-close-guide="1" class="pb-row-item">
               <div>
                 <div class="font-label text-[14px] font-semibold text-light-on-surface">Menjaga Grup Rapi dengan Moderasi Otomatis</div>
                 <div class="font-body text-[12px] text-light-on-surface-variant mt-0.5">Tips &amp; Trik · Antilink &amp; Welcome</div>
               </div>
               <span class="material-symbols-outlined text-[18px] text-light-on-surface-variant shrink-0">chevron_right</span>
             </button>
-            <button type="button" data-goto="settings:antiban" data-close-guide="1" class="pb-row-item">
+            <button type="button" data-goto="settings:antiban" data-mode-only="community" data-close-guide="1" class="pb-row-item">
               <div>
                 <div class="font-label text-[14px] font-semibold text-light-on-surface">Pengaturan Anti-Ban &amp; Batas Kecepatan</div>
                 <div class="font-body text-[12px] text-light-on-surface-variant mt-0.5">Tips &amp; Trik · Keamanan Nomor</div>

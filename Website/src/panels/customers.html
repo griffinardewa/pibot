@@ -1,0 +1,71 @@
+<section class="workspace-section flex flex-col gap-4" data-section="customers" hidden>
+  <div class="subtabs-bar flex items-center gap-1 border-b border-light-outline-variant overflow-x-auto" role="tablist" aria-label="Pelanggan dan CS">
+    <button type="button" role="tab" aria-selected="false" data-goto="inbox" class="subtab-btn h-9 px-3.5 border-b-2 border-transparent text-light-on-surface-variant hover:text-light-on-surface font-label text-[13px] whitespace-nowrap">Inbox CS</button>
+    <button type="button" role="tab" aria-selected="true" class="subtab-btn h-9 px-3.5 border-b-2 border-light-primary text-light-primary font-label text-[13px] font-semibold whitespace-nowrap">Data Pelanggan</button>
+  </div>
+  <div class="biz-stats-row">
+    <div class="biz-stat-card">
+      <span class="biz-stat-label">Total Pelanggan</span>
+      <strong id="biz-cust-stat-total" class="biz-stat-value">0</strong>
+    </div>
+    <div class="biz-stat-card">
+      <span class="biz-stat-label">Bot Aktif Melayani</span>
+      <strong id="biz-cust-stat-bot" class="biz-stat-value">0</strong>
+    </div>
+    <div class="biz-stat-card">
+      <span class="biz-stat-label">Mode Admin (Handoff)</span>
+      <strong id="biz-cust-stat-admin" class="biz-stat-value">0</strong>
+    </div>
+  </div>
+
+  <article class="um-card bg-light-surface-container-lowest border border-light-outline-variant rounded-xl p-5 flex flex-col gap-4">
+    <header class="biz-toolbar">
+      <div>
+        <h2 class="um-title font-headline text-light-on-surface">Direktori Pelanggan (CRM)</h2>
+        <p class="gd-subtitle">Pelanggan dari chat pribadi otomatis tercatat di sini.</p>
+      </div>
+      <div class="biz-toolbar-actions">
+        <select id="biz-customer-tag-filter" class="um-input" aria-label="Filter label">
+          <option value="0">Semua label</option>
+        </select>
+        <input id="biz-customer-search" type="search" placeholder="Cari nama / nomor..." class="um-input w-44 sm:w-52" />
+        <button type="button" id="btn-biz-tag-toggle" class="gd-btn gd-btn-secondary">+ Label</button>
+        <button type="button" id="btn-biz-customers-refresh" aria-label="Segarkan" title="Segarkan" class="gd-btn gd-btn-secondary !px-2.5"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><path d="M21 3v6h-6"/></svg></button>
+      </div>
+    </header>
+
+    <div id="biz-tag-panel" class="biz-inline-panel" hidden>
+      <form id="form-biz-tag" class="flex flex-wrap items-end gap-2">
+        <label class="um-field flex-1 min-w-[160px]" for="biz-tag-name">
+          <span>Nama label baru</span>
+          <input id="biz-tag-name" type="text" required maxlength="32" placeholder="Contoh: VIP, Reseller, Lead" class="um-input" />
+        </label>
+        <label class="um-field" for="biz-tag-color">
+          <span>Warna</span>
+          <input id="biz-tag-color" type="color" value="#16a34a" class="h-[38px] w-12 rounded border border-light-outline-variant cursor-pointer" />
+        </label>
+        <button type="submit" class="gd-btn gd-btn-primary">Simpan Label</button>
+        <button type="button" id="btn-biz-tag-close" class="gd-btn gd-btn-secondary">Tutup</button>
+      </form>
+      <div id="biz-tags-list" class="flex flex-wrap gap-2 mt-3"></div>
+    </div>
+
+    <div class="um-table-wrap overflow-x-auto">
+      <table class="um-table w-full border-collapse text-left">
+        <thead>
+          <tr>
+            <th>Pelanggan</th>
+            <th>Label</th>
+            <th>Status Bot</th>
+            <th>Catatan</th>
+            <th>Chat Terakhir</th>
+            <th class="text-right">Aksi</th>
+          </tr>
+        </thead>
+        <tbody id="biz-customers-tbody">
+          <tr><td colspan="6" class="um-empty">Memuat pelanggan...</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </article>
+</section>

@@ -116,46 +116,57 @@
                   </div>
                 </div>
 
-                <div data-gd-panel="operations" hidden class="flex flex-col gap-4">
-                  <div class="gd-adv-body">
+                <div data-gd-panel="operations" hidden class="gd-ops-wrap">
+                  <div class="gd-adv-body gd-ops-card">
                     <h3 class="font-semibold">Administrasi WhatsApp</h3>
-                    <div class="flex flex-wrap gap-2">
-                      <button type="button" data-native-group-action="open" class="gd-btn gd-btn-secondary">Buka grup</button>
-                      <button type="button" data-native-group-action="close" class="gd-btn gd-btn-secondary">Tutup grup</button>
-                      <button type="button" data-native-group-action="invite" class="gd-btn gd-btn-secondary">Lihat undangan</button>
-                      <button type="button" data-native-group-action="reset_invite" class="gd-btn gd-btn-secondary">Reset undangan</button>
-                      <button type="button" data-native-group-action="join_requests" class="gd-btn gd-btn-secondary">Permintaan masuk</button>
-                      <button type="button" data-native-group-action="members" class="gd-btn gd-btn-secondary">Sinkron anggota</button>
+                    <div class="gd-ops-actions">
+                      <button type="button" data-native-group-action="open" class="gd-btn gd-btn-secondary um-btn-sm">Buka grup</button>
+                      <button type="button" data-native-group-action="close" class="gd-btn gd-btn-secondary um-btn-sm">Tutup grup</button>
+                      <button type="button" data-native-group-action="invite" class="gd-btn gd-btn-secondary um-btn-sm">Lihat undangan</button>
+                      <button type="button" data-native-group-action="reset_invite" class="gd-btn gd-btn-secondary um-btn-sm">Reset undangan</button>
+                      <button type="button" data-native-group-action="join_requests" class="gd-btn gd-btn-secondary um-btn-sm">Permintaan masuk</button>
+                      <button type="button" data-native-group-action="members" class="gd-btn gd-btn-secondary um-btn-sm">Sinkron anggota</button>
                     </div>
-                    <label class="um-field"><span>Persetujuan masuk</span>
-                      <select id="gd-approval-mode" class="um-input" data-native-select="1"><option value="on">Wajib persetujuan</option><option value="off">Nonaktif</option></select>
-                    </label>
-                    <button type="button" data-native-group-action="approval" class="gd-btn gd-btn-primary um-btn-sm">Terapkan persetujuan</button>
+                    <div class="gd-ops-approval">
+                      <label class="um-field"><span>Persetujuan masuk</span>
+                        <select id="gd-approval-mode" class="um-input gd-ops-compact" data-native-select="1"><option value="on">Wajib persetujuan</option><option value="off">Nonaktif</option></select>
+                      </label>
+                      <button type="button" data-native-group-action="approval" class="gd-btn gd-btn-primary um-btn-sm">Terapkan</button>
+                    </div>
                     <p id="gd-action-status" role="status" class="text-[12px]"></p>
                     <div id="gd-action-result" class="pw-list"></div>
-                    <label class="um-field"><span>Cari anggota</span><input id="gd-member-search" type="search" class="um-input" placeholder="JID atau nama" /></label>
-                    <div id="gd-member-list" class="pw-list max-h-64 overflow-auto"></div>
-                    <div class="flex flex-wrap gap-2">
-                      <label class="um-field"><span>Nomor atau JID</span><input id="gd-member-target" class="um-input" placeholder="628..." /></label>
-                      <label class="um-field"><span>Mute akses bot (menit, 0 = cabut)</span><input id="gd-member-mute" type="number" min="0" max="43200" value="60" class="um-input" /></label>
-                      <button id="gd-member-mute-save" type="button" class="gd-btn gd-btn-secondary">Terapkan mute</button>
+                    <div class="gd-ops-members">
+                      <label class="um-field"><span>Cari anggota</span><input id="gd-member-search" type="search" class="um-input gd-ops-compact" placeholder="JID atau nama" /></label>
+                      <div id="gd-member-list" class="pw-list gd-ops-list"></div>
+                      <div class="gd-ops-mute">
+                        <label class="um-field"><span>Nomor / JID</span><input id="gd-member-target" class="um-input gd-ops-compact" placeholder="628..." /></label>
+                        <label class="um-field"><span>Mute (menit, 0 = cabut)</span><input id="gd-member-mute" type="number" min="0" max="43200" value="60" class="um-input gd-ops-compact tabular-nums" /></label>
+                        <button id="gd-member-mute-save" type="button" class="gd-btn gd-btn-secondary um-btn-sm">Terapkan mute</button>
+                      </div>
                     </div>
                   </div>
-                  <div class="gd-adv-body"><div class="flex justify-between items-center"><h3 class="font-semibold">Laporan anggota</h3><button id="gd-report-refresh" type="button" class="gd-btn gd-btn-secondary um-btn-sm">Muat ulang</button></div><div id="gd-reports-list" class="pw-list"></div></div>
-                  <div class="gd-adv-body">
+
+                  <div class="gd-adv-body gd-ops-card">
                     <h3 class="font-semibold">Jadwal buka dan tutup</h3>
-                    <form id="gd-action-schedule" class="flex flex-col gap-2">
-                      <label class="um-field"><span>Operasi</span><select id="gd-schedule-action" class="um-input" data-native-select="1"><option value="open">Buka</option><option value="close">Tutup</option></select></label>
-                      <label class="um-field"><span>Waktu</span><input id="gd-schedule-time" type="text" required placeholder="07:00 atau 10m" class="um-input" /></label>
-                      <label class="um-field"><span>Zona waktu</span><select id="gd-schedule-timezone" class="um-input" data-native-select="1"><option value="Asia/Jakarta">WIB</option><option value="Asia/Makassar">WITA</option><option value="Asia/Jayapura">WIT</option></select></label>
-                      <label class="um-field"><span>Pengulangan</span><select id="gd-schedule-frequency" class="um-input" data-native-select="1"><option value="once">Sekali</option><option value="daily">Harian</option><option value="weekly">Mingguan</option></select></label>
-                      <button type="submit" class="gd-btn gd-btn-primary">Simpan jadwal</button>
+                    <form id="gd-action-schedule" class="gd-ops-schedule">
+                      <label class="um-field"><span>Operasi</span><select id="gd-schedule-action" class="um-input gd-ops-compact" data-native-select="1"><option value="open">Buka</option><option value="close">Tutup</option></select></label>
+                      <label class="um-field"><span>Waktu</span><input id="gd-schedule-time" type="text" required placeholder="07:00 / 10m" class="um-input gd-ops-compact" /></label>
+                      <label class="um-field"><span>Zona</span><select id="gd-schedule-timezone" class="um-input gd-ops-compact" data-native-select="1"><option value="Asia/Jakarta">WIB</option><option value="Asia/Makassar">WITA</option><option value="Asia/Jayapura">WIT</option></select></label>
+                      <label class="um-field"><span>Ulang</span><select id="gd-schedule-frequency" class="um-input gd-ops-compact" data-native-select="1"><option value="once">Sekali</option><option value="daily">Harian</option><option value="weekly">Mingguan</option></select></label>
+                      <button type="submit" class="gd-btn gd-btn-primary um-btn-sm gd-ops-sched-btn">Simpan</button>
                     </form>
                     <div id="gd-schedule-list" class="pw-list"></div>
                   </div>
-                  <div class="gd-adv-body">
-                    <div class="flex items-center justify-between"><h3 class="font-semibold">Riwayat operasi</h3><button id="gd-operation-refresh" type="button" class="gd-btn gd-btn-secondary um-btn-sm">Muat ulang</button></div>
-                    <div id="gd-operations-list" class="pw-list max-h-64 overflow-auto"></div>
+
+                  <div class="gd-ops-bottom">
+                    <div class="gd-adv-body gd-ops-card">
+                      <div class="flex justify-between items-center gap-2"><h3 class="font-semibold">Laporan anggota</h3><button id="gd-report-refresh" type="button" class="gd-btn gd-btn-secondary um-btn-sm">Muat ulang</button></div>
+                      <div id="gd-reports-list" class="pw-list gd-ops-list"></div>
+                    </div>
+                    <div class="gd-adv-body gd-ops-card">
+                      <div class="flex items-center justify-between gap-2"><h3 class="font-semibold">Riwayat operasi</h3><button id="gd-operation-refresh" type="button" class="gd-btn gd-btn-secondary um-btn-sm">Muat ulang</button></div>
+                      <div id="gd-operations-list" class="pw-list gd-ops-list"></div>
+                    </div>
                   </div>
                 </div>
                 <div data-gd-panel="settings" class="flex flex-col gap-4">
@@ -355,7 +366,7 @@
                   <div class="flex flex-col gap-2 pt-3 border-t border-light-outline-variant/60">
                     <div class="flex items-center justify-between gap-2">
                       <span class="pw-section-label">Log moderasi grup</span>
-                      <button type="button" id="btn-gd-modlog-refresh" class="um-link-btn">Segarkan</button>
+                      <button type="button" id="btn-gd-modlog-refresh" aria-label="Segarkan" title="Segarkan" class="gd-icon-btn"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><path d="M21 3v6h-6"/></svg></button>
                     </div>
                     <div id="gd-modlog-list" class="pw-list">
                       <div class="um-empty">Belum ada aktivitas moderasi tercatat.</div>
@@ -384,7 +395,7 @@
                     <button type="button" id="btn-users-search" class="gd-btn gd-btn-secondary">Cari</button>
                   </div>
                   <div data-um-panel="blocked" hidden>
-                    <button type="button" id="btn-refresh-ban" class="gd-btn gd-btn-secondary">Segarkan</button>
+                    <button type="button" id="btn-refresh-ban" aria-label="Segarkan" title="Segarkan" class="gd-btn gd-btn-secondary !px-2.5"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><path d="M21 3v6h-6"/></svg></button>
                   </div>
                 </header>
 

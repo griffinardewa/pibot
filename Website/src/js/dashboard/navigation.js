@@ -1,6 +1,6 @@
 import { dashboardViewOwners, pendingDashboardViews, dashboardViewKey, isDashboardViewReady, DEFAULT_SUBTAB, SECTION_META, state } from "./state.js";
 import { $, $$, beginDashboardProgress, clickedDashboardButton, esc, fmtDate, showToast } from "./ui.js";
-import { getLinkedSessions, syncHomeEmptyState, syncSessionControlButtons } from "./sessions.js";
+import { getActiveSessionObj, getLinkedSessions, syncHomeEmptyState, syncSessionControlButtons } from "./sessions.js";
 import { mountPanel } from "./panels.js";
 import { botAction, captureProfileView } from "./api.js";
 import { loadActivityReport, loadStatistics, resetStatisticsView } from "./statistics.js";
@@ -11,6 +11,12 @@ import { loadWhatsAppStatus } from "./whatsapp.js";
 import { loadAccountSection, loadTelegramAndPlans } from "./account.js";
 import { ensureGroupsLoaded, loadGroups, loadUsers } from "./community.js";
 import { loadQueue, loadSchedules, loadMessages, loadBroadcastCounts } from "./messaging.js";
+import { loadAutomationFaqs, loadBusinessProfile } from "./automation.js";
+import { loadCustomersSection } from "./customers.js";
+import { loadCatalogSection } from "./catalog.js";
+import { loadOrdersSection } from "./orders.js";
+import { loadBizGroupsSection } from "./bizgroups.js";
+import { loadInboxSection } from "./inbox.js";
 import { loadFeatures, loadLearning, loadNotifications, loadResponses } from "./settings.js";
 import { renderDashboardHtml } from "./render.js";
 import { initControls } from "./controls.js";
@@ -49,7 +55,9 @@ function restoreRouteFromHash({ load = false, skipHash = false } = {}) {
   return switchSection(section, subtab, { skipLoad: !load, skipHash });
 }
 
-const BOT_ONLY_SECTIONS = new Set(["home", "channels", "community", "messaging", "settings", "billing", "logs"]);
+const BOT_ONLY_SECTIONS = new Set(["home", "channels", "community", "automation", "customers", "catalog", "orders", "bizgroups", "inbox", "messaging", "settings", "billing", "logs"]);
+const BUSINESS_ONLY_SECTIONS = new Set(["automation", "customers", "catalog", "orders", "bizgroups", "inbox"]);
+const COMMUNITY_ONLY_SECTIONS = new Set(["community", "settings"]);
 
 const SUBROUTE_META = {
   "channels:wa": ["Koneksi WhatsApp", "Tautkan nomor WhatsApp ke bot ini melalui QR Code atau Pairing Code."],
@@ -76,8 +84,14 @@ const SUBROUTE_META = {
 };
 
 function syncPageHeading(section, curSub = "") {
+  const isBusiness = document.documentElement.dataset.botMode === "business";
   const key = curSub ? `${section}:${curSub}` : section;
-  const meta = SUBROUTE_META[key] || SECTION_META[section];
+  let meta = SUBROUTE_META[key] || SECTION_META[section];
+  if (isBusiness && key === "billing:stats") {
+    meta = ["Laporan & Ekspor", "Pantau metrik performa bot bisnis, laporan otomatis, dan ekspor data."];
+  } else if (isBusiness && section === "messaging") {
+    meta = ["Grup & Pesan", "Kelola grup reseller/VIP, kirim pesan, siaran promosi, dan pantau antrean."];
+  }
   if (!meta) return;
   if ($("#view-title")) $("#view-title").textContent = meta[0];
   if ($("#view-desc")) $("#view-desc").textContent = meta[1];
@@ -86,14 +100,25 @@ function syncPageHeading(section, curSub = "") {
 function syncVisibleSubtabs(section, curSub = "") {
   const bar = $(`.subtabs-bar[data-subtabs="${section}"]`);
   if (!bar) return;
+  const isBusiness = document.documentElement.dataset.botMode === "business";
 
   let allowed = null;
   if (section === "channels") {
     // Koneksi WA (bot) vs Kanal Pengelola (WA Pribadi + Telegram)
     allowed = curSub === "personal" || curSub === "telegram" ? ["personal", "telegram"] : ["wa"];
   } else if (section === "billing") {
+    const bridgeBtn = $('[data-billing-bridge="home"]', bar);
+    const statsBtn = $('[data-subtab="stats"]', bar);
+    if (statsBtn) statsBtn.textContent = isBusiness ? "Laporan & Ekspor" : "Statistik";
+    const showStatsBridge = isBusiness && curSub !== "paket" && curSub !== "aicredits";
+    if (bridgeBtn) bridgeBtn.hidden = !showStatsBridge;
     // Statistik (bot) vs Paket & Katalog (Paket + Kredit AI)
     allowed = curSub === "paket" || curSub === "aicredits" ? ["paket", "aicredits"] : ["stats"];
+    $$(".subtab-btn[data-subtab]", bar).forEach((b) => {
+      b.hidden = !allowed.includes(b.dataset.subtab);
+    });
+    bar.hidden = showStatsBridge ? false : allowed.length <= 1;
+    return;
   } else if (section === "settings") {
     // Perintah & Fitur vs Pengaturan
     if (["features", "cmds", "ai"].includes(curSub || "features")) {
@@ -116,6 +141,7 @@ function syncVisibleSubtabs(section, curSub = "") {
 }
 
 function syncSidebarNavHighlight(section, curSub = "") {
+  const isBusiness = document.documentElement.dataset.botMode === "business";
   const toggleNav = (a, active) => {
     a.classList.toggle("bg-light-mint-container", active);
     a.classList.toggle("text-light-on-mint-container", active);
@@ -124,19 +150,33 @@ function syncSidebarNavHighlight(section, curSub = "") {
     a.classList.toggle("hover:text-light-on-primary", !active);
   };
 
+  let activeSection = section;
   let activeGoto = "";
   if (section === "channels") {
     activeGoto = curSub === "personal" || curSub === "telegram" ? "channels:personal" : "channels:wa";
   } else if (section === "settings") {
     activeGoto = ["features", "cmds", "ai"].includes(curSub || "features") ? "settings:features" : "settings:responses";
+  } else if (isBusiness && (section === "messaging" || section === "bizgroups")) {
+    activeSection = "bizgroups";
+    activeGoto = "";
   } else if (section === "messaging") {
     activeGoto = "messaging:direct";
   } else if (section === "billing") {
-    activeGoto = curSub === "paket" || curSub === "aicredits" ? "billing:paket" : "billing:stats";
+    if (curSub === "paket" || curSub === "aicredits") {
+      activeGoto = "billing:paket";
+    } else if (isBusiness) {
+      activeSection = "home";
+    } else {
+      activeGoto = "billing:stats";
+    }
+  } else if (isBusiness && section === "customers") {
+    activeSection = "inbox";
+  } else if (isBusiness && section === "orders") {
+    activeSection = "catalog";
   }
 
   $$(".dashboard-nav-main a[data-section-link]").forEach((a) => {
-    toggleNav(a, !activeGoto && a.dataset.sectionLink === section);
+    toggleNav(a, !activeGoto && a.dataset.sectionLink === activeSection);
   });
   $$(".dashboard-nav-main a[data-goto]").forEach((a) => {
     toggleNav(a, Boolean(activeGoto) && a.dataset.goto === activeGoto);
@@ -152,6 +192,19 @@ function dashboardViewElement(section, subtab) {
     .find(el => el.dataset.section === section);
 }
 
+function getLoadedBotMode() {
+  const sess = getActiveSessionObj();
+  if (!sess) return "";
+  return sess.botMode === "business" ? "business" : "community";
+}
+
+function isSectionAllowedForMode(section, mode) {
+  if (!mode) return true;
+  if (mode === "business" && COMMUNITY_ONLY_SECTIONS.has(section)) return false;
+  if (mode === "community" && BUSINESS_ONLY_SECTIONS.has(section)) return false;
+  return true;
+}
+
 async function switchSection(section, subtab = "", { skipLoad = false, skipHash = false, preferCached = false } = {}) {
   if (section === "logs" && subtab === "queue") {
     section = "messaging";
@@ -162,6 +215,10 @@ async function switchSection(section, subtab = "", { skipLoad = false, skipHash 
   if (state.user && getLinkedSessions().length === 0 && BOT_ONLY_SECTIONS.has(section)) {
     section = "bots";
     subtab = "";
+  } else if (state.activeSessionId && !isSectionAllowedForMode(section, getLoadedBotMode())) {
+    section = "home";
+    subtab = "";
+    skipHash = false;
   }
   state.currentSection = section;
   if (subtab) state.activeSubtabs[section] = subtab;
@@ -217,6 +274,9 @@ function applySubtab(section, subtab, { skipHash = false } = {}) {
 async function loadCurrentModule({ background = false, preferCached = false } = {}) {
   const isCurrentProfile = captureProfileView();
   const section = state.currentSection;
+  if (state.activeSessionId && !isSectionAllowedForMode(section, getLoadedBotMode())) {
+    return switchSection("home", "", { preferCached });
+  }
   const sub = state.activeSubtabs[section] || DEFAULT_SUBTAB[section] || "";
   const key = dashboardViewKey(section, sub);
   const owner = state.activeSessionId || "";
@@ -283,6 +343,25 @@ async function loadCurrentModuleData({ background = false } = {}) {
     if (sub === "groups") return loadGroups({ forceSync: !background });
     if (sub === "users" || sub === "blacklist") return loadUsers();
   }
+  if (sec === "automation") {
+    if (sub === "profile") return loadBusinessProfile();
+    return loadAutomationFaqs();
+  }
+  if (sec === "customers") {
+    return loadCustomersSection();
+  }
+  if (sec === "catalog") {
+    return loadCatalogSection();
+  }
+  if (sec === "orders") {
+    return loadOrdersSection();
+  }
+  if (sec === "bizgroups") {
+    return loadBizGroupsSection({ sync: !background });
+  }
+  if (sec === "inbox") {
+    return loadInboxSection();
+  }
   if (sec === "messaging") {
     ensureGroupsLoaded();
     if (sub === "queue") return loadQueue();
@@ -322,27 +401,34 @@ async function loadCurrentModuleData({ background = false } = {}) {
 
 /* ==================== QUICK SEARCH (CTRL+K) ==================== */
 const QUICK_ITEMS = [
-  { label: "Beranda — Ringkasan Workspace", goto: "home" },
-  { label: "Semua Bot — Daftar Profil & Paket Bot", goto: "bots" },
-  { label: "Koneksi & Integrasi — Tautkan WhatsApp (QR / Pairing)", goto: "channels:wa" },
-  { label: "Koneksi & Integrasi — WA Pribadi Pengelola", goto: "channels:personal" },
-  { label: "Koneksi & Integrasi — Bot Telegram Pusat", goto: "channels:telegram" },
-  { label: "Grup & Member — Grup & Moderasi", goto: "community:groups" },
-  { label: "Grup & Member — Direktori Member", goto: "community:users" },
-  { label: "Grup & Member — Daftar Blokir (Blacklist)", goto: "community:blacklist" },
+  { label: "Ringkasan — Status & KPI Bot", goto: "home" },
+  { label: "Bot Saya — Daftar Profil & Paket Bot", goto: "bots" },
+  { label: "Koneksi WA — Tautkan WhatsApp (QR / Pairing)", goto: "channels:wa" },
+  { label: "Kanal Pengelola — WA Pribadi Pengelola", goto: "channels:personal" },
+  { label: "Kanal Pengelola — Bot Telegram Pusat", goto: "channels:telegram" },
+  { label: "Pelanggan & CS — Inbox CS", goto: "inbox", mode: "business" },
+  { label: "Pelanggan & CS — Data Pelanggan (CRM)", goto: "customers", mode: "business" },
+  { label: "Toko & Pesanan — Pesanan & Nota", goto: "orders", mode: "business" },
+  { label: "Toko & Pesanan — Katalog Produk", goto: "catalog", mode: "business" },
+  { label: "Pesan & Grup — Grup Bisnis", goto: "bizgroups", mode: "business" },
+  { label: "Otomasi & FAQ — Auto-Reply & FAQ", goto: "automation:faq", mode: "business" },
+  { label: "Otomasi & FAQ — Profil & Jam Kerja", goto: "automation:profile", mode: "business" },
+  { label: "Ringkasan — Laporan & Ekspor", goto: "billing:stats", mode: "business" },
+  { label: "Grup & Member — Grup & Moderasi", goto: "community:groups", mode: "community" },
+  { label: "Grup & Member — Direktori Member", goto: "community:users", mode: "community" },
+  { label: "Grup & Member — Daftar Blokir (Blacklist)", goto: "community:blacklist", mode: "community" },
   { label: "Pesan & Siaran — Kirim Teks & Media", goto: "messaging:direct" },
   { label: "Pesan & Siaran — Broadcast Massal", goto: "messaging:broadcast" },
-  { label: "Pesan & Siaran — Broadcast", goto: "messaging:broadcast" },
-  { label: "Pengaturan Bot — Fitur & Runtime", goto: "settings:features" },
-  { label: "Pengaturan Bot — Template & Bahasa", goto: "settings:responses" },
-  { label: "Pengaturan Bot — Anti-Ban & Antrean", goto: "settings:antiban" },
-  { label: "Pengaturan Bot — Notifikasi & Mute", goto: "settings:notifications" },
-  { label: "Pengaturan Bot — Adaptasi Gaya Chat", goto: "settings:learning" },
-  { label: "Statistik", goto: "billing:stats" },
-  { label: "Analitik & Paket — Paket & Tagihan", goto: "billing:paket" },
+  { label: "Pesan & Siaran — Antrean Pesan", goto: "messaging:queue" },
+  { label: "Pengaturan Bot — Fitur & Runtime", goto: "settings:features", mode: "community" },
+  { label: "Pengaturan Bot — Template & Bahasa", goto: "settings:responses", mode: "community" },
+  { label: "Pengaturan Bot — Anti-Ban & Antrean", goto: "settings:antiban", mode: "community" },
+  { label: "Pengaturan Bot — Notifikasi & Mute", goto: "settings:notifications", mode: "community" },
+  { label: "Pengaturan Bot — Adaptasi Gaya Chat", goto: "settings:learning", mode: "community" },
+  { label: "Statistik", goto: "billing:stats", mode: "community" },
+  { label: "Paket & Tagihan — Paket & Kuota Bot", goto: "billing:paket" },
   { label: "Akun & Profil", goto: "account" },
   { label: "Log & Antrean — Live Console (SSE)", goto: "logs:console" },
-  { label: "Pesan & Siaran — Antrean Pesan", goto: "messaging:queue" },
   { label: "Developer — API & Webhook", goto: "api" },
 ];
 
@@ -366,11 +452,12 @@ function renderQuickSearchResults(query) {
   const box = $("#quick-search-results");
   if (!box) return;
   const q = String(query || "").trim().toLowerCase();
+  const mode = document.documentElement.dataset.botMode === "business" ? "business" : "community";
   const groupItems = (state.knownGroups || []).map((g) => ({
     label: `Grup: ${g.subject} (${g.active ? "Aktif" : "Standby"})`,
     groupJid: g.jid,
   }));
-  const all = [...QUICK_ITEMS, ...groupItems].filter((it) => !q || it.label.toLowerCase().includes(q));
+  const all = [...QUICK_ITEMS.filter((it) => !it.mode || it.mode === mode), ...groupItems].filter((it) => !q || it.label.toLowerCase().includes(q));
   if (!all.length) {
     renderDashboardHtml(box, `<div class="p-4 text-center font-body text-body-md text-light-on-surface-variant">Tidak ditemukan hasil untuk "${esc(query)}".</div>`);
     return;
@@ -388,5 +475,15 @@ function renderQuickSearchResults(query) {
 }
 
 const controlLoaders = initControls({ botAction, showToast, esc, fmtDate, state, ensureGroupsLoaded, QUICK_ITEMS });
+
+document.addEventListener("pibot:bot-mode-change", () => {
+  const sec = state.currentSection || "home";
+  const curSub = state.activeSubtabs[sec] || DEFAULT_SUBTAB[sec] || "";
+  if (state.activeSessionId && !isSectionAllowedForMode(sec, getLoadedBotMode())) {
+    switchSection("home", "", { preferCached: true }).catch(() => {});
+    return;
+  }
+  syncSidebarNavHighlight(sec, curSub);
+});
 
 export { BOT_ONLY_SECTIONS, applySubtab, closeQuickSearch, isDashboardViewReady, loadCurrentModule, openQuickSearch, renderQuickSearchResults, restoreRouteFromHash, switchSection };

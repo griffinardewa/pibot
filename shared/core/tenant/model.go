@@ -32,6 +32,22 @@ type Tenant struct {
 	UpdatedAt        time.Time  `json:"updated_at"`
 }
 
+// BotMode identifies the UX and default feature preset of a bot profile.
+const (
+	BotModeCommunity = "community"
+	BotModeBusiness  = "business"
+)
+
+// NormalizeBotMode returns "business" when requested, otherwise "community".
+func NormalizeBotMode(mode string) string {
+	switch strings.ToLower(strings.TrimSpace(mode)) {
+	case BotModeBusiness, "bisnis", "umkm":
+		return BotModeBusiness
+	default:
+		return BotModeCommunity
+	}
+}
+
 // Bot represents a single WhatsApp bot instance owned by one Tenant.
 type Bot struct {
 	ID          string         `json:"id"`
@@ -43,6 +59,7 @@ type Bot struct {
 	Status      bot.Status     `json:"status"`
 	PowerLevel  bot.PowerLevel `json:"power_level"`
 	Pool        string         `json:"pool"`
+	BotMode     string         `json:"bot_mode"`
 	CreatedAt   time.Time      `json:"created_at"`
 	UpdatedAt   time.Time      `json:"updated_at"`
 }

@@ -20,6 +20,7 @@ import (
 	coreanalytics "pibot/shared/core/analytics"
 	sharedbot "pibot/shared/core/bot"
 	"pibot/shared/core/bus"
+	"pibot/shared/core/business"
 	"pibot/shared/core/control"
 	coreguard "pibot/shared/core/guard"
 	"pibot/shared/core/messaging"
@@ -65,6 +66,7 @@ func (ms *managedSession) deviceID() string {
 // enforcing one-active-session-per-bot via LeaseManager.
 type Manager struct {
 	messageStore   *messaging.Store
+	businessStore  *business.Store
 	lostLeases     atomic.Uint64
 	failedRenewals atomic.Uint64
 	recheck        chan struct{}
@@ -119,6 +121,7 @@ func (m *Manager) SetSharedProtection(bans *coreguard.BanRegistry, quota *coregu
 func (m *Manager) SetGlobalSettings(settings *coresettings.Manager) { m.globalSettings = settings }
 
 func (m *Manager) SetMessaging(store *messaging.Store) { m.messageStore = store }
+func (m *Manager) SetBusinessStore(store *business.Store) { m.businessStore = store }
 
 // NewManager creates a multi-session Manager.
 func NewManager(
@@ -493,6 +496,7 @@ func (m *Manager) startLocked(ctx context.Context, tenantID, botID string, pair,
 	ms.svc.SetGroupRepository(m.repo)
 	ms.svc.SetGlobalSettings(m.globalSettings)
 	ms.svc.SetSharedProtection(m.sharedBans, m.sharedQuota, m.sharedStats)
+	ms.svc.SetBusinessStore(m.businessStore)
 	ms.svc.SetMessaging(m.messageStore, ms.leaseToken, func(ctx context.Context) bool {
 		if ms.ctx.Err() != nil {
 			return false

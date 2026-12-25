@@ -22,7 +22,7 @@ function bindEvents() {
 
   document.addEventListener("click", async (e) => {
     const btn = e.target.closest(".subtabs-bar .subtab-btn");
-    if (!btn) return;
+    if (!btn || !btn.dataset.subtab) return;
     const bar = btn.closest(".subtabs-bar");
     const sec = bar?.dataset?.subtabs;
     if (!sec) return;
@@ -45,10 +45,17 @@ function bindEvents() {
     if (desc) {
       desc.textContent =
         state.sessions.length === 0
-          ? "Tentukan nama profil bot pertama Anda. Paket Free langsung aktif."
-          : "Tentukan nama profil bot baru Anda. Paket Free langsung aktif.";
+          ? "Pilih mode sesuai kebutuhan Anda. Paket Free langsung aktif."
+          : "Tentukan mode dan nama profil bot baru Anda. Paket Free langsung aktif.";
     }
-    if (input) input.value = "";
+    const defaultBiz = $('input[name="new-bot-mode"][value="business"]');
+    if (defaultBiz) defaultBiz.checked = true;
+    const nameLabel = $("#new-bot-name-label");
+    if (nameLabel) nameLabel.textContent = "Nama toko atau profil bot";
+    if (input) {
+      input.value = "";
+      input.placeholder = "Misalnya: Toko Kopi Senja";
+    }
     if (modal) modal.hidden = false;
     setTimeout(() => input?.focus(), 40);
   }
@@ -134,9 +141,20 @@ function bindEvents() {
     }
   });
 
+  on("#form-new-bot", "change", (e) => {
+    const radio = e.target?.closest?.('input[name="new-bot-mode"]');
+    if (!radio) return;
+    const isBiz = radio.value === "business";
+    const nameLabel = $("#new-bot-name-label");
+    const nameInput = $("#new-bot-name-input");
+    if (nameLabel) nameLabel.textContent = isBiz ? "Nama toko atau profil bot" : "Nama profil bot";
+    if (nameInput) nameInput.placeholder = isBiz ? "Misalnya: Toko Kopi Senja" : "Misalnya: Bot Admin Grup";
+  });
+
   on("#form-new-bot", "submit", async (e, _el) => {
     e.preventDefault();
     const label = $("#new-bot-name-input")?.value.trim() || "";
+    const botMode = $('input[name="new-bot-mode"]:checked')?.value === "business" ? "business" : "community";
     if (!label) {
       showToast("Masukkan nama bot terlebih dahulu.", true);
       return;
@@ -149,7 +167,7 @@ function bindEvents() {
     try {
       const { data } = await apiFetch("/api/bots", {
         method: "POST",
-        body: JSON.stringify({ label, public_features: true, group_enabled: true }),
+        body: JSON.stringify({ label, bot_mode: botMode, public_features: true, group_enabled: true }),
       });
       if (!data.ok || !data.bot?.id) {
         showToast(data.error || "Gagal membuat profil bot baru.", true);
@@ -160,7 +178,8 @@ function bindEvents() {
       state.activeBotOwnersLoaded = false;
       await refreshSessions(data.bot.id);
       switchSection("home");
-      showToast(`Bot "${label}" berhasil dibuat (Plan Free aktif).`);
+      const modeText = botMode === "business" ? "Mode Bisnis" : "Mode Komunitas";
+      showToast(`Bot "${label}" (${modeText}) berhasil dibuat.`);
     } finally {
       if (submitBtn) {
         submitBtn.disabled = false;
@@ -223,6 +242,27 @@ function bindEvents() {
       );
     }
   });
+
+  document.addEventListener("click", (e) => {
+    const refreshBtn = e.target.closest?.('button[aria-label="Segarkan"], button[aria-label="Segarkan tampilan"], button[aria-label="Muat ulang QR"], button[id*="refresh"], #btn-sync-wa-groups');
+    if (!refreshBtn) return;
+    const icon = refreshBtn.querySelector("svg, .material-symbols-outlined");
+    if (refreshBtn._spinTimer) clearTimeout(refreshBtn._spinTimer);
+    refreshBtn.classList.remove("is-refreshing");
+    void refreshBtn.offsetWidth;
+    refreshBtn.classList.add("is-refreshing");
+    if (icon && typeof icon.animate === "function") {
+      icon.getAnimations?.().forEach((anim) => anim.cancel());
+      icon.animate(
+        [{ transform: "rotate(0deg)" }, { transform: "rotate(360deg)" }],
+        { duration: 650, easing: "cubic-bezier(0.4, 0, 0.2, 1)", iterations: 1 }
+      );
+    }
+    refreshBtn._spinTimer = setTimeout(() => {
+      refreshBtn.classList.remove("is-refreshing");
+      refreshBtn._spinTimer = null;
+    }, 650);
+  }, true);
 
   on("#btn-refresh-view", "click", async (_e, _el) => {
     const finish = beginDashboardProgress(_el);

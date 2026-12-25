@@ -1,0 +1,106 @@
+<section class="workspace-section flex flex-col gap-4" data-section="bizgroups" hidden>
+  <div class="subtabs-bar flex items-center gap-1 border-b border-light-outline-variant overflow-x-auto" role="tablist" aria-label="Grup dan Pesan">
+    <button type="button" role="tab" aria-selected="true" class="subtab-btn h-9 px-3.5 border-b-2 border-light-primary text-light-primary font-label text-[13px] font-semibold whitespace-nowrap">Grup Bisnis</button>
+    <button type="button" role="tab" aria-selected="false" data-goto="messaging:direct" class="subtab-btn h-9 px-3.5 border-b-2 border-transparent text-light-on-surface-variant hover:text-light-on-surface font-label text-[13px] whitespace-nowrap">Kirim Pesan</button>
+    <button type="button" role="tab" aria-selected="false" data-goto="messaging:broadcast" class="subtab-btn h-9 px-3.5 border-b-2 border-transparent text-light-on-surface-variant hover:text-light-on-surface font-label text-[13px] whitespace-nowrap">Broadcast</button>
+    <button type="button" role="tab" aria-selected="false" data-goto="messaging:queue" class="subtab-btn h-9 px-3.5 border-b-2 border-transparent text-light-on-surface-variant hover:text-light-on-surface font-label text-[13px] whitespace-nowrap">Antrean</button>
+  </div>
+
+  <div class="group-workspace">
+    <!-- Left Directory Card (Community parity) -->
+    <div class="group-directory-slot">
+      <article class="group-directory bg-light-surface-container-lowest border border-light-outline-variant rounded-xl p-4 shadow-sm">
+        <div class="group-dir-head">
+          <div class="group-directory-heading">
+            <div class="group-dir-title">
+              <h2>Grup</h2>
+              <span id="bizg-quota" class="group-quota-inline">0 / 2</span>
+            </div>
+            <button type="button" id="btn-bizg-sync" class="group-sync-button" aria-label="Sinkronkan grup" title="Sinkronkan dari WhatsApp">
+              <span class="material-symbols-outlined" aria-hidden="true">sync</span>
+            </button>
+          </div>
+          <div class="group-quota-track" aria-hidden="true">
+            <div id="bizg-quota-bar" class="quota-bar-fill" style="width:0%"></div>
+          </div>
+        </div>
+        <div class="group-search">
+          <span class="material-symbols-outlined" aria-hidden="true">search</span>
+          <input id="bizg-search" type="search" aria-label="Cari grup bisnis" placeholder="Cari grup..." />
+        </div>
+        <div class="group-directory-scroll">
+          <div id="bizg-list" class="group-list" aria-label="Daftar grup bisnis">
+            <p class="group-list-message">Memuat daftar grup...</p>
+          </div>
+        </div>
+      </article>
+    </div>
+
+    <!-- Right Empty State (Community parity) -->
+    <article id="bizg-detail-empty" class="group-detail-empty bg-light-surface-container-lowest border border-light-outline-variant rounded-xl p-4 shadow-sm">
+      <h2 class="font-headline text-[15px] font-semibold text-light-on-surface">Pengaturan grup bisnis</h2>
+      <p class="font-body text-[12px] text-light-on-surface-variant">Pilih grup reseller atau VIP di sebelah kiri untuk mengatur anti-link, buka-tutup PO, dan pengumuman cepat.</p>
+    </article>
+
+    <!-- Right Detail Card (Community .gd-card parity) -->
+    <article id="bizg-detail" hidden class="gd-card bg-light-surface-container-lowest border border-light-outline-variant rounded-xl p-5 shadow-sm flex flex-col gap-4">
+      <header class="gd-header">
+        <div class="gd-identity">
+          <h2 id="bizg-detail-title" class="font-headline text-light-on-surface">Pengaturan Grup</h2>
+          <p id="bizg-detail-sub" class="gd-subtitle">-</p>
+        </div>
+        <div class="group-detail-actions">
+          <button type="button" id="btn-bizg-open-po" class="gd-btn gd-btn-secondary um-btn-sm">Buka PO</button>
+          <button type="button" id="btn-bizg-close-po" class="gd-btn gd-btn-secondary um-btn-sm">Tutup PO</button>
+          <button type="button" id="btn-bizg-toggle-active" class="gd-btn gd-btn-primary um-btn-sm">Aktifkan</button>
+        </div>
+      </header>
+
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+        <label class="mode-picker-card">
+          <input type="checkbox" id="bizg-chk-antilink" class="w-4 h-4 mt-0.5 accent-[#15803d]" />
+          <span class="mode-picker-body">
+            <strong>Anti-Link Kompetitor</strong>
+            <small>Hapus tautan promosi liar.</small>
+          </span>
+        </label>
+        <label class="mode-picker-card">
+          <input type="checkbox" id="bizg-chk-antispam" class="w-4 h-4 mt-0.5 accent-[#15803d]" />
+          <span class="mode-picker-body">
+            <strong>Anti-Spam</strong>
+            <small>Tahan pesan beruntun.</small>
+          </span>
+        </label>
+        <label class="mode-picker-card">
+          <input type="checkbox" id="bizg-chk-welcome" class="w-4 h-4 mt-0.5 accent-[#15803d]" />
+          <span class="mode-picker-body">
+            <strong>Sambutan Reseller</strong>
+            <small>Sapa otomatis anggota baru.</small>
+          </span>
+        </label>
+      </div>
+
+      <form id="form-bizg-welcome" class="flex flex-col gap-2">
+        <label class="um-field" for="bizg-welcome-text">
+          <span>Pesan sambutan anggota baru <em class="not-italic font-normal opacity-55">(opsional)</em></span>
+          <textarea id="bizg-welcome-text" rows="2" placeholder="Selamat datang di grup reseller! Ketik katalog untuk daftar produk." class="um-textarea"></textarea>
+        </label>
+        <div>
+          <button type="submit" class="gd-btn gd-btn-secondary um-btn-sm">Simpan Sambutan</button>
+        </div>
+      </form>
+
+      <div class="border-t border-light-outline-variant pt-4">
+        <form id="form-bizg-announce" class="flex flex-col gap-2">
+          <label class="um-field" for="bizg-announce-text">
+            <span>Pengumuman cepat ke grup ini</span>
+            <textarea id="bizg-announce-text" rows="2" required placeholder="Contoh: Restock sudah ready! Silakan order sekarang." class="um-textarea"></textarea>
+          </label>
+          <div>
+            <button type="submit" class="gd-btn gd-btn-primary um-btn-sm">Kirim Pengumuman</button>
+          </div>
+        </form>
+      </div>
+    </article>
+  </div>
+</section>

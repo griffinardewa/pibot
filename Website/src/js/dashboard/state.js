@@ -1,76 +1,30 @@
 
 
 const SECTION_META = {
-  home: [
-    "Ringkasan Bot",
-    "Pantau status perangkat, kuota grup, dan aktivitas moderasi bot Anda secara langsung.",
-  ],
-  bots: [
-    "Semua Bot WhatsApp",
-    "Kelola seluruh profil bot, paket langganan, dan kuota grup per nomor WhatsApp.",
-  ],
-  channels: [
-    "Koneksi & Kanal",
-    "Tautkan perangkat WhatsApp bot, atur nomor WA pemilik, dan hubungkan notifikasi Telegram.",
-  ],
-  community: [
-    "Grup & Member",
-    "Kelola kuota grup aktif, moderasi otomatis, direktori member, dan daftar blokir.",
-  ],
-  automation: [
-    "Otomasi & FAQ",
-    "Atur balasan otomatis berbasis kata kunci, sapaan pelanggan baru, dan jam operasional toko.",
-  ],
-  customers: [
-    "Pelanggan (CRM)",
-    "Kelola kontak pelanggan, label segmentasi, catatan, dan status handoff ke admin.",
-  ],
-  catalog: [
-    "Katalog Produk",
-    "Kelola produk/jasa, kode SKU, harga, dan stok agar pelanggan bisa cek & pesan langsung di WhatsApp.",
-  ],
-  orders: [
-    "Pesanan & Nota",
-    "Pantau pesanan masuk dari WhatsApp, konfirmasi pembayaran, dan input resi pengiriman.",
-  ],
-  bizgroups: [
-    "Grup Bisnis",
-    "Kelola grup reseller, VIP, dan pre-order dengan anti-link kompetitor, buka-tutup order, dan pengumuman cepat.",
-  ],
-  inbox: [
-    "Inbox CS",
-    "Pantau percakapan pelanggan dari WhatsApp dan balas langsung sebagai admin kapan saja.",
-  ],
-  messaging: [
-    "Pesan & Siaran",
-    "Kirim pesan teks atau media, jalankan siaran pengumuman, dan atur pengingat terjadwal.",
-  ],
-  settings: [
-    "Pengaturan Bot",
-    "Atur daftar fitur, awalan perintah, template balasan, keamanan kirim, dan jam operasional.",
-  ],
-  billing: [
-    "Analitik & Paket",
-    "Pantau performa bot, cadangkan data sesi, serta kelola paket langganan Anda.",
-  ],
-  workspace: ["Pengaturan Workspace", "Kelola tim workspace dan cadangan data bot."],
-  account: [
-    "Akun & Profil",
-    "Kelola informasi profil, keamanan akun, dan ringkasan keanggotaan Pibot.id Anda.",
-  ],
-  logs: [
-    "Aktivitas & Antrean",
-    "Pantau aktivitas bot secara langsung, batas kecepatan kirim, dan status antrean pesan.",
-  ],
-  api: [
-    "API & Webhook",
-    "Hubungkan bot WhatsApp ke aplikasi eksternal melalui REST API Key dan Webhook.",
-  ],
+  home: ["Ringkasan", "Status perangkat, KPI utama, dan aktivitas bot."],
+  bots: ["Bot Saya", "Kelola profil bot, paket, dan kuota grup."],
+  guide: ["Panduan Pibot", "Langkah cepat dan tips menggunakan bot."],
+  channels: ["Koneksi & Kanal", "Tautkan WhatsApp bot, WA pengelola, dan Telegram."],
+  community: ["Grup & Member", "Kelola grup aktif, moderasi, dan direktori member."],
+  automation: ["Otomasi & FAQ", "Balasan otomatis FAQ, profil toko, dan jam kerja."],
+  customers: ["Data Pelanggan", "Daftar kontak, label segmentasi, dan status handoff."],
+  catalog: ["Katalog Produk", "Kelola produk, kode SKU, harga, dan stok."],
+  orders: ["Pesanan & Nota", "Konfirmasi pembayaran dan input resi pengiriman."],
+  bizgroups: ["Grup Bisnis", "Kelola grup reseller, VIP, PO, dan pengumuman."],
+  inbox: ["Inbox CS", "Pantau chat pelanggan dan balas langsung sebagai admin."],
+  messaging: ["Pesan & Siaran", "Kirim pesan, broadcast massal, jadwal, dan antrean."],
+  settings: ["Fitur & Pengaturan", "Atur prefix, fitur aktif, template, dan keamanan bot."],
+  billing: ["Paket & Statistik", "Pantau performa bot dan kelola langganan."],
+  workspace: ["Workspace", "Cadangan data dan pengaturan tim workspace."],
+  account: ["Profil", "Informasi akun dan preferensi regional Anda."],
+  logs: ["Aktivitas & Log", "Pantau aktivitas langsung dan riwayat moderasi."],
+  api: ["API & Webhook", "Integrasi eksternal via REST API Key dan Webhook."],
 };
 
 const DEFAULT_SUBTAB = {
   home: "",
   bots: "",
+  guide: "",
   channels: "wa",
   community: "groups",
   automation: "faq",

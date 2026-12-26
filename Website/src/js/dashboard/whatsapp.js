@@ -28,16 +28,12 @@ function getPersonalWaPhonesList() {
 
 function syncPersonalWaView(mode = "view", editTarget = "") {
   const savedBox = $("#personal-wa-saved-box");
+  const emptyBox = $("#personal-wa-empty");
   const form = $("#form-personal-wa");
   const addBtn = $("#btn-personal-wa-add");
   if (!state.activeSessionId) {
     if (savedBox) savedBox.hidden = true;
-    if (form) form.hidden = true;
-    if (addBtn) addBtn.hidden = true;
-    return;
-  }
-  if (!state.activeBotOwnersLoaded) {
-    if (savedBox) savedBox.hidden = true;
+    if (emptyBox) emptyBox.hidden = true;
     if (form) form.hidden = true;
     if (addBtn) addBtn.hidden = true;
     return;
@@ -46,6 +42,12 @@ function syncPersonalWaView(mode = "view", editTarget = "") {
   const hasSaved = phones.length > 0;
   const isAdding = mode === "add";
   const isInlineEditing = mode === "edit" && Boolean(editTarget);
+  if (!state.activeBotOwnersLoaded && hasSaved) {
+    if (savedBox) savedBox.hidden = true;
+    if (form) form.hidden = false;
+    if (addBtn) addBtn.hidden = true;
+    return;
+  }
   const listEl = $("#personal-wa-list");
   const actionInput = $("#personal-wa-action");
   const editTargetInput = $("#personal-wa-edit-target");
@@ -56,8 +58,9 @@ function syncPersonalWaView(mode = "view", editTarget = "") {
 
   if (pill) {
     pill.textContent = hasSaved ? `${phones.length} aktif` : "Belum diatur";
-    pill.className = hasSaved ? "pw-status-text is-active" : "pw-status-text";
+    pill.className = hasSaved ? "pw-status-pill is-active" : "pw-status-pill";
   }
+  if (emptyBox) emptyBox.hidden = hasSaved;
 
   if (addBtn) addBtn.hidden = !hasSaved || isAdding || isInlineEditing;
 
@@ -226,6 +229,7 @@ async function loadWhatsAppStatus(initialStatus) {
     return;
   }
 
+  syncPersonalWaView("view");
   const uptimeSessionId = state.activeSessionId;
   const res = initialStatus ?? await botAction("status", {}, { silent: true });
   if (!isCurrentProfile()) return;
@@ -233,6 +237,7 @@ async function loadWhatsAppStatus(initialStatus) {
     state.activeBotOwners = extractPhonesFromJids(res.policy.owner_wa_jids);
     state.activeBotOwnersLoaded = true;
   }
+  syncPersonalWaView("view");
   if (!res.ok) {
     if (hasRenderedDashboardView(kv)) return;
     const stInfo = formatBotStatus(sess?.status || "offline", isBotWaLinked(sess));
@@ -315,10 +320,11 @@ async function loadWhatsAppStatus(initialStatus) {
   if ($("#home-maint-status")) $("#home-maint-status").textContent = res.maintenance ? "Maintenance" : "Normal";
 
   if (kv) {
+    const isBusiness = document.documentElement.dataset.botMode === "business";
     renderDashboardHtml(kv, kvCard("Status Koneksi", esc(stInfo.label)) +
       kvCard("Nomor WhatsApp", esc(resolvedPhone)) +
       kvCard("Lama Aktif", uptimeValueHtml()) +
-      kvCard("Grup & Member", `${activeG}/${maxG} grup · ${activeUsers} member`) +
+      kvCard(isBusiness ? "Kuota Grup" : "Grup & Member", isBusiness ? `${activeG}/${maxG} grup` : `${activeG}/${maxG} grup · ${activeUsers} member`) +
       kvCard("Awalan Perintah", `<code class="font-mono text-light-primary">${esc(res.prefix || ".")}</code> (${esc(res.scope || "semua")})`) +
       kvCard("Mode Operasi", res.maintenance ? "Perbaikan" : "Normal"));
   }
@@ -336,6 +342,12 @@ function startQrCountdown(seconds = 45) {
   let secs = Number(seconds) || 45;
   const wrap = $("#qr-countdown-wrap");
   const pill = $("#qr-timer-pill");
+  const qrFrame = document.querySelector("#qr-result .wa-qr-frame");
+  const qrHint = document.querySelector("#qr-result > p");
+  qrFrame?.classList.remove("is-expired");
+  if (qrHint) {
+    renderDashboardHtml(qrHint, `Scan via WhatsApp → <strong>Perangkat Tertaut</strong>`);
+  }
   const update = () => {
     if (wrap) {
       renderDashboardHtml(wrap, secs > 0 ? `<strong id="qr-countdown">${secs}</strong> dtk` : `Kedaluwarsa`);
@@ -353,12 +365,9 @@ function startQrCountdown(seconds = 45) {
     update();
     if (secs <= 0) {
       stopQrCountdown();
-      const qrBox = $("#qr-result");
-      const refreshBtn = $("#btn-refresh-qr");
-      const activeMode = $("#add-mode")?.value || "qr";
-      if (qrBox && !qrBox.hidden && activeMode === "qr" && refreshBtn && !refreshBtn.disabled) {
-        if (wrap) wrap.textContent = "Memuat ulang...";
-        refreshBtn.click();
+      qrFrame?.classList.add("is-expired");
+      if (qrHint) {
+        qrHint.textContent = "QR Code kedaluwarsa. Klik tombol refresh untuk membuat baru.";
       }
     }
   }, 1000);
@@ -476,8 +485,18 @@ function bindWhatsapp() {
         $("#btn-add-number-submit").textContent = mode === "qr" ? "Tampilkan QR Code" : "Buat Kode Tautan";
       }
       syncWaStageMode(mode);
-      if ($("#qr-result")) $("#qr-result").hidden = true;
-      if ($("#pairing-result")) $("#pairing-result").hidden = true;
+      const qrBox = $("#qr-result");
+      const qrImg = $("#qr-image");
+      const pairBox = $("#pairing-result");
+      const pairCode = $("#pairing-code-text");
+      const hasActiveQr = Boolean(
+        state.qrTimer && qrImg?.getAttribute("src")?.startsWith("data:image/")
+      );
+      const hasActivePairing = Boolean(
+        state.pairingTimer && pairCode?.dataset?.code?.trim()
+      );
+      if (qrBox) qrBox.hidden = !(mode === "qr" && hasActiveQr);
+      if (pairBox) pairBox.hidden = !(mode === "pairing" && hasActivePairing);
     });
 
   async function copyTextWithFallback(text) {
@@ -601,17 +620,28 @@ function bindWhatsapp() {
     await requestWaConnect();
   });
 
-  on("#btn-refresh-qr", "click", async (_e, _el) => {
+  const spinButton = (btn, task) => {
+    btn?.classList.add("is-spinning");
+    return Promise.resolve()
+      .then(task)
+      .finally(() => {
+        setTimeout(() => btn?.classList.remove("is-spinning"), 420);
+      });
+  };
+
+  on("#btn-refresh-qr", "click", async (_e, el) => {
     if ($("#add-mode")) $("#add-mode").value = "qr";
-    await requestWaConnect();
+    await spinButton(el, () => requestWaConnect());
   });
 
-  on("#btn-refresh-pairing", "click", async (_e, _el) => {
+  on("#btn-refresh-pairing", "click", async (_e, el) => {
     if ($("#add-mode")) $("#add-mode").value = "pairing";
-    await requestWaConnect();
+    await spinButton(el, () => requestWaConnect());
   });
 
-  on("#btn-refresh-conn-history", "click", () => loadWaConnectionHistory());
+  on("#btn-refresh-conn-history", "click", (_e, el) =>
+    spinButton(el, () => loadWaConnectionHistory())
+  );
 
   on("#btn-copy-pairing", "click", async (_e, _el) => {
     const cleanCode = ($("#pairing-code-text")?.dataset?.code || "").trim();
@@ -712,20 +742,6 @@ function bindWhatsapp() {
     })();
   });
 
-  const permanentChk = $("#chk-remove-session-permanent");
-  const syncRemoveSessionUi = () => {
-    const isPerm = Boolean(permanentChk?.checked);
-    if ($("#btn-remove-session-label")) {
-      $("#btn-remove-session-label").textContent = isPerm ? "Hapus Permanen" : "Hapus Sesi";
-    }
-    if ($("#remove-session-desc")) {
-      $("#remove-session-desc").textContent = isPerm
-        ? "Menghapus seluruh data sesi WhatsApp (nomor & kredensial login) dari database secara permanen. Profil bot tetap tersimpan."
-        : "Memutuskan tautan WA saat ini. Profil bot & pengaturan tetap tersimpan.";
-    }
-  };
-  permanentChk?.addEventListener("change", syncRemoveSessionUi);
-
   on("#btn-remove-session", "click", async (_e, _el) => {
     if (!state.activeSessionId) {
       showToast("Pilih profil bot terlebih dahulu.", true);
@@ -733,39 +749,21 @@ function bindWhatsapp() {
     }
     const sess = getActiveSessionObj();
     const label = sess?.label || state.activeSessionId;
-    const isPermanent = Boolean(permanentChk?.checked);
-    const ok = await confirmAction(
-      isPermanent
-        ? {
-            title: "Hapus Permanen Sesi WhatsApp?",
-            message: `Seluruh data sesi WhatsApp (nomor & kredensial login) untuk profil "${label}" akan dihapus permanen dari database. Profil bot & pengaturannya tetap tersimpan.`,
-            confirmText: "Hapus Permanen",
-            danger: true,
-          }
-        : {
-            title: "Hapus Sesi Login WhatsApp?",
-            message: `Sesi login WhatsApp untuk profil "${label}" akan diputus. Profil bot tetap tersimpan dan bisa ditautkan ulang kapan saja.`,
-            confirmText: "Hapus Sesi",
-            danger: true,
-          }
-    );
+    const ok = await confirmAction({
+      title: "Keluar dari WhatsApp?",
+      message: `Tautan WhatsApp untuk profil "${label}" akan diputus. Profil bot, pengaturan, dan riwayat koneksi tetap tersimpan.`,
+      confirmText: "Keluar WA",
+      danger: true,
+    });
     if (!ok) return;
 
-    const res = await botAction("logout", { phone: state.activeSessionId, permanent: isPermanent });
+    const res = await botAction("logout", { phone: state.activeSessionId, permanent: false });
     if (res.ok) {
-      if (isPermanent && permanentChk) {
-        permanentChk.checked = false;
-        syncRemoveSessionUi();
-      }
       hideWaQrBox();
       state.pairingSessionId = "";
       state.lastQrPhone = "";
       state.knownGroups = [];
-      showToast(
-        isPermanent
-          ? "Sesi WhatsApp dihapus permanen dari database. Profil bot tetap tersimpan."
-          : "Sesi login WhatsApp dihapus. Profil bot tetap tersimpan."
-      );
+      showToast("Tautan WhatsApp diputus. Profil bot tetap tersimpan.");
       await refreshSessions(state.activeSessionId);
       loadWhatsAppStatus();
     }

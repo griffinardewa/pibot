@@ -153,16 +153,73 @@ func ParseOrderCommand(text string) (sku string, qty int, ok bool) {
 	return sku, qty, true
 }
 
+// ErrOutOfStock is returned when an order quantity exceeds available non-preorder stock.
+var ErrOutOfStock = errors.New("stok produk tidak mencukupi")
+
+func isPaidOrderStatus(status string) bool {
+	switch strings.ToLower(strings.TrimSpace(status)) {
+	case "paid", "shipped", "completed":
+		return true
+	default:
+		return false
+	}
+}
+
 // FormatOrderConfirmation builds a WhatsApp invoice confirmation reply.
 func FormatOrderConfirmation(o Order) string {
+	return FormatOrderConfirmationWithPayment(o, nil)
+}
+
+// FormatOrderConfirmationWithPayment builds a WhatsApp invoice confirmation including optional payment info.
+func FormatOrderConfirmationWithPayment(o Order, paymentInfo map[string]any) string {
 	var b strings.Builder
 	fmt.Fprintf(&b, "*Pesanan Diterima (%s)*\n", o.InvoiceNo)
 	for _, it := range o.Items {
 		fmt.Fprintf(&b, "- %s x%d = %s\n", it.Name, it.Qty, FormatRupiah(it.Subtotal))
 	}
 	fmt.Fprintf(&b, "\n*Total: %s*", FormatRupiah(o.Total))
+	if payText := formatPaymentInfo(paymentInfo); payText != "" {
+		b.WriteString("\n\n*Informasi Pembayaran*\n")
+		b.WriteString(payText)
+	}
 	b.WriteString("\n\nSilakan lanjutkan pembayaran dan kirim bukti transfer di chat ini, atau ketik `admin` untuk bantuan CS.")
 	return b.String()
+}
+
+func formatPaymentInfo(info map[string]any) string {
+	if len(info) == 0 {
+		return ""
+	}
+	var lines []string
+	for _, key := range []string{"bank", "account_number", "account_name", "qris", "notes", "instructions"} {
+		if raw, ok := info[key]; ok {
+			val := strings.TrimSpace(fmt.Sprint(raw))
+			if val == "" || val == "<nil>" {
+				continue
+			}
+			switch key {
+			case "bank":
+				lines = append(lines, "Bank/E-Wallet: "+val)
+			case "account_number":
+				lines = append(lines, "No. Rekening: "+val)
+			case "account_name":
+				lines = append(lines, "Atas Nama: "+val)
+			case "qris":
+				lines = append(lines, "QRIS: "+val)
+			default:
+				lines = append(lines, val)
+			}
+		}
+	}
+	if len(lines) == 0 {
+		for k, raw := range info {
+			val := strings.TrimSpace(fmt.Sprint(raw))
+			if val != "" && val != "<nil>" {
+				lines = append(lines, fmt.Sprintf("%s: %s", k, val))
+			}
+		}
+	}
+	return strings.Join(lines, "\n")
 }
 
 func generateInvoiceNo(now time.Time) string {
@@ -355,6 +412,27 @@ func (s *Store) CreateOrder(ctx context.Context, o Order) (Order, error) {
 	}
 	defer func() { _ = tx.Rollback(ctx) }()
 
+	// Validate and atomically decrement stock for non-preorder catalog items.
+	for _, it := range o.Items {
+		if it.ProductID <= 0 {
+			continue
+		}
+		tag, err := tx.Exec(ctx, `
+			UPDATE business_products
+			SET stock = CASE WHEN is_preorder THEN stock ELSE stock - $2 END,
+			    updated_at = NOW()
+			WHERE id = $1 AND tenant_id = $3 AND bot_id = $4 AND active = TRUE
+			  AND (is_preorder = TRUE OR stock >= $2)`,
+			it.ProductID, it.Qty, o.TenantID, o.BotID,
+		)
+		if err != nil {
+			return Order{}, fmt.Errorf("reserve stock: %w", err)
+		}
+		if tag.RowsAffected() == 0 {
+			return Order{}, ErrOutOfStock
+		}
+	}
+
 	err = tx.QueryRow(ctx, `
 		INSERT INTO business_orders (
 			invoice_no, bot_id, tenant_id, customer_id, customer_name, customer_phone,
@@ -369,11 +447,13 @@ func (s *Store) CreateOrder(ctx context.Context, o Order) (Order, error) {
 	if err != nil {
 		return Order{}, fmt.Errorf("create order: %w", err)
 	}
-	if o.CustomerID != nil && *o.CustomerID > 0 {
-		_, _ = tx.Exec(ctx, `
+	if isPaidOrderStatus(o.Status) && o.CustomerID != nil && *o.CustomerID > 0 {
+		if _, err := tx.Exec(ctx, `
 			UPDATE business_customers
 			SET total_orders = total_orders + 1, total_spent = total_spent + $2, updated_at = NOW()
-			WHERE id = $1 AND tenant_id = $3`, *o.CustomerID, o.Total, o.TenantID)
+			WHERE id = $1 AND tenant_id = $3 AND bot_id = $4`, *o.CustomerID, o.Total, o.TenantID, o.BotID); err != nil {
+			return Order{}, fmt.Errorf("update customer stats: %w", err)
+		}
 	}
 	if err := tx.Commit(ctx); err != nil {
 		return Order{}, err
@@ -386,9 +466,32 @@ func (s *Store) UpdateOrder(ctx context.Context, tenantID, botID string, id int6
 		return Order{}, ErrNotFound
 	}
 	status = NormalizeOrderStatus(status)
+	tx, err := s.pool.Begin(ctx)
+	if err != nil {
+		return Order{}, err
+	}
+	defer func() { _ = tx.Rollback(ctx) }()
+
+	var prevStatus string
+	var prevCustomerID *int64
+	var prevTotal int64
+	var prevItemsRaw []byte
+	err = tx.QueryRow(ctx, `
+		SELECT status, customer_id, total, items
+		FROM business_orders
+		WHERE id = $1 AND tenant_id = $2 AND bot_id = $3
+		FOR UPDATE`, id, tenantID, botID,
+	).Scan(&prevStatus, &prevCustomerID, &prevTotal, &prevItemsRaw)
+	if errors.Is(err, pgx.ErrNoRows) {
+		return Order{}, ErrNotFound
+	}
+	if err != nil {
+		return Order{}, fmt.Errorf("lock order: %w", err)
+	}
+
 	var o Order
 	var itemsRaw []byte
-	err := s.pool.QueryRow(ctx, `
+	err = tx.QueryRow(ctx, `
 		UPDATE business_orders
 		SET status = $4, courier = $5, tracking_no = $6, notes = $7, updated_at = NOW()
 		WHERE id = $1 AND tenant_id = $2 AND bot_id = $3
@@ -401,15 +504,53 @@ func (s *Store) UpdateOrder(ctx context.Context, tenantID, botID string, id int6
 		&o.Status, &itemsRaw, &o.Subtotal, &o.ShippingCost, &o.Discount, &o.Total, &o.ShippingAddress,
 		&o.Courier, &o.TrackingNo, &o.Notes, &o.CreatedAt, &o.UpdatedAt,
 	)
-	if errors.Is(err, pgx.ErrNoRows) {
-		return Order{}, ErrNotFound
-	}
 	if err != nil {
 		return Order{}, fmt.Errorf("update order: %w", err)
 	}
 	o.Items = []OrderItem{}
 	if len(itemsRaw) > 0 {
 		_ = json.Unmarshal(itemsRaw, &o.Items)
+	}
+
+	wasPaid := isPaidOrderStatus(prevStatus)
+	nowPaid := isPaidOrderStatus(status)
+	if prevCustomerID != nil && *prevCustomerID > 0 {
+		if !wasPaid && nowPaid {
+			if _, err := tx.Exec(ctx, `
+				UPDATE business_customers
+				SET total_orders = total_orders + 1, total_spent = total_spent + $2, updated_at = NOW()
+				WHERE id = $1 AND tenant_id = $3 AND bot_id = $4`, *prevCustomerID, prevTotal, tenantID, botID); err != nil {
+				return Order{}, fmt.Errorf("increment customer stats: %w", err)
+			}
+		} else if wasPaid && status == "cancelled" {
+			if _, err := tx.Exec(ctx, `
+				UPDATE business_customers
+				SET total_orders = GREATEST(0, total_orders - 1), total_spent = GREATEST(0, total_spent - $2), updated_at = NOW()
+				WHERE id = $1 AND tenant_id = $3 AND bot_id = $4`, *prevCustomerID, prevTotal, tenantID, botID); err != nil {
+				return Order{}, fmt.Errorf("decrement customer stats: %w", err)
+			}
+		}
+	}
+	// Restore non-preorder stock once when transitioning to cancelled.
+	if prevStatus != "cancelled" && status == "cancelled" {
+		for _, it := range o.Items {
+			if it.ProductID <= 0 || it.Qty <= 0 {
+				continue
+			}
+			if _, err := tx.Exec(ctx, `
+				UPDATE business_products
+				SET stock = CASE WHEN is_preorder THEN stock ELSE stock + $2 END,
+				    updated_at = NOW()
+				WHERE id = $1 AND tenant_id = $3 AND bot_id = $4`,
+				it.ProductID, it.Qty, tenantID, botID,
+			); err != nil {
+				return Order{}, fmt.Errorf("restore stock: %w", err)
+			}
+		}
+	}
+
+	if err := tx.Commit(ctx); err != nil {
+		return Order{}, err
 	}
 	return o, nil
 }

@@ -21,6 +21,7 @@ type Config struct {
 	WAInternalURL       string
 	WAInternalToken     string
 	TelegramHealthURL   string
+	WebStaticDir        string
 }
 
 // Load reads API configuration from .env (if present), root .env.local (Docker), and environment variables.
@@ -44,6 +45,7 @@ func Load() Config {
 		WAInternalToken:     strings.TrimSpace(os.Getenv("WA_INTERNAL_TOKEN")),
 		WAInternalURL:       getEnv("WA_INTERNAL_URL", "http://127.0.0.1:3001"),
 		TelegramHealthURL:   getEnv("TELEGRAM_HEALTH_URL", "http://127.0.0.1:3002"),
+		WebStaticDir:        strings.TrimSpace(os.Getenv("WEB_STATIC_DIR")),
 	}
 }
 

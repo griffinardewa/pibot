@@ -25,158 +25,196 @@
               </div>
             </article>
 
-            <div id="home-active-content" class="flex flex-col gap-3.5">
+            <div id="home-active-content" class="v3-home-root">
               <div class="subtabs-bar flex items-center gap-1 border-b border-light-outline-variant overflow-x-auto" data-mode-only="business" role="tablist" aria-label="Ringkasan bisnis">
                 <button type="button" role="tab" aria-selected="true" class="subtab-btn h-9 px-3.5 border-b-2 border-light-primary text-light-primary font-label text-[13px] font-semibold whitespace-nowrap">Ringkasan</button>
                 <button type="button" role="tab" aria-selected="false" data-goto="billing:stats" class="subtab-btn h-9 px-3.5 border-b-2 border-transparent text-light-on-surface-variant hover:text-light-on-surface font-label text-[13px] whitespace-nowrap">Laporan &amp; Ekspor</button>
               </div>
-              <!-- Session controls (clean 1-line bar) -->
-              <article id="quick-control" class="home-ctrl-bar bg-light-surface-container-lowest border border-light-outline-variant rounded-xl px-3.5 py-2">
-                <div class="gd-segmented home-ctrl-seg" role="group" aria-label="Kontrol sesi bot">
-                  <button type="button" data-session-ctrl="start_session" aria-pressed="true" class="gd-seg-btn is-active home-ctrl-btn">
-                    <svg width="11" height="11" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg>
-                    <span>Aktifkan</span>
-                  </button>
-                  <button type="button" data-session-ctrl="stop_session" aria-pressed="false" class="gd-seg-btn home-ctrl-btn">
-                    <svg width="11" height="11" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="4" width="4" height="16"/><rect x="14" y="4" width="4" height="16"/></svg>
-                    <span>Jeda</span>
-                  </button>
-                  <button type="button" data-session-ctrl="restart_session" aria-pressed="false" class="gd-seg-btn home-ctrl-btn">
-                    <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>
-                    <span>Mulai ulang</span>
-                  </button>
-                </div>
 
-                <div class="home-status-strip">
-                  <span class="home-strip-item">Telegram: <strong id="home-tg-status">Belum tertaut</strong></span>
-                  <span class="home-strip-sep" aria-hidden="true">·</span>
-                  <span class="home-strip-item">Sistem: <strong id="home-maint-status">Normal</strong></span>
-                  <span class="home-strip-divider" aria-hidden="true"></span>
-                  <button type="button" data-goto="channels:wa" class="um-link-btn">Kelola sesi</button>
-                  <span class="home-strip-sep" aria-hidden="true">·</span>
-                  <button type="button" id="home-upgrade-btn" data-goto="billing:paket" class="um-link-btn home-link-primary">Upgrade</button>
-                </div>
-              </article>
-
-              <!-- 4 clean clickable KPI cards (no redundant pills) -->
-              <div class="home-kpi-grid">
-                <button type="button" data-goto="channels:wa" class="home-kpi-card bg-light-surface-container-lowest border border-light-outline-variant rounded-xl shadow-sm">
-                  <span class="home-kpi-label">Perangkat</span>
-                  <div id="kpi-conn-status" class="home-kpi-value">Memeriksa…</div>
-                  <div id="kpi-conn-phone" class="home-kpi-sub">Belum ada nomor tertaut</div>
+              <!-- Unified Single-Bar KPI Strip (Community) -->
+              <div class="v3-kpi-strip" data-mode-only="community" role="region" aria-label="Metrik komunitas">
+                <button type="button" data-goto="channels:wa" class="v3-kpi-cell">
+                  <span class="v3-kpi-cell-label">Perangkat</span>
+                  <strong id="kpi-conn-status" class="v3-kpi-cell-val">Memeriksa…</strong>
+                  <span id="kpi-conn-phone" class="v3-kpi-cell-sub">Offline</span>
                 </button>
-
-                <button type="button" id="home-quota-card" data-goto="community:groups" class="home-kpi-card bg-light-surface-container-lowest border border-light-outline-variant rounded-xl shadow-sm">
-                  <span class="home-kpi-label" data-label-business="Grup bisnis" data-label-community="Kuota grup">Kuota grup</span>
-                  <div id="kpi-groups-ratio" class="home-kpi-value tabular-nums">0 / 2</div>
-                  <div id="kpi-plan-label" class="home-kpi-sub">Paket Free</div>
+                <button type="button" id="home-quota-card" data-goto="community:groups" class="v3-kpi-cell">
+                  <span class="v3-kpi-cell-label" data-label-business="Grup bisnis" data-label-community="Kuota grup">Kuota grup</span>
+                  <strong id="kpi-groups-ratio" class="v3-kpi-cell-val tabular-nums is-accent">0 / 2</strong>
+                  <span id="kpi-plan-label" class="v3-kpi-cell-sub">Paket Free</span>
                 </button>
-
-                <button type="button" id="home-member-card" data-goto="community:users" class="home-kpi-card bg-light-surface-container-lowest border border-light-outline-variant rounded-xl shadow-sm">
-                  <span class="home-kpi-label" data-label-business="Pelanggan" data-label-community="Member">Member</span>
-                  <div id="kpi-active-users" class="home-kpi-value tabular-nums">0</div>
-                  <div id="kpi-msg-total-pill" class="home-kpi-sub">0 pesan</div>
+                <button type="button" id="home-member-card" data-goto="community:users" class="v3-kpi-cell">
+                  <span class="v3-kpi-cell-label" data-label-business="Pelanggan" data-label-community="Member">Member</span>
+                  <strong id="kpi-active-users" class="v3-kpi-cell-val tabular-nums">0</strong>
+                  <span id="kpi-msg-total-pill" class="v3-kpi-cell-sub">0 pesan</span>
                 </button>
-
-                <button type="button" data-goto="billing:stats" class="home-kpi-card bg-light-surface-container-lowest border border-light-outline-variant rounded-xl shadow-sm">
-                  <span class="home-kpi-label">Waktu aktif</span>
-                  <div id="kpi-uptime" class="home-kpi-value tabular-nums">00:00:00</div>
-                  <div id="kpi-runtime-mode" class="home-kpi-sub">Sedang berjalan</div>
+                <button type="button" data-goto="billing:stats" class="v3-kpi-cell">
+                  <span class="v3-kpi-cell-label">Waktu aktif</span>
+                  <strong id="kpi-uptime" class="v3-kpi-cell-val tabular-nums">00:00:00</strong>
+                  <span id="kpi-runtime-mode" class="v3-kpi-cell-sub">Tidak aktif</span>
                 </button>
               </div>
 
-              <!-- Onboarding Quick 3 Steps -->
-              <article id="onboarding-steps-card" hidden class="bg-light-surface-container-lowest border border-light-outline-variant rounded-xl p-4 shadow-sm flex flex-col gap-3">
-                <div class="flex items-center justify-between gap-3 pb-2.5 border-b border-light-outline-variant/60">
-                  <div class="flex flex-col gap-0.5 min-w-0">
-                    <h2 class="um-title font-headline text-light-on-surface">Mulai dalam 3 langkah</h2>
-                    <p class="gd-subtitle">Urutan singkat untuk mengaktifkan bot WhatsApp Anda.</p>
-                  </div>
-                  <button type="button" id="btn-dismiss-onboarding" title="Sembunyikan panduan ini" class="gd-btn gd-btn-secondary um-btn-sm">Tutup</button>
-                </div>
-                <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
-                  <div id="step-tg" class="p-3.5 rounded-xl bg-[#F8FBF7] border border-[#DCE7DC] flex flex-col justify-between gap-2.5">
-                    <div class="flex flex-col gap-1">
-                      <h3 class="font-title text-[13.5px] font-semibold text-light-on-surface">1. Atur WA pemilik</h3>
-                      <p class="font-body text-[12px] leading-snug opacity-70">Daftarkan nomor pribadi pengelola sebelum menautkan bot.</p>
-                    </div>
-                    <div><button type="button" data-goto="channels:personal" class="gd-btn gd-btn-primary um-btn-sm">Atur nomor</button></div>
-                  </div>
-                  <div id="step-wa" class="p-3.5 rounded-xl bg-[#F8FBF7] border border-[#DCE7DC] flex flex-col justify-between gap-2.5">
-                    <div class="flex flex-col gap-1">
-                      <h3 class="font-title text-[13.5px] font-semibold text-light-on-surface">2. Tautkan bot WA</h3>
-                      <p class="font-body text-[12px] leading-snug opacity-70">Hubungkan perangkat via QR Code atau Pairing Code.</p>
-                    </div>
-                    <div><button type="button" data-goto="channels:wa" class="gd-btn gd-btn-secondary um-btn-sm">Tautkan</button></div>
-                  </div>
-                  <div id="step-group" class="p-3.5 rounded-xl bg-[#F8FBF7] border border-[#DCE7DC] flex flex-col justify-between gap-2.5">
-                    <div class="flex flex-col gap-1">
-                      <h3 class="font-title text-[13.5px] font-semibold text-light-on-surface">3. Aktifkan grup</h3>
-                      <p class="font-body text-[12px] leading-snug opacity-70">Pilih grup komunitas dan atur fitur moderasi otomatis.</p>
-                    </div>
-                    <div><button type="button" data-goto="community:groups" class="gd-btn gd-btn-secondary um-btn-sm">Kelola grup</button></div>
-                  </div>
-                </div>
-              </article>
-
-              <!-- Main Grid: Chart (left, hero) + Groups (right) -->
-              <div class="home-main-grid">
-                <article class="um-card home-chart-card bg-light-surface-container-lowest border border-light-outline-variant rounded-xl p-5 shadow-sm flex flex-col gap-3">
-                  <header class="um-header">
-                    <div>
-                      <h2 class="um-title font-headline text-light-on-surface">Aktivitas pesan</h2>
-                      <p class="gd-subtitle">Pesan masuk dan keluar dari bot aktif.</p>
-                    </div>
-                    <div class="gd-segmented" role="group" aria-label="Rentang waktu grafik">
-                      <button type="button" data-home-chart-days="7" aria-pressed="true" class="gd-seg-btn is-active">7 hari</button>
-                      <button type="button" data-home-chart-days="30" aria-pressed="false" class="gd-seg-btn">30 hari</button>
-                    </div>
-                  </header>
-
-                  <div id="home-activity-chart" class="home-chart-wrap w-full">
-                    <div class="um-empty">Memuat grafik aktivitas…</div>
-                  </div>
-
-                  <footer class="home-chart-footer">
-                    <div class="home-chart-legend">
-                      <span><i class="home-legend-line is-in" aria-hidden="true"></i><span id="home-inbound-legend">Masuk: 0</span></span>
-                      <span><i class="home-legend-line is-out" aria-hidden="true"></i><span id="home-outbound-legend">Keluar: 0</span></span>
-                    </div>
-                    <button type="button" data-goto="billing:stats" class="um-link-btn home-link-primary">Statistik lengkap →</button>
-                  </footer>
-                </article>
-
-                <article class="um-card bg-light-surface-container-lowest border border-light-outline-variant rounded-xl p-5 shadow-sm flex flex-col gap-3">
-                  <header class="um-header">
-                    <h2 class="um-title font-headline text-light-on-surface">Grup terdeteksi</h2>
-                    <button type="button" data-goto="community:groups" class="um-link-btn home-link-primary">Kelola semua</button>
-                  </header>
-                  <div class="um-table-wrap overflow-x-auto">
-                    <table class="um-table w-full border-collapse text-left">
-                      <thead>
-                        <tr>
-                          <th>Nama grup</th>
-                          <th>Mode</th>
-                          <th class="text-right">Status</th>
-                        </tr>
-                      </thead>
-                      <tbody id="home-groups-tbody">
-                        <tr><td colspan="3" class="um-empty">Memuat daftar grup...</td></tr>
-                      </tbody>
-                    </table>
-                  </div>
-                </article>
+              <!-- Unified Single-Bar KPI Strip (Business) -->
+              <div class="v3-kpi-strip" data-mode-only="business" role="region" aria-label="Metrik bisnis">
+                <button type="button" data-goto="orders" class="v3-kpi-cell">
+                  <span class="v3-kpi-cell-label">Omzet (Paid+)</span>
+                  <strong id="biz-home-rev" class="v3-kpi-cell-val tabular-nums is-accent">Rp 0</strong>
+                  <span id="biz-home-rev-sub" class="v3-kpi-cell-sub">Pesanan lunas</span>
+                </button>
+                <button type="button" data-goto="orders" class="v3-kpi-cell">
+                  <span class="v3-kpi-cell-label">Pesanan baru</span>
+                  <strong id="biz-home-orders" class="v3-kpi-cell-val tabular-nums">0</strong>
+                  <span id="biz-home-orders-sub" class="v3-kpi-cell-sub">Perlu diproses</span>
+                </button>
+                <button type="button" data-goto="inbox" class="v3-kpi-cell">
+                  <span class="v3-kpi-cell-label">Chat butuh admin</span>
+                  <strong id="biz-home-handoff" class="v3-kpi-cell-val tabular-nums">0</strong>
+                  <span class="v3-kpi-cell-sub">Buka Inbox CS</span>
+                </button>
+                <button type="button" data-goto="channels:wa" class="v3-kpi-cell">
+                  <span class="v3-kpi-cell-label">Status WA</span>
+                  <strong id="biz-home-wa" class="v3-kpi-value v3-kpi-cell-val">Offline</strong>
+                  <span id="biz-home-wa-sub" class="v3-kpi-cell-sub">Offline</span>
+                </button>
               </div>
 
-              <!-- Recent Activity (compact footer card) -->
-              <article class="um-card bg-light-surface-container-lowest border border-light-outline-variant rounded-xl p-5 shadow-sm flex flex-col gap-2">
-                <header class="um-header">
-                  <h2 class="um-title font-headline text-light-on-surface">Aktivitas terbaru</h2>
-                  <button type="button" data-goto="logs:console" class="um-link-btn home-link-primary">Lihat semua</button>
-                </header>
-                <ul id="home-live-feed" class="home-feed-list">
-                  <li class="um-empty">Menunggu aktivitas bot...</li>
-                </ul>
-              </article>
+              <!-- Command-Center 2-Column Workspace -->
+              <div class="v3-home-grid">
+                <!-- Left Hero Column: Controls + Chart + Compact Feed -->
+                <div class="v3-home-col">
+                  <article class="um-card v3-home-chart-card">
+                    <div id="quick-control" class="v3-home-ctrl" data-mode="active">
+                      <span class="v3-ctrl-state" aria-live="polite">
+                        <span class="v3-ctrl-dot" aria-hidden="true"></span>
+                        <span id="quick-control-label">Bot aktif</span>
+                      </span>
+                      <div class="v3-ctrl-actions" role="group" aria-label="Kontrol sesi bot">
+                        <button type="button" data-session-ctrl="start_session" aria-pressed="true" class="gd-seg-btn is-active home-ctrl-btn">
+                          <svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg>
+                          <span>Aktifkan</span>
+                        </button>
+                        <button type="button" data-session-ctrl="stop_session" aria-pressed="false" class="gd-seg-btn home-ctrl-btn">
+                          <svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="4" width="4" height="16"/><rect x="14" y="4" width="4" height="16"/></svg>
+                          <span>Jeda</span>
+                        </button>
+                        <button type="button" data-session-ctrl="restart_session" aria-pressed="false" aria-label="Restart bot" title="Restart bot" class="gd-seg-btn home-ctrl-btn">
+                          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>
+                        </button>
+                      </div>
+                    </div>
+
+                    <div class="v3-chart-head">
+                      <div>
+                        <h2 class="um-title">Aktivitas pesan</h2>
+                        <span class="v3-sub">Masuk dan keluar dari bot aktif.</span>
+                      </div>
+                      <div class="gd-segmented" role="group" aria-label="Rentang waktu grafik">
+                        <button type="button" data-home-chart-days="7" aria-pressed="true" class="gd-seg-btn is-active">7 hari</button>
+                        <button type="button" data-home-chart-days="30" aria-pressed="false" class="gd-seg-btn">30 hari</button>
+                      </div>
+                    </div>
+
+                    <div id="home-activity-chart" class="home-chart-wrap w-full">
+                      <div class="um-empty">Memuat grafik aktivitas…</div>
+                    </div>
+
+                    <footer class="home-chart-footer">
+                      <div class="home-chart-legend">
+                        <span><i class="home-legend-line is-in" aria-hidden="true"></i><span id="home-inbound-legend">Masuk: 0</span></span>
+                        <span><i class="home-legend-line is-out" aria-hidden="true"></i><span id="home-outbound-legend">Keluar: 0</span></span>
+                      </div>
+                      <button type="button" data-goto="billing:stats" class="um-link-btn home-link-primary">Statistik</button>
+                    </footer>
+                  </article>
+
+                  <article class="um-card v3-home-feed-card">
+                    <header class="v3-card-head">
+                      <h2 class="um-title">Aktivitas terbaru</h2>
+                      <button type="button" data-goto="logs:console" class="um-link-btn home-link-primary">Log lengkap</button>
+                    </header>
+                    <ul id="home-live-feed" class="home-feed-list">
+                      <li class="um-empty">Menunggu aktivitas bot...</li>
+                    </ul>
+                  </article>
+                </div>
+
+                <!-- Right Context Column: Compact Checklist + Recent Orders/Groups + Quick Actions -->
+                <div class="v3-home-col">
+                  <article id="onboarding-steps-card" hidden class="um-card v3-setup-card">
+                    <header class="v3-card-head">
+                      <h2 class="um-title">Langkah awal</h2>
+                      <button type="button" id="btn-dismiss-onboarding" class="um-link-btn" title="Sembunyikan">Tutup</button>
+                    </header>
+                    <div class="v3-setup-list">
+                      <div id="step-tg" class="v3-setup-item">
+                        <span class="v3-step-num">1</span>
+                        <span class="v3-step-text">Atur WA pengelola</span>
+                        <button type="button" data-goto="channels:personal" class="gd-btn gd-btn-secondary um-btn-sm">Atur</button>
+                      </div>
+                      <div id="step-wa" class="v3-setup-item">
+                        <span class="v3-step-num">2</span>
+                        <span class="v3-step-text">Tautkan bot WA</span>
+                        <button type="button" data-goto="channels:wa" class="gd-btn gd-btn-primary um-btn-sm">Tautkan</button>
+                      </div>
+                      <div id="step-group" class="v3-setup-item">
+                        <span class="v3-step-num">3</span>
+                        <span class="v3-step-text" data-label-business="Tambah katalog & produk" data-label-community="Aktifkan grup">Aktifkan grup</span>
+                        <button type="button" id="step-group-btn" data-goto="community:groups" class="gd-btn gd-btn-secondary um-btn-sm">Buka</button>
+                      </div>
+                    </div>
+                  </article>
+
+                  <article class="um-card v3-list-card" data-mode-only="community">
+                    <header class="v3-card-head">
+                      <h2 class="um-title">Grup terdeteksi</h2>
+                      <button type="button" data-goto="community:groups" class="um-link-btn home-link-primary">Kelola</button>
+                    </header>
+                    <div class="um-table-wrap overflow-x-auto">
+                      <table class="um-table w-full border-collapse text-left">
+                        <thead>
+                          <tr>
+                            <th>Nama grup</th>
+                            <th class="text-right">Status</th>
+                          </tr>
+                        </thead>
+                        <tbody id="home-groups-tbody">
+                          <tr><td colspan="2" class="um-empty">Hubungkan WA untuk melihat grup.</td></tr>
+                        </tbody>
+                      </table>
+                    </div>
+                  </article>
+
+                  <article class="um-card v3-list-card" data-mode-only="business">
+                    <header class="v3-card-head">
+                      <h2 class="um-title">Pesanan terbaru</h2>
+                      <button type="button" data-goto="orders" class="um-link-btn home-link-primary">Semua</button>
+                    </header>
+                    <div class="um-table-wrap overflow-x-auto">
+                      <table class="um-table w-full border-collapse text-left">
+                        <thead>
+                          <tr>
+                            <th>Pelanggan</th>
+                            <th>Total</th>
+                            <th class="text-right">Status</th>
+                          </tr>
+                        </thead>
+                        <tbody id="biz-home-orders-tbody">
+                          <tr><td colspan="3" class="um-empty">Belum ada pesanan masuk.</td></tr>
+                        </tbody>
+                      </table>
+                    </div>
+                  </article>
+
+                  <article class="um-card v3-quick-card">
+                    <span class="v3-quick-label">Aksi cepat</span>
+                    <div class="v3-quick-row">
+                      <button type="button" data-goto="channels:wa" class="gd-btn gd-btn-secondary um-btn-sm">Koneksi WA</button>
+                      <button type="button" data-goto="messaging:broadcast" class="gd-btn gd-btn-secondary um-btn-sm">Broadcast</button>
+                      <button type="button" data-goto="billing:paket" class="gd-btn gd-btn-secondary um-btn-sm">Upgrade</button>
+                    </div>
+                  </article>
+                </div>
+              </div>
             </div>
           </section>

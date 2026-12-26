@@ -66,8 +66,8 @@ func (r *PostgresRepository) ListGroupMembers(ctx context.Context, tenantID, bot
 	offset = max(0, offset)
 	rows, err := r.pool.Query(ctx, `WITH daily AS (
 		SELECT member_jid,
-			SUM(messages) FILTER (WHERE day >= (NOW() AT TIME ZONE 'UTC')::date - $5)::bigint AS messages,
-			SUM(commands) FILTER (WHERE day >= (NOW() AT TIME ZONE 'UTC')::date - $5)::bigint AS commands,
+			SUM(messages) FILTER (WHERE day >= ((NOW() AT TIME ZONE 'UTC')::date - ($5::int)))::bigint AS messages,
+			SUM(commands) FILTER (WHERE day >= ((NOW() AT TIME ZONE 'UTC')::date - ($5::int)))::bigint AS commands,
 			MAX(last_seen) AS last_seen
 		FROM bot_group_member_daily
 		WHERE tenant_id=$1 AND bot_id=$2 AND group_jid=$3

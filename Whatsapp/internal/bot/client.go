@@ -16,7 +16,6 @@ import (
 	"go.mau.fi/whatsmeow/types"
 	"go.mau.fi/whatsmeow/types/events"
 	waLog "go.mau.fi/whatsmeow/util/log"
-	_ "modernc.org/sqlite"
 
 	"pibot/shared/core/business"
 	"pibot/shared/core/control"
@@ -40,6 +39,13 @@ type Service struct {
 	messageSender     messageSender
 	messageStore      *messaging.Store
 	businessStore     *business.Store
+	bizCacheMu        sync.Mutex
+	bizProfileCache   business.Profile
+	bizProfileAt      time.Time
+	bizProfileOK      bool
+	bizFAQsCache      []business.FAQRule
+	bizFAQsAt         time.Time
+	bizFAQsOK         bool
 	messageLease      func(context.Context) bool
 	messageLeaseToken string
 	queueMu           sync.Mutex
@@ -100,12 +106,18 @@ type Service struct {
 	bootAt            time.Time
 	syncingOffline    atomic.Bool
 	syncingGroups     atomic.Bool
+	avatarMu          sync.RWMutex
+	avatarFetchMu     sync.Mutex
+	avatarCache       *CachedAvatar
 	prot              protectionState
 	metrics           metricsBuffer
 }
 
 // New initializes the SQLite session store and creates a WhatsApp client.
 func New(ctx context.Context, cfg config.Config) (*Service, error) {
+	if !sqliteDriverEnabled {
+		return nil, fmt.Errorf("mode SQLite memerlukan build dengan -tags sqlite (atau isi DATABASE_URL untuk PostgreSQL)")
+	}
 	dbLog := waLog.Stdout("Database", cfg.LogLevel, true)
 	dsn := fmt.Sprintf(
 		"file:%s?_pragma=foreign_keys(1)&_pragma=busy_timeout(5000)&_pragma=journal_mode(WAL)&_pragma=synchronous(NORMAL)",
@@ -330,6 +342,7 @@ func (s *Service) handleEvent(rawEvt any) {
 		}
 	case *events.LoggedOut:
 		s.syncingOffline.Store(false)
+		s.InvalidateAvatar()
 		s.log.Warnf("Logged out from WhatsApp: %s", evt.Reason.String())
 		if s.onDisconnected != nil {
 			s.onDisconnected("logged_out: " + evt.Reason.String())
@@ -372,6 +385,12 @@ func (s *Service) handleEvent(rawEvt any) {
 	case *events.JoinedGroup:
 		if s.sessionReady() {
 			go s.handleJoinedGroupEvent(evt)
+		}
+	case *events.Picture:
+		if s.sessionReady() && s.client != nil && s.client.Store != nil && s.client.Store.ID != nil {
+			if evt.JID.ToNonAD() == s.client.Store.ID.ToNonAD() {
+				s.InvalidateAvatar()
+			}
 		}
 	case *events.Message:
 		s.log.Debugf("Received WhatsApp message event")

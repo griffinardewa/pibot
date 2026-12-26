@@ -53,9 +53,16 @@ func (h *apiHandler) handleRegister(w http.ResponseWriter, r *http.Request) {
 	}
 	body.Name = strings.TrimSpace(body.Name)
 	body.Email = strings.TrimSpace(strings.ToLower(body.Email))
-	if body.Name == "" || body.Email == "" || len(body.Password) < 6 {
-		writeJSON(w, http.StatusBadRequest, map[string]any{"ok": false, "error": "Nama, email, dan kata sandi (min 6 karakter) wajib diisi."})
+	if body.Email == "" || len(body.Password) < 6 {
+		writeJSON(w, http.StatusBadRequest, map[string]any{"ok": false, "error": "Email dan kata sandi (min 6 karakter) wajib diisi."})
 		return
+	}
+	if body.Name == "" {
+		if local, _, ok := strings.Cut(body.Email, "@"); ok && strings.TrimSpace(local) != "" {
+			body.Name = strings.TrimSpace(local)
+		} else {
+			body.Name = "Pengguna Pibot"
+		}
 	}
 
 	if _, err := h.repo.GetTenantByIdentifier(r.Context(), body.Email); err == nil {
@@ -408,6 +415,7 @@ func (h *apiHandler) handleLegacyBotAction(w http.ResponseWriter, r *http.Reques
 			"status":           status,
 			"phone":            phone,
 			"waJid":            b.WAJID,
+			"avatarUrl":        botAvatarURL(b.ID, b.WAJID),
 			"label":            b.Label,
 			"planCode":         planCode,
 			"maxGroups":        maxGroups,

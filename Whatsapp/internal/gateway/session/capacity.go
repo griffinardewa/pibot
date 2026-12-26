@@ -245,6 +245,7 @@ func (m *Manager) resumeLoop(ctx context.Context) {
 // Reconcile desired state even at full capacity so a lost Pub/Sub command cannot leave
 // a paused or deleted tenant running indefinitely.
 func (m *Manager) reconcileLoop(ctx context.Context) {
+	var nextTrim time.Time
 	for ctx.Err() == nil {
 		select {
 		case <-ctx.Done():
@@ -252,6 +253,27 @@ func (m *Manager) reconcileLoop(ctx context.Context) {
 		case <-time.After(jitterDelay(30 * time.Second)):
 		}
 		m.reconcileLocal(ctx)
+		if now := time.Now(); now.After(nextTrim) {
+			nextTrim = now.Add(2 * time.Minute)
+			m.trimIdleSessionCaches(now)
+		}
+	}
+}
+
+func (m *Manager) trimIdleSessionCaches(now time.Time) {
+	m.mu.RLock()
+	sessions := make([]*managedSession, 0, len(m.sessions))
+	for _, ms := range m.sessions {
+		sessions = append(sessions, ms)
+	}
+	m.mu.RUnlock()
+	for _, ms := range sessions {
+		if cache := ms.cachedStore.Load(); cache != nil {
+			cache.TrimIdleCaches()
+		}
+		if ms.svc != nil {
+			ms.svc.TrimIdleCaches(now)
+		}
 	}
 }
 

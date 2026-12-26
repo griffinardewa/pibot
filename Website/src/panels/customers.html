@@ -3,18 +3,27 @@
     <button type="button" role="tab" aria-selected="false" data-goto="inbox" class="subtab-btn h-9 px-3.5 border-b-2 border-transparent text-light-on-surface-variant hover:text-light-on-surface font-label text-[13px] whitespace-nowrap">Inbox CS</button>
     <button type="button" role="tab" aria-selected="true" class="subtab-btn h-9 px-3.5 border-b-2 border-light-primary text-light-primary font-label text-[13px] font-semibold whitespace-nowrap">Data Pelanggan</button>
   </div>
-  <div class="biz-stats-row">
-    <div class="biz-stat-card">
-      <span class="biz-stat-label">Total Pelanggan</span>
-      <strong id="biz-cust-stat-total" class="biz-stat-value">0</strong>
+  <div class="biz-metrics-strip is-cols-3 bg-light-surface-container-lowest border border-light-outline-variant rounded-xl" role="region" aria-label="Ringkasan pelanggan">
+    <div class="biz-metric-item is-primary">
+      <div class="biz-metric-head">
+        <span class="pbb-kpi-icon is-sm" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></span>
+        <span class="biz-metric-label">Total Pelanggan</span>
+      </div>
+      <strong id="biz-cust-stat-total" class="biz-metric-value tabular-nums">0</strong>
     </div>
-    <div class="biz-stat-card">
-      <span class="biz-stat-label">Bot Aktif Melayani</span>
-      <strong id="biz-cust-stat-bot" class="biz-stat-value">0</strong>
+    <div class="biz-metric-item">
+      <div class="biz-metric-head">
+        <span class="pbb-kpi-icon is-sm" aria-hidden="true"><span class="material-symbols-outlined">smart_toy</span></span>
+        <span class="biz-metric-label">Bot Aktif Melayani</span>
+      </div>
+      <strong id="biz-cust-stat-bot" class="biz-metric-value tabular-nums">0</strong>
     </div>
-    <div class="biz-stat-card">
-      <span class="biz-stat-label">Mode Admin (Handoff)</span>
-      <strong id="biz-cust-stat-admin" class="biz-stat-value">0</strong>
+    <div class="biz-metric-item">
+      <div class="biz-metric-head">
+        <span class="pbb-kpi-icon is-sm" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></span>
+        <span class="biz-metric-label">Mode Admin (Handoff)</span>
+      </div>
+      <strong id="biz-cust-stat-admin" class="biz-metric-value tabular-nums">0</strong>
     </div>
   </div>
 

@@ -48,7 +48,7 @@ for (const item of services) {
   }
   item.bin = resolve(item.owner ? "../Owner/.runtime" : ".runtime", name + (process.platform === "win32" ? ".exe" : ""));
   console.log("Membangun", name);
-  execFileSync("go", ["build", "-o", item.bin, item.source], { cwd: root, windowsHide: true, stdio: "inherit" });
+  execFileSync("go", ["build", "-trimpath", "-ldflags=-s -w", "-o", item.bin, item.source], { cwd: root, windowsHide: true, stdio: "inherit" });
 }
 const children = [];
 process.on("exit", () => {

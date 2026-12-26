@@ -7,80 +7,7 @@ description: "Pibot Cloud — Workspace Otomasi & Moderasi WhatsApp Multi-Sesi."
 bodyClass: "bg-light-surface text-light-on-surface font-body antialiased"
 ---
     <div id="dashboard-entry">
-      <div class="skeleton-dashboard" aria-hidden="true">
-        <aside class="skeleton-sidebar">
-          <div class="skeleton-brand"><span class="skeleton-brand-mark skeleton-block"></span><span class="skeleton-block skeleton-brand-line"></span></div>
-          <div class="skeleton-side-label"><span class="skeleton-block"></span></div>
-          <div class="skeleton-nav skeleton-nav-shortcuts">
-            <div><i></i><span class="skeleton-block skeleton-nav-line"></span></div>
-            <div><i></i><span class="skeleton-block skeleton-nav-line"></span></div>
-            <div><i></i><span class="skeleton-block skeleton-nav-line"></span></div>
-          </div>
-          <div class="skeleton-bot-switch"><span class="skeleton-avatar"></span><span class="skeleton-line"></span></div>
-          <div class="skeleton-nav">
-            <div class="is-current"><i></i><span class="skeleton-block skeleton-nav-line"></span></div>
-            <div><i></i><span class="skeleton-block skeleton-nav-line"></span></div>
-            <div><i></i><span class="skeleton-block skeleton-nav-line"></span></div>
-            <div><i></i><span class="skeleton-block skeleton-nav-line"></span></div>
-            <div><i></i><span class="skeleton-block skeleton-nav-line"></span></div>
-            <div><i></i><span class="skeleton-block skeleton-nav-line"></span></div>
-            <div><i></i><span class="skeleton-block skeleton-nav-line"></span></div>
-            <div><i></i><span class="skeleton-block skeleton-nav-line"></span></div>
-          </div>
-          <div class="skeleton-side-label"><span class="skeleton-block"></span></div>
-          <div class="skeleton-nav">
-            <div><i></i><span class="skeleton-block skeleton-nav-line"></span></div>
-            <div><i></i><span class="skeleton-block skeleton-nav-line"></span></div>
-          </div>
-          <div class="skeleton-side-footer"><span class="skeleton-avatar"></span><span class="skeleton-line"></span></div>
-        </aside>
-        <div class="skeleton-workspace">
-          <div class="skeleton-topbar">
-            <span class="skeleton-top-device"><i></i><b class="skeleton-line"></b></span>
-            <span class="skeleton-top-tools"><b class="skeleton-line"></b><i></i><i></i></span>
-          </div>
-          <div class="skeleton-content">
-            <div class="skeleton-page-title"><span class="skeleton-block skeleton-heading"></span><span class="skeleton-block skeleton-subtitle"></span></div>
-            <div class="skeleton-quick">
-              <div><span class="skeleton-block skeleton-heading"></span><span class="skeleton-block skeleton-subtitle"></span></div>
-              <div class="skeleton-quick-actions"><i></i><i></i><i></i></div>
-            </div>
-            <div class="skeleton-kpis">
-              <div><span class="skeleton-block skeleton-kpi-label"></span><i class="skeleton-block"></i><small class="skeleton-block"></small></div>
-              <div><span class="skeleton-block skeleton-kpi-label"></span><i class="skeleton-block"></i><small class="skeleton-block"></small></div>
-              <div><span class="skeleton-block skeleton-kpi-label"></span><i class="skeleton-block"></i><small class="skeleton-block"></small></div>
-              <div><span class="skeleton-block skeleton-kpi-label"></span><i class="skeleton-block"></i><small class="skeleton-block"></small></div>
-            </div>
-            <div class="skeleton-panels">
-              <div class="skeleton-panel skeleton-chart">
-                <span class="skeleton-block skeleton-heading"></span>
-                <span class="skeleton-block skeleton-subtitle"></span>
-                <div class="skeleton-plot">
-                  <svg viewBox="0 0 500 130" preserveAspectRatio="none">
-                    <path d="M0 104 C45 100 60 66 100 74 S162 96 200 60 S257 72 300 51 S355 70 400 37 S455 49 500 22" fill="none" stroke="currentColor" stroke-width="3"/>
-                    <path d="M0 118 C55 113 70 100 110 106 S170 101 205 94 S260 102 310 84 S370 94 410 75 S462 82 500 64" fill="none" stroke="currentColor" stroke-width="2" stroke-dasharray="6 6"/>
-                  </svg>
-                </div>
-                <span class="skeleton-block skeleton-subtitle"></span>
-              </div>
-              <div class="skeleton-panel skeleton-status">
-                <span class="skeleton-block skeleton-heading"></span>
-                <span class="skeleton-block skeleton-subtitle"></span>
-                <div class="skeleton-status-row"></div><div class="skeleton-status-row"></div><div class="skeleton-status-row"></div>
-              </div>
-            </div>
-            <div class="skeleton-bottom-panels">
-              <div class="skeleton-panel"><span class="skeleton-block skeleton-heading"></span><span class="skeleton-block skeleton-subtitle"></span></div>
-              <div class="skeleton-panel"><span class="skeleton-block skeleton-heading"></span><span class="skeleton-block skeleton-subtitle"></span></div>
-            </div>
-          </div>
-        </div>
-      </div>
-      <p class="skeleton-live-status" role="status">
-        <span class="skeleton-status-checking">Memeriksa sesi…</span>
-        <span class="skeleton-status-loading">Memuat dashboard…</span>
-      </p>
-      <main class="entry-guest">
+      <div class="entry-guest" role="region" aria-label="Masuk atau daftar akun">
         <div class="entry-guest-card">
           <span class="entry-guest-brand">Pibot.id</span>
           <h1>Mulai gunakan dashboard Pibot</h1>
@@ -90,18 +17,19 @@ bodyClass: "bg-light-surface text-light-on-surface font-body antialiased"
             <a href="login.html">Sudah punya akun? Masuk</a>
           </div>
         </div>
-      </main>
-      <main class="entry-error">
+      </div>
+      <div class="entry-error" role="alert">
         <span class="entry-guest-brand">Pibot.id</span>
         <h1 id="entry-error-title">Dashboard belum dapat dimuat</h1>
         <p id="entry-error-message">Periksa koneksi Anda, lalu coba lagi.</p>
         <button type="button" onclick="location.reload()">Coba lagi</button>
-      </main>
+      </div>
     </div>
-    <noscript><style>html[data-dashboard-entry] #dashboard-entry .entry-guest { display:grid !important; } html[data-dashboard-entry] #dashboard-entry .skeleton-live-status { display:none !important; }</style></noscript>
-    <div id="dashboard-loading" class="is-loading" role="status" aria-live="polite">
-      <span class="dashboard-loading-spinner" aria-hidden="true"></span>
-      <span>Memuat…</span>
+    <noscript><style>html[data-dashboard-entry] #dashboard-entry .entry-guest { display:grid !important; }</style></noscript>
+    <div id="dashboard-loading" class="is-loading" role="status" aria-live="polite" aria-label="Memuat dashboard">
+      <span class="dashboard-loading-spinner" aria-hidden="true">
+        <svg fill="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><g><circle cx="12" cy="3" r="1"><animate id="spinner_7Z73" begin="0;spinner_tKsu.end-0.5s" attributeName="r" calcMode="spline" dur="0.6s" values="1;2;1" keySplines=".27,.42,.37,.99;.53,0,.61,.73"/></circle><circle cx="16.50" cy="4.21" r="1"><animate id="spinner_Wd87" begin="spinner_7Z73.begin+0.1s" attributeName="r" calcMode="spline" dur="0.6s" values="1;2;1" keySplines=".27,.42,.37,.99;.53,0,.61,.73"/></circle><circle cx="7.50" cy="4.21" r="1"><animate id="spinner_tKsu" begin="spinner_9Qlc.begin+0.1s" attributeName="r" calcMode="spline" dur="0.6s" values="1;2;1" keySplines=".27,.42,.37,.99;.53,0,.61,.73"/></circle><circle cx="19.79" cy="7.50" r="1"><animate id="spinner_lMMO" begin="spinner_Wd87.begin+0.1s" attributeName="r" calcMode="spline" dur="0.6s" values="1;2;1" keySplines=".27,.42,.37,.99;.53,0,.61,.73"/></circle><circle cx="4.21" cy="7.50" r="1"><animate id="spinner_9Qlc" begin="spinner_Khxv.begin+0.1s" attributeName="r" calcMode="spline" dur="0.6s" values="1;2;1" keySplines=".27,.42,.37,.99;.53,0,.61,.73"/></circle><circle cx="21.00" cy="12.00" r="1"><animate id="spinner_5L9t" begin="spinner_lMMO.begin+0.1s" attributeName="r" calcMode="spline" dur="0.6s" values="1;2;1" keySplines=".27,.42,.37,.99;.53,0,.61,.73"/></circle><circle cx="3.00" cy="12.00" r="1"><animate id="spinner_Khxv" begin="spinner_ld6P.begin+0.1s" attributeName="r" calcMode="spline" dur="0.6s" values="1;2;1" keySplines=".27,.42,.37,.99;.53,0,.61,.73"/></circle><circle cx="19.79" cy="16.50" r="1"><animate id="spinner_BfTD" begin="spinner_5L9t.begin+0.1s" attributeName="r" calcMode="spline" dur="0.6s" values="1;2;1" keySplines=".27,.42,.37,.99;.53,0,.61,.73"/></circle><circle cx="4.21" cy="16.50" r="1"><animate id="spinner_ld6P" begin="spinner_XyBs.begin+0.1s" attributeName="r" calcMode="spline" dur="0.6s" values="1;2;1" keySplines=".27,.42,.37,.99;.53,0,.61,.73"/></circle><circle cx="16.50" cy="19.79" r="1"><animate id="spinner_7gAK" begin="spinner_BfTD.begin+0.1s" attributeName="r" calcMode="spline" dur="0.6s" values="1;2;1" keySplines=".27,.42,.37,.99;.53,0,.61,.73"/></circle><circle cx="7.50" cy="19.79" r="1"><animate id="spinner_XyBs" begin="spinner_HiSl.begin+0.1s" attributeName="r" calcMode="spline" dur="0.6s" values="1;2;1" keySplines=".27,.42,.37,.99;.53,0,.61,.73"/></circle><circle cx="12" cy="21" r="1"><animate id="spinner_HiSl" begin="spinner_7gAK.begin+0.1s" attributeName="r" calcMode="spline" dur="0.6s" values="1;2;1" keySplines=".27,.42,.37,.99;.53,0,.61,.73"/></circle><animateTransform attributeName="transform" type="rotate" dur="6s" values="360 12 12;0 12 12" repeatCount="indefinite"/></g></svg>
+      </span>
     </div>
     <noscript><style>#dashboard-loading { display: none !important; }</style></noscript>
     <a href="#dashboard-content" class="skip-link">Lewati ke konten utama</a>
@@ -111,7 +39,7 @@ bodyClass: "bg-light-surface text-light-on-surface font-body antialiased"
       <!-- ============ SIDEBAR ============ -->
       <aside id="pb-sidebar" aria-label="Navigasi utama" class="pb-sidebar bg-light-primary text-light-on-primary flex flex-col lg:h-screen lg:sticky lg:top-0 shrink-0">
         <div class="pb-sidebar-brand justify-between">
-          <a href="index.html" class="pb-brand-link" aria-label="Pibot.id, beranda">
+          <a href="#bots" data-section-link="bots" class="pb-brand-link" aria-label="Pibot.id, beranda dashboard">
             <span class="pb-brand-mark" aria-hidden="true">
               <img src="logos/logo.svg" alt="" width="38" height="38" />
             </span>
@@ -131,16 +59,19 @@ bodyClass: "bg-light-surface text-light-on-surface font-body antialiased"
               <span class="material-symbols-outlined" aria-hidden="true">smart_toy</span>
               <span>Bot Saya</span>
             </a>
-            <button type="button" id="btn-open-guide-drawer" class="nav-item flex items-center gap-2.5 whitespace-nowrap text-left">
+            <a href="#guide" data-section-link="guide" class="nav-item flex items-center gap-2.5 whitespace-nowrap">
               <span class="material-symbols-outlined" aria-hidden="true">menu_book</span>
               <span>Panduan</span>
-            </button>
+            </a>
 
             <div id="sidebar-bot-group" hidden class="flex flex-col gap-1">
               <button type="button" id="pb-side-switcher-btn" class="pb-side-switcher flex" aria-label="Ganti bot aktif">
                 <span id="pb-side-switcher-avatar" class="pb-side-switcher-avatar">P</span>
                 <span class="pb-side-switcher-info">
-                  <span id="pb-side-switcher-name" class="pb-side-switcher-name">Pilih Bot</span>
+                  <span class="pb-side-switcher-top">
+                    <span id="pb-side-switcher-name" class="pb-side-switcher-name">Pilih Bot</span>
+                    <em id="pb-side-mode-pill" class="pb-side-mode-pill not-italic shrink-0">Bisnis</em>
+                  </span>
                   <span id="pb-side-switcher-meta" class="pb-side-switcher-meta"><i></i><span>Offline</span></span>
                 </span>
                 <span class="material-symbols-outlined text-[16px] text-light-on-surface-variant shrink-0" aria-hidden="true">unfold_more</span>
@@ -149,44 +80,44 @@ bodyClass: "bg-light-surface text-light-on-surface font-body antialiased"
                 <span class="material-symbols-outlined" aria-hidden="true">space_dashboard</span>
                 <span data-label-business="Ringkasan" data-label-community="Ringkasan">Ringkasan</span>
               </a>
-              <a href="#inbox" data-section-link="inbox" data-mode-only="business" class="nav-item flex items-center gap-2.5 whitespace-nowrap">
-                <span class="material-symbols-outlined" aria-hidden="true">support_agent</span>
-                <span>Pelanggan &amp; CS</span>
-              </a>
-              <a href="#catalog" data-section-link="catalog" data-mode-only="business" class="nav-item flex items-center gap-2.5 whitespace-nowrap">
-                <span class="material-symbols-outlined" aria-hidden="true">storefront</span>
-                <span>Toko &amp; Pesanan</span>
-              </a>
-              <a href="#community" data-section-link="community" data-mode-only="community" class="nav-item flex items-center gap-2.5 whitespace-nowrap">
-                <span class="material-symbols-outlined" aria-hidden="true">groups</span>
-                <span>Grup &amp; Member</span>
+              <a href="#channels:wa" data-goto="channels:wa" class="nav-item flex items-center gap-2.5 whitespace-nowrap">
+                <span class="material-symbols-outlined" aria-hidden="true">qr_code_2</span>
+                <span>Koneksi WA</span>
               </a>
               <a href="#bizgroups" data-section-link="bizgroups" data-mode-only="business" class="nav-item flex items-center gap-2.5 whitespace-nowrap">
                 <span class="material-symbols-outlined" aria-hidden="true">groups</span>
                 <span>Grup &amp; Pesan</span>
               </a>
+              <a href="#community" data-section-link="community" data-mode-only="community" class="nav-item flex items-center gap-2.5 whitespace-nowrap">
+                <span class="material-symbols-outlined" aria-hidden="true">groups</span>
+                <span>Grup &amp; Member</span>
+              </a>
+              <a href="#inbox" data-section-link="inbox" data-mode-only="business" class="nav-item flex items-center gap-2.5 whitespace-nowrap">
+                <svg class="v3-nav-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+                <span>Pelanggan &amp; CS</span>
+              </a>
               <a href="#messaging:direct" data-goto="messaging:direct" data-mode-only="community" class="nav-item flex items-center gap-2.5 whitespace-nowrap">
                 <span class="material-symbols-outlined" aria-hidden="true">campaign</span>
                 <span>Pesan &amp; Siaran</span>
               </a>
-              <a href="#automation:faq" data-section-link="automation" data-mode-only="business" class="nav-item flex items-center gap-2.5 whitespace-nowrap">
-                <span class="material-symbols-outlined" aria-hidden="true">quickreply</span>
-                <span>Otomasi &amp; FAQ</span>
-              </a>
-              <a href="#channels:wa" data-goto="channels:wa" class="nav-item flex items-center gap-2.5 whitespace-nowrap">
-                <span class="material-symbols-outlined" aria-hidden="true">qr_code_2</span>
-                <span>Koneksi WA</span>
+              <a href="#catalog" data-section-link="catalog" data-mode-only="business" class="nav-item flex items-center gap-2.5 whitespace-nowrap">
+                <span class="material-symbols-outlined" aria-hidden="true">storefront</span>
+                <span>Toko &amp; Pesanan</span>
               </a>
               <a href="#settings:features" data-goto="settings:features" data-mode-only="community" class="nav-item flex items-center gap-2.5 whitespace-nowrap">
                 <span class="material-symbols-outlined" aria-hidden="true">tune</span>
                 <span>Fitur &amp; Pengaturan</span>
+              </a>
+              <a href="#automation:faq" data-section-link="automation" data-mode-only="business" class="nav-item flex items-center gap-2.5 whitespace-nowrap">
+                <svg class="v3-nav-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.1 9a3 3 0 0 1 5.8 1c0 2-3 2.5-3 4"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+                <span>Otomasi &amp; FAQ</span>
               </a>
               <a href="#billing:stats" data-goto="billing:stats" data-mode-only="community" class="nav-item flex items-center gap-2.5 whitespace-nowrap">
                 <span class="material-symbols-outlined" aria-hidden="true">bar_chart</span>
                 <span>Statistik</span>
               </a>
               <a href="#billing:paket" data-goto="billing:paket" class="nav-item flex items-center gap-2.5 whitespace-nowrap">
-                <span class="material-symbols-outlined" aria-hidden="true">credit_card</span>
+                <svg class="v3-nav-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></svg>
                 <span>Paket &amp; Tagihan</span>
               </a>
               <a href="#logs" data-section-link="logs" hidden class="nav-item flex items-center gap-2.5 whitespace-nowrap">
@@ -257,7 +188,7 @@ bodyClass: "bg-light-surface text-light-on-surface font-body antialiased"
                 id="ws-picker-trigger"
                 aria-haspopup="listbox"
                 aria-expanded="false"
-                class="ws-picker-trigger inline-flex items-center gap-1.5 sm:gap-2 px-2.5 sm:px-3 bg-light-surface-container-lowest border border-light-outline-variant hover:bg-light-surface-container-low hover:border-light-primary/50 shadow-sm transition-all duration-150 cursor-pointer min-w-0"
+                class="ws-picker-trigger inline-flex lg:hidden items-center gap-1.5 sm:gap-2 px-2.5 sm:px-3 bg-light-surface-container-lowest border border-light-outline-variant hover:bg-light-surface-container-low hover:border-light-primary/50 shadow-sm transition-all duration-150 cursor-pointer min-w-0"
               >
                 <span class="material-symbols-outlined text-[17px] leading-none text-light-primary shrink-0" aria-hidden="true">smartphone</span>
                 <span id="ws-picker-label" class="font-label text-[13px] font-semibold text-light-on-surface max-w-[130px] sm:max-w-[230px] truncate">Belum ada nomor WA</span>
@@ -394,8 +325,8 @@ bodyClass: "bg-light-surface text-light-on-surface font-body antialiased"
       </main>
     </div>
 
-    <!-- Toast Notification -->
-    <div id="dashboard-toast" role="status" aria-live="polite" hidden class="fixed bottom-6 right-6 z-50 max-w-md px-4 py-3 rounded-md bg-light-inverse-surface text-light-inverse-on-surface font-label text-label-lg shadow-lg"></div>
+    <!-- Toast Notification Stack (Sonner-style) -->
+    <div id="dashboard-toast" class="pb-toast-stack" role="region" aria-label="Notifikasi" aria-live="polite" aria-atomic="false"></div>
 
     <!-- Modal Detail / Notifications -->
     <div id="info-modal" hidden class="fixed inset-0 z-50 bg-black/35 flex items-center justify-center p-4">
@@ -514,75 +445,44 @@ bodyClass: "bg-light-surface text-light-on-surface font-body antialiased"
       </div>
     </div>
 
-    <!-- Panduan Slide-Over Drawer (botku.id style) -->
-    <div id="guide-drawer-backdrop" class="pb-drawer-backdrop" aria-hidden="true"></div>
-    <aside id="guide-drawer" class="pb-drawer" role="dialog" aria-modal="true" aria-label="Panduan Pibot">
-      <div class="h-14 px-5 border-b border-light-outline-variant flex items-center justify-between gap-2 shrink-0">
-        <strong class="font-headline text-[17px] text-light-on-surface">Panduan Pibot</strong>
-        <button type="button" id="btn-close-guide-drawer" aria-label="Tutup panduan" class="w-8 h-8 rounded-lg inline-flex items-center justify-center text-light-on-surface-variant hover:bg-light-surface-container-low">
-          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">close</span>
-        </button>
-      </div>
-      <div class="flex-1 overflow-y-auto p-5 flex flex-col gap-5">
-        <div class="flex flex-col gap-2">
-          <span class="font-label text-[11px] uppercase tracking-wider text-light-on-surface-variant">Mulai Cepat</span>
-          <div class="pb-panel pb-rows-flow overflow-hidden">
-            <button type="button" data-goto="channels:wa" data-close-guide="1" class="pb-row-item">
-              <div>
-                <div class="font-label text-[14px] font-semibold text-light-on-surface">Cara Menyambungkan WhatsApp (QR &amp; Pairing)</div>
-                <div class="font-body text-[12px] text-light-on-surface-variant mt-0.5">Mulai Cepat · 2 menit baca</div>
-              </div>
-              <span class="material-symbols-outlined text-[18px] text-light-on-surface-variant shrink-0">chevron_right</span>
-            </button>
-            <button type="button" data-goto="channels:telegram" data-close-guide="1" class="pb-row-item">
-              <div>
-                <div class="font-label text-[14px] font-semibold text-light-on-surface">Menghubungkan Notifikasi Bot Telegram</div>
-                <div class="font-body text-[12px] text-light-on-surface-variant mt-0.5">Mulai Cepat · 2 menit baca</div>
-              </div>
-              <span class="material-symbols-outlined text-[18px] text-light-on-surface-variant shrink-0">chevron_right</span>
-            </button>
-            <button type="button" data-goto="billing:paket" data-close-guide="1" class="pb-row-item">
-              <div>
-                <div class="font-label text-[14px] font-semibold text-light-on-surface">Perbedaan Paket Free, Pro, dan Max</div>
-                <div class="font-body text-[12px] text-light-on-surface-variant mt-0.5">Mulai Cepat · 3 menit baca</div>
-              </div>
-              <span class="material-symbols-outlined text-[18px] text-light-on-surface-variant shrink-0">chevron_right</span>
-            </button>
-          </div>
-        </div>
-        <div class="flex flex-col gap-2">
-          <span class="font-label text-[11px] uppercase tracking-wider text-light-on-surface-variant">Fitur &amp; Tips</span>
-          <div class="pb-panel pb-rows-flow overflow-hidden">
-            <button type="button" data-goto="automation:faq" data-mode-only="business" data-close-guide="1" class="pb-row-item">
-              <div>
-                <div class="font-label text-[14px] font-semibold text-light-on-surface">Menyiapkan Auto-Reply FAQ &amp; Jam Operasional</div>
-                <div class="font-body text-[12px] text-light-on-surface-variant mt-0.5">Bisnis · Balas otomatis 24 jam</div>
-              </div>
-              <span class="material-symbols-outlined text-[18px] text-light-on-surface-variant shrink-0">chevron_right</span>
-            </button>
-            <button type="button" data-goto="catalog" data-mode-only="business" data-close-guide="1" class="pb-row-item">
-              <div>
-                <div class="font-label text-[14px] font-semibold text-light-on-surface">Cara Menambah Katalog &amp; Terima Order WA</div>
-                <div class="font-body text-[12px] text-light-on-surface-variant mt-0.5">Bisnis · Perintah katalog &amp; order</div>
-              </div>
-              <span class="material-symbols-outlined text-[18px] text-light-on-surface-variant shrink-0">chevron_right</span>
-            </button>
-            <button type="button" data-goto="community:groups" data-mode-only="community" data-close-guide="1" class="pb-row-item">
-              <div>
-                <div class="font-label text-[14px] font-semibold text-light-on-surface">Menjaga Grup Rapi dengan Moderasi Otomatis</div>
-                <div class="font-body text-[12px] text-light-on-surface-variant mt-0.5">Tips &amp; Trik · Antilink &amp; Welcome</div>
-              </div>
-              <span class="material-symbols-outlined text-[18px] text-light-on-surface-variant shrink-0">chevron_right</span>
-            </button>
-            <button type="button" data-goto="settings:antiban" data-mode-only="community" data-close-guide="1" class="pb-row-item">
-              <div>
-                <div class="font-label text-[14px] font-semibold text-light-on-surface">Pengaturan Anti-Ban &amp; Batas Kecepatan</div>
-                <div class="font-body text-[12px] text-light-on-surface-variant mt-0.5">Tips &amp; Trik · Keamanan Nomor</div>
-              </div>
-              <span class="material-symbols-outlined text-[18px] text-light-on-surface-variant shrink-0">chevron_right</span>
-            </button>
-          </div>
-        </div>
-      </div>
-    </aside>
+    <!-- Mobile Bottom Navigation Bar (auto-adapts to Community vs Business mode) -->
+    <nav id="pb-bottom-nav" class="pb-bottom-nav" aria-label="Navigasi utama">
+      <button type="button" class="pb-bnav-item" data-bottom-nav="home" data-goto="home">
+        <span class="material-symbols-outlined" aria-hidden="true">space_dashboard</span>
+        <span>Beranda</span>
+      </button>
+
+      <!-- Community items -->
+      <button type="button" class="pb-bnav-item" data-mode-only="community" data-bottom-nav="community" data-goto="community:groups">
+        <span class="material-symbols-outlined" aria-hidden="true">groups</span>
+        <span>Grup</span>
+      </button>
+      <button type="button" class="pb-bnav-item" data-mode-only="community" data-bottom-nav="messaging" data-goto="messaging:direct">
+        <span class="material-symbols-outlined" aria-hidden="true">campaign</span>
+        <span>Pesan</span>
+      </button>
+      <button type="button" class="pb-bnav-item" data-mode-only="community" data-bottom-nav="settings" data-goto="settings:features">
+        <span class="material-symbols-outlined" aria-hidden="true">tune</span>
+        <span>Fitur</span>
+      </button>
+
+      <!-- Business items -->
+      <button type="button" class="pb-bnav-item" data-mode-only="business" data-bottom-nav="inbox" data-goto="inbox">
+        <svg class="pb-bnav-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+        <span>Inbox</span>
+      </button>
+      <button type="button" class="pb-bnav-item" data-mode-only="business" data-bottom-nav="catalog" data-goto="catalog">
+        <span class="material-symbols-outlined" aria-hidden="true">storefront</span>
+        <span>Toko</span>
+      </button>
+      <button type="button" class="pb-bnav-item" data-mode-only="business" data-bottom-nav="automation" data-goto="automation:faq">
+        <svg class="pb-bnav-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.1 9a3 3 0 0 1 5.8 1c0 2-3 2.5-3 4"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+        <span>FAQ</span>
+      </button>
+
+      <button type="button" id="btn-bottom-nav-more" class="pb-bnav-item" data-bottom-nav="more" aria-label="Menu lainnya">
+        <span class="material-symbols-outlined" aria-hidden="true">menu</span>
+        <span>Lainnya</span>
+      </button>
+    </nav>
 

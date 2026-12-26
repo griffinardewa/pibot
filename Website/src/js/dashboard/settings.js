@@ -160,7 +160,36 @@ function bindFeatureFilter() {
       b.classList.toggle("is-active", active);
       b.setAttribute("aria-selected", String(active));
     });
+    const labelEl = $("#feat-active-label");
+    if (labelEl) labelEl.textContent = btn.textContent.trim();
+    btn.closest("details.feat-menu-wrap")?.removeAttribute("open");
     applyFeatureFilter();
+  });
+  document.addEventListener("click", (e) => {
+    const openMenu = document.querySelector("details.feat-menu-wrap[open]");
+    if (openMenu && !openMenu.contains(e.target)) {
+      openMenu.removeAttribute("open");
+    }
+  });
+  const closeWaPreview = () => {
+    const wrap = document.querySelector(".wa-preview-wrap");
+    const backdrop = document.querySelector(".wa-preview-backdrop");
+    const fab = $("#btn-wa-preview-fab");
+    wrap?.classList.remove("is-open");
+    if (backdrop) backdrop.hidden = true;
+    if (fab) fab.setAttribute("aria-expanded", "false");
+  };
+  on("#btn-wa-preview-fab", "click", (_e, fab) => {
+    const wrap = document.querySelector(".wa-preview-wrap");
+    const backdrop = document.querySelector(".wa-preview-backdrop");
+    const open = !wrap?.classList.contains("is-open");
+    wrap?.classList.toggle("is-open", open);
+    if (backdrop) backdrop.hidden = !open;
+    fab.setAttribute("aria-expanded", String(open));
+  });
+  on("[data-wa-preview-close]", "click", closeWaPreview);
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape") closeWaPreview();
   });
   on("#feat-search", "input", () => applyFeatureFilter());
   on("[data-wa-role]", "click", (_e, btn) => {
@@ -180,9 +209,14 @@ async function loadFeatures() {
   const version = ++featureVersion;
   const pending = pendingSwitches("feat_global");
   const isCurrentProfile = captureProfileView();
+  const featureList = Array.isArray(state.capabilities?.features) && state.capabilities.features.length
+    ? state.capabilities.features.map((f) => [f.key, f.label || f.key])
+    : FEATURE_KEYS;
   $$(".feature-select").forEach((sel) => {
-    if (!sel.options.length) {
-      renderDashboardHtml(sel, FEATURE_KEYS.map(([k, label]) => `<option value="${k}">${label} (${k})</option>`).join(""));
+    const prev = sel.value;
+    if (!sel.options.length || sel.options.length !== featureList.length) {
+      renderDashboardHtml(sel, featureList.map(([k, label]) => `<option value="${esc(k)}">${esc(label)} (${esc(k)})</option>`).join(""));
+      if (prev) sel.value = prev;
     }
   });
 

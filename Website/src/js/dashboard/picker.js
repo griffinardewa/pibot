@@ -40,6 +40,7 @@
       const itemPlanRaw = (opt.dataset.plan || 'free').trim().toLowerCase();
       const itemPlanKey = itemPlanRaw.startsWith('max') ? 'max' : itemPlanRaw.startsWith('pro') ? 'pro' : 'free';
       const itemPlanLabel = itemPlanKey.toUpperCase();
+      const itemAvatarUrl = (opt.dataset.avatarUrl || '').trim();
       const isOnline = itemStatus === 'online' || itemStatus === 'connected';
 
       const btn = document.createElement('button');
@@ -59,7 +60,22 @@
       icon.textContent = 'smartphone';
       const dot = document.createElement('span');
       dot.className = 'ws-picker-dot' + (isOnline ? ' is-online' : '');
-      avatar.appendChild(icon);
+      if (itemAvatarUrl) {
+        avatar.classList.add('has-photo');
+        const img = document.createElement('img');
+        img.src = itemAvatarUrl;
+        img.alt = '';
+        img.className = 'pb-bot-avatar-img';
+        img.decoding = 'async';
+        img.addEventListener('error', () => {
+          avatar.classList.remove('has-photo');
+          img.remove();
+          avatar.insertBefore(icon, dot);
+        }, { once: true });
+        avatar.appendChild(img);
+      } else {
+        avatar.appendChild(icon);
+      }
       avatar.appendChild(dot);
 
       const info = document.createElement('span');
@@ -110,8 +126,25 @@
     }
   }
 
+  function positionMenu() {
+    const sideBtn = document.getElementById('pb-side-switcher-btn');
+    if (window.innerWidth >= 1024 && sideBtn && sideBtn.offsetParent !== null) {
+      if (menu.parentElement !== document.body) document.body.appendChild(menu);
+      const r = sideBtn.getBoundingClientRect();
+      menu.classList.add('is-sidebar-popover');
+      menu.style.left = `${Math.max(12, Math.round(r.left))}px`;
+      menu.style.top = `${Math.min(window.innerHeight - 280, Math.round(r.bottom + 8))}px`;
+    } else {
+      if (menu.parentElement !== root) root.appendChild(menu);
+      menu.classList.remove('is-sidebar-popover');
+      menu.style.left = '';
+      menu.style.top = '';
+    }
+  }
+
   function openMenu() {
     renderOptions();
+    positionMenu();
     menu.hidden = false;
     root.classList.add('is-open');
     trigger.setAttribute('aria-expanded', 'true');
@@ -119,6 +152,10 @@
 
   function closeMenu() {
     menu.hidden = true;
+    menu.classList.remove('is-sidebar-popover');
+    menu.style.left = '';
+    menu.style.top = '';
+    if (menu.parentElement !== root) root.appendChild(menu);
     root.classList.remove('is-open');
     trigger.setAttribute('aria-expanded', 'false');
   }
@@ -137,8 +174,12 @@
   }
 
   document.addEventListener('click', (e) => {
-    if (!root.contains(e.target)) closeMenu();
+    if (!root.contains(e.target) && !menu.contains(e.target) && !e.target.closest?.('#pb-side-switcher-btn')) closeMenu();
   });
+
+  window.addEventListener('resize', () => {
+    if (!menu.hidden) positionMenu();
+  }, { passive: true });
 
   document.addEventListener('keydown', (e) => {
     if (e.key === 'Escape' && !menu.hidden) closeMenu();

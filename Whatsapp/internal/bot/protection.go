@@ -13,7 +13,7 @@ import (
 
 const (
 	defaultDedupTTL        = 5 * time.Minute
-	defaultDedupMaxEntries = 10000
+	defaultDedupMaxEntries = 2048
 	defaultOutMaxHits      = 20
 	defaultOutWindow       = 10 * time.Second
 	defaultFreeDailyQuota  = 50

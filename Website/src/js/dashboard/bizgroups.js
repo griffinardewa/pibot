@@ -1,10 +1,11 @@
-import { apiFetch, botAction } from "./api.js";
+import { apiFetch, botAction, captureProfileView } from "./api.js";
 import { state } from "./state.js";
 import { $, esc, showToast } from "./ui.js";
 import { renderDashboardHtml } from "./render.js";
 
 let groupsCache = [];
 let selectedJid = "";
+let currentGroupGoodbyeText = "";
 let searchQuery = "";
 let bound = false;
 
@@ -60,13 +61,16 @@ async function openGroupDetail(groupJid) {
   if ($("#bizg-detail-sub")) {
     $("#bizg-detail-sub").textContent = `${Number(g?.participantCount || 0)} anggota · ${g?.active ? "Bot aktif di grup ini" : "Bot belum diaktifkan"}`;
   }
+  const isCurrent = captureProfileView();
   const res = await botAction("groupinfo", { groupJid }, { silent: true });
+  if (!isCurrent() || selectedJid !== groupJid) return;
   const s = res?.settings || g || {};
   const isActive = Boolean(s.active ?? g?.active);
   if ($("#bizg-chk-antilink")) $("#bizg-chk-antilink").checked = Boolean(s.antiLink);
   if ($("#bizg-chk-antispam")) $("#bizg-chk-antispam").checked = Boolean(s.antiSpam);
   if ($("#bizg-chk-welcome")) $("#bizg-chk-welcome").checked = Boolean(s.welcome);
   if ($("#bizg-welcome-text")) $("#bizg-welcome-text").value = s.welcomeText || "";
+  currentGroupGoodbyeText = s.goodbyeText || "";
   const toggleBtn = $("#btn-bizg-toggle-active");
   if (toggleBtn) {
     toggleBtn.textContent = isActive ? "Nonaktifkan" : "Aktifkan";
@@ -145,7 +149,7 @@ function bindEvents() {
     if (e.target?.id === "form-bizg-welcome") {
       e.preventDefault();
       const welcomeText = $("#bizg-welcome-text")?.value.trim() || "";
-      const res = await botAction("groupmessages", { groupJid: selectedJid, welcomeText, goodbyeText: "" });
+      const res = await botAction("groupmessages", { groupJid: selectedJid, welcomeText, goodbyeText: currentGroupGoodbyeText });
       if (res?.ok) showToast("Pesan sambutan reseller disimpan.");
       return;
     }
@@ -153,7 +157,7 @@ function bindEvents() {
       e.preventDefault();
       const text = $("#bizg-announce-text")?.value.trim() || "";
       if (!text) return;
-      const res = await botAction("sendgroup", { target: selectedJid, text });
+      const res = await botAction("sendgroup", { groupJid: selectedJid, text });
       if (res?.ok) {
         if ($("#bizg-announce-text")) $("#bizg-announce-text").value = "";
         showToast("Pengumuman dikirim ke grup bisnis.");
@@ -167,7 +171,9 @@ function bindEvents() {
 export async function loadBizGroupsSection({ sync = false } = {}) {
   bindEvents();
   if (!state.activeSessionId) return;
+  const isCurrent = captureProfileView();
   const res = await botAction("groups", { page: 1, pageSize: 50, sync }, { silent: true });
+  if (!isCurrent()) return;
   if (!res?.ok) {
     renderDashboardHtml($("#bizg-list"), `<p class="group-list-message">${esc(res?.error || "Hubungkan WhatsApp untuk melihat daftar grup.")}</p>`);
     if ($("#bizg-detail-empty")) $("#bizg-detail-empty").hidden = false;

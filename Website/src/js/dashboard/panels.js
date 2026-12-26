@@ -12,6 +12,7 @@ const panels = {
   channels: () => import("../../panels/channels.html"),
   community: () => import("../../panels/community.html"),
   customers: () => import("../../panels/customers.html"),
+  guide: () => import("../../panels/guide.html"),
   inbox: () => import("../../panels/inbox.html"),
   logs: () => import("../../panels/logs.html"),
   messaging: () => import("../../panels/messaging.html"),

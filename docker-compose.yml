@@ -14,17 +14,17 @@ services:
     command:
       - postgres
       - -c
-      - shared_buffers=256MB
+      - shared_buffers=${PG_SHARED_BUFFERS:-64MB}
       - -c
-      - effective_cache_size=768MB
+      - effective_cache_size=${PG_EFFECTIVE_CACHE_SIZE:-256MB}
       - -c
-      - work_mem=8MB
+      - work_mem=${PG_WORK_MEM:-4MB}
       - -c
-      - maintenance_work_mem=64MB
+      - maintenance_work_mem=${PG_MAINTENANCE_WORK_MEM:-32MB}
       - -c
-      - max_connections=200
+      - max_connections=${PG_MAX_CONNECTIONS:-60}
       - -c
-      - wal_buffers=16MB
+      - wal_buffers=${PG_WAL_BUFFERS:-8MB}
       - -c
       - checkpoint_completion_target=0.9
       - -c
@@ -57,6 +57,8 @@ services:
       - --save
       - "60"
       - "1000"
+      - --maxmemory
+      - ${REDIS_MAXMEMORY:-64mb}
       - --maxmemory-policy
       - noeviction
       - --tcp-keepalive

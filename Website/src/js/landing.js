@@ -304,10 +304,12 @@ planDeckCards.forEach((card) => {
 planModal?.querySelector(".plan-modal-dialog")?.addEventListener(
   "wheel",
   (event) => {
-    if (planModal.hidden || window.innerWidth <= 860) return;
+    if (planModal.hidden) return;
+    const isHorizontal = Math.abs(event.deltaX) > Math.abs(event.deltaY);
+    if (window.innerWidth <= 860 && !isHorizontal) return;
     event.preventDefault();
     event.stopPropagation();
-    const dominantDelta = Math.abs(event.deltaX) > Math.abs(event.deltaY) ? event.deltaX : event.deltaY;
+    const dominantDelta = isHorizontal ? event.deltaX : event.deltaY;
     if (Math.abs(dominantDelta) < 4) return;
     const now = Date.now();
     if (now - deckWheelLock < 240) return;
@@ -318,6 +320,8 @@ planModal?.querySelector(".plan-modal-dialog")?.addEventListener(
 );
 
 let deckDragStartX = null;
+let deckDragStartY = null;
+let deckDragMoved = false;
 let activeDragCard = null;
 function resetDeckDrag() {
   if (activeDragCard) {
@@ -327,32 +331,101 @@ function resetDeckDrag() {
   }
   planDeck?.classList.remove("is-dragging");
   deckDragStartX = null;
+  deckDragStartY = null;
 }
-planDeck?.addEventListener("pointerdown", (event) => {
-  const card = event.target.closest?.('.plan-deck-card[data-pos="active"]');
+function startDeckDrag(clientX, clientY) {
+  const card = planDeck?.querySelector('.plan-deck-card[data-pos="active"]');
   if (!card) return;
-  deckDragStartX = event.clientX;
+  deckDragStartX = clientX;
+  deckDragStartY = clientY;
+  deckDragMoved = false;
   activeDragCard = card;
   planDeck.classList.add("is-dragging");
-});
-planDeck?.addEventListener("pointermove", (event) => {
+}
+function moveDeckDrag(clientX, clientY) {
   if (deckDragStartX === null || !activeDragCard) return;
-  const deltaX = Math.max(-90, Math.min(90, event.clientX - deckDragStartX));
+  const rawDx = clientX - deckDragStartX;
+  const rawDy = clientY - (deckDragStartY ?? clientY);
+  if (Math.abs(rawDx) > 6 && Math.abs(rawDx) >= Math.abs(rawDy)) {
+    deckDragMoved = true;
+    window.getSelection?.()?.removeAllRanges?.();
+  }
+  const deltaX = Math.max(-96, Math.min(96, rawDx));
   activeDragCard.style.setProperty("--drag-x", `${deltaX * 0.55}px`);
-  activeDragCard.style.setProperty("--drag-tilt", `${(deltaX / 90) * -4}`);
-});
-planDeck?.addEventListener("pointerup", (event) => {
+  activeDragCard.style.setProperty("--drag-tilt", `${(deltaX / 96) * -4}`);
+}
+function endDeckDrag(clientX) {
   if (deckDragStartX === null) return;
-  const deltaX = event.clientX - deckDragStartX;
-  resetDeckDrag();
-  if (Math.abs(deltaX) >= 34) {
+  const deltaX = clientX - deckDragStartX;
+  const wasMoved = deckDragMoved;
+  const card = activeDragCard;
+  activeDragCard = null;
+  deckDragStartX = null;
+  deckDragStartY = null;
+  // Re-enable CSS transition BEFORE changing data-pos / clearing --drag-x so the card glides smoothly from release point
+  planDeck?.classList.remove("is-dragging");
+  if (planDeck) void planDeck.offsetWidth;
+  if (card) {
+    card.style.removeProperty("--drag-x");
+    card.style.removeProperty("--drag-tilt");
+  }
+  if (wasMoved && Math.abs(deltaX) >= 28) {
     stepModalPlan(deltaX < 0 ? 1 : -1);
   }
+}
+
+// Mouse drag (via window listeners so drifting outside the card won't cancel the swipe)
+planDeck?.addEventListener("pointerdown", (event) => {
+  if (event.pointerType === "touch" || event.button !== 0) return;
+  startDeckDrag(event.clientX, event.clientY);
 });
-planDeck?.addEventListener("pointercancel", resetDeckDrag);
-planDeck?.addEventListener("pointerleave", () => {
-  if (deckDragStartX !== null) resetDeckDrag();
+window.addEventListener("pointermove", (event) => {
+  if (event.pointerType === "touch" || deckDragStartX === null) return;
+  moveDeckDrag(event.clientX, event.clientY);
 });
+window.addEventListener("pointerup", (event) => {
+  if (event.pointerType === "touch" || deckDragStartX === null) return;
+  endDeckDrag(event.clientX);
+});
+window.addEventListener("pointercancel", (event) => {
+  if (event.pointerType === "touch") return;
+  resetDeckDrag();
+});
+
+// Dedicated touch swipe for mobile & tablet (never cancelled by vertical scroll detection)
+planDeck?.addEventListener("touchstart", (event) => {
+  const t = event.touches[0];
+  if (!t) return;
+  startDeckDrag(t.clientX, t.clientY);
+}, { passive: true });
+planDeck?.addEventListener("touchmove", (event) => {
+  const t = event.touches[0];
+  if (!t || deckDragStartX === null) return;
+  const dx = Math.abs(t.clientX - deckDragStartX);
+  const dy = Math.abs(t.clientY - (deckDragStartY ?? t.clientY));
+  if (dx > 8 && dx > dy) {
+    event.preventDefault();
+  }
+  moveDeckDrag(t.clientX, t.clientY);
+}, { passive: false });
+planDeck?.addEventListener("touchend", (event) => {
+  const t = event.changedTouches[0];
+  if (!t) {
+    resetDeckDrag();
+    return;
+  }
+  endDeckDrag(t.clientX);
+}, { passive: true });
+planDeck?.addEventListener("touchcancel", resetDeckDrag, { passive: true });
+
+// Suppress accidental click-to-switch when user just dragged
+planDeck?.addEventListener("click", (event) => {
+  if (deckDragMoved) {
+    event.preventDefault();
+    event.stopPropagation();
+    deckDragMoved = false;
+  }
+}, true);
 
 planCycleButtons.forEach((btn) => {
   btn.addEventListener("click", () => {

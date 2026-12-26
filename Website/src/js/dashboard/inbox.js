@@ -1,6 +1,6 @@
-import { apiFetch } from "./api.js";
+import { apiFetch, captureProfileView } from "./api.js";
 import { state } from "./state.js";
-import { $, $$, esc, showToast } from "./ui.js";
+import { $, $$, esc, fmtDate, showToast } from "./ui.js";
 import { renderDashboardHtml } from "./render.js";
 
 let threadsCache = [];
@@ -30,7 +30,9 @@ function renderThreads() {
     renderDashboardHtml(
       host,
       `<div class="inbox-empty">
-        <span class="inbox-empty-icon material-symbols-outlined" aria-hidden="true">inbox</span>
+        <span class="v3-kpi-icon" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 12 16 12 14 15 10 15 8 12 2 12"/><path d="M5.45 5.11 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z"/></svg>
+        </span>
         <strong>Inbox masih kosong</strong>
         <p>Pesan pelanggan dari DM WhatsApp otomatis masuk di sini.</p>
       </div>`
@@ -52,6 +54,7 @@ function renderThreads() {
             <span class="badge ${t.handoff_active ? "badge-muted" : "badge-green"} shrink-0">${t.handoff_active ? "Admin" : "Bot"}</span>
           </span>
           <span class="inbox-thread-preview">${esc(t.last_message || "(Belum ada pesan)")}</span>
+          ${t.last_at ? `<small class="opacity-55 text-[11px]">${esc(fmtDate(t.last_at))}</small>` : ""}
         </span>
       </button>`;
       })
@@ -66,7 +69,9 @@ function renderMessages(msgs = []) {
     renderDashboardHtml(
       host,
       `<div class="inbox-empty">
-        <span class="inbox-empty-icon material-symbols-outlined" aria-hidden="true">chat_bubble</span>
+        <span class="v3-kpi-icon" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+        </span>
         <strong>Belum ada riwayat pesan</strong>
         <p>Balasan admin dan pesan pelanggan berikutnya akan muncul di sini.</p>
       </div>`
@@ -83,6 +88,7 @@ function renderMessages(msgs = []) {
         <div class="inbox-bubble ${isOut ? "is-out" : "is-in"}">
           ${tag ? `<small class="inbox-bubble-tag">${tag}</small>` : ""}
           <div>${esc(m.body)}</div>
+          ${m.created_at ? `<small class="opacity-55 text-[10px] block mt-0.5 text-right">${esc(fmtDate(m.created_at))}</small>` : ""}
         </div>`;
       })
       .join("")
@@ -110,9 +116,11 @@ async function openThread(jid) {
     handoffBtn.textContent = t.handoff_active ? "Aktifkan Bot" : "Ambil Alih";
     handoffBtn.dataset.next = t.handoff_active ? "0" : "1";
   }
+  const isCurrent = captureProfileView();
   const { data } = await apiFetch(
     `/api/bots/${encodeURIComponent(state.activeSessionId)}/inbox/messages?jid=${encodeURIComponent(jid)}`
   );
+  if (!isCurrent() || activeThread?.jid !== jid) return;
   if (data.ok) renderMessages(data.messages || []);
 }
 
@@ -137,7 +145,7 @@ function bindEvents() {
         `/api/bots/${encodeURIComponent(state.activeSessionId)}/customers/${activeThread.customer_id}`,
         {
           method: "PATCH",
-          body: JSON.stringify({ name: activeThread.name, address: "", notes: "", handoff_active: next }),
+          body: JSON.stringify({ handoff_active: next }),
         }
       );
       if (data.ok) {
@@ -179,12 +187,29 @@ function bindEvents() {
 export async function loadInboxSection() {
   bindEvents();
   if (!state.activeSessionId) return;
+  const isCurrent = captureProfileView();
   const { data } = await apiFetch(
     `/api/bots/${encodeURIComponent(state.activeSessionId)}/inbox?filter=${encodeURIComponent(activeFilter)}`
   );
+  if (!isCurrent()) return;
   if (data.ok) {
     threadsCache = data.threads || [];
     renderThreads();
+    let pendingTarget = "";
+    try {
+      pendingTarget = sessionStorage.getItem("pibot_open_inbox_jid") || "";
+      if (pendingTarget) sessionStorage.removeItem("pibot_open_inbox_jid");
+    } catch {}
+    if (pendingTarget) {
+      const digits = pendingTarget.replace(/\D/g, "");
+      const match = threadsCache.find(
+        (x) => x.jid === pendingTarget || (digits && String(x.phone || "").replace(/\D/g, "").endsWith(digits.slice(-8)))
+      );
+      if (match) {
+        openThread(match.jid);
+        return;
+      }
+    }
     if (activeThread && threadsCache.some((x) => x.jid === activeThread.jid)) {
       openThread(activeThread.jid);
     }

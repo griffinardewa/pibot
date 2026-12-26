@@ -98,8 +98,8 @@
                         </div>
                       </div>
 
-                      <div class="wa-qr-frame shrink-0 !p-2">
-                        <img id="qr-image" src="" alt="QR Code WhatsApp" width="168" height="168" class="block w-[168px] h-[168px] rounded" style="image-rendering: pixelated;" />
+                      <div class="wa-qr-frame shrink-0">
+                        <img id="qr-image" src="" alt="QR Code WhatsApp" width="240" height="240" class="block rounded" style="image-rendering: pixelated;" />
                       </div>
 
                       <p class="text-[11px] leading-tight opacity-65">Scan via WhatsApp → <strong>Perangkat Tertaut</strong></p>
@@ -122,12 +122,12 @@
                         <span class="text-[11px] text-[#55705C]">Masukkan kode ini di ponsel Anda</span>
                       </div>
 
-                      <div class="w-full grid grid-cols-2 gap-1.5">
-                        <button type="button" id="btn-copy-pairing" class="gd-btn gd-btn-primary um-btn-sm justify-center">
+                      <div class="w-full flex items-center gap-1.5">
+                        <button type="button" id="btn-copy-pairing" class="gd-btn gd-btn-primary um-btn-sm flex-1 justify-center">
                           <span id="btn-copy-pairing-label">Salin kode</span>
                         </button>
-                        <button type="button" id="btn-refresh-pairing" class="gd-btn gd-btn-secondary um-btn-sm justify-center">
-                          <span>Muat ulang</span>
+                        <button type="button" id="btn-refresh-pairing" title="Muat ulang kode" aria-label="Muat ulang kode" class="gd-icon-btn wa-refresh-btn shrink-0">
+                          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>
                         </button>
                       </div>
                     </div>
@@ -138,21 +138,20 @@
                 <!-- Right Column: Compact Status & Controls + Bounded Connection History -->
                 <div class="wa-right-col">
                 <!-- Device Status & Controls -->
-                <article id="wa-status-ctrl-card" class="um-card wa-ctrl-card bg-light-surface-container-lowest border border-light-outline-variant rounded-xl flex flex-col min-w-0">
+                <article id="wa-status-ctrl-card" class="um-card wa-ctrl-card bg-light-surface-container-lowest border border-light-outline-variant rounded-xl flex flex-col min-w-0" data-mode="offline">
                   <div class="wa-ctrl-head">
                     <h2 class="um-title font-headline text-light-on-surface">Status &amp; kontrol</h2>
-                    <div class="gd-segmented wa-ctrl-seg" role="group" aria-label="Kontrol sesi WhatsApp">
+                    <div class="wa-ctrl-actions" role="group" aria-label="Kontrol sesi WhatsApp">
                       <button type="button" data-session-ctrl="start_session" aria-pressed="true" class="gd-seg-btn is-active home-ctrl-btn">
-                        <svg width="11" height="11" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg>
+                        <svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg>
                         <span>Aktifkan</span>
                       </button>
                       <button type="button" data-session-ctrl="stop_session" aria-pressed="false" class="gd-seg-btn home-ctrl-btn">
-                        <svg width="11" height="11" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="4" width="4" height="16"/><rect x="14" y="4" width="4" height="16"/></svg>
+                        <svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="4" width="4" height="16"/><rect x="14" y="4" width="4" height="16"/></svg>
                         <span>Jeda</span>
                       </button>
-                      <button type="button" data-session-ctrl="restart_session" aria-pressed="false" class="gd-seg-btn home-ctrl-btn">
-                        <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>
-                        <span>Mulai ulang</span>
+                      <button type="button" data-session-ctrl="restart_session" aria-pressed="false" aria-label="Mulai ulang bot" title="Mulai ulang bot" class="gd-seg-btn home-ctrl-btn">
+                        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>
                       </button>
                     </div>
                   </div>
@@ -160,16 +159,10 @@
                   <div id="session-status-kv" class="wa-status-kv"></div>
 
                   <div class="wa-danger-foot">
-                    <div class="flex items-center gap-2.5 min-w-0 flex-wrap">
-                      <span id="remove-session-desc" class="wa-danger-title">Pengaturan tetap aman</span>
-                      <label class="inline-flex items-center gap-1.5 cursor-pointer select-none whitespace-nowrap">
-                        <input id="chk-remove-session-permanent" type="checkbox" class="rounded border-red-300" />
-                        <span class="wa-danger-check">Hapus permanen</span>
-                      </label>
-                    </div>
+                    <span id="remove-session-desc" class="wa-danger-title">Profil &amp; pengaturan tetap aman</span>
                     <button type="button" id="btn-remove-session" class="wa-danger-btn shrink-0">
                       <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
-                      <span id="btn-remove-session-label">Hapus sesi</span>
+                      <span id="btn-remove-session-label">Keluar WA</span>
                     </button>
                   </div>
                 </article>
@@ -181,7 +174,9 @@
                       <h2 class="um-title font-headline text-light-on-surface">Riwayat koneksi</h2>
                       <p class="gd-subtitle truncate">Log aktivitas koneksi profil ini.</p>
                     </div>
-                    <button type="button" id="btn-refresh-conn-history" class="gd-btn gd-btn-secondary um-btn-sm shrink-0" title="Muat ulang riwayat">Muat ulang</button>
+                    <button type="button" id="btn-refresh-conn-history" class="gd-icon-btn wa-refresh-btn shrink-0" title="Muat ulang riwayat" aria-label="Muat ulang riwayat">
+                      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>
+                    </button>
                   </div>
                   <div id="wa-connection-history-list" class="divide-y divide-light-outline-variant/60 flex-1 min-h-0 overflow-y-auto pr-1">
                     <div class="py-4 text-center text-[12px] opacity-60">Memuat riwayat koneksi WhatsApp...</div>
@@ -191,88 +186,112 @@
               </div>
             </div>
 
-            <!-- Sub-tab: WA Pribadi Pengelola -->
+            <!-- Sub-tab: Kanal Pengelola (WA Pribadi kiri + Bot Telegram kanan) -->
             <div class="subtab-pane pw-pane" data-pane="channels:personal" hidden>
-              <article class="um-card bg-light-surface-container-lowest border border-light-outline-variant rounded-xl flex flex-col gap-4">
-                <header class="um-header pb-3 border-b border-light-outline-variant/60">
-                  <div class="flex flex-col gap-0.5 min-w-0">
-                    <div class="flex items-center gap-2 flex-wrap">
-                      <h2 class="um-title font-headline text-light-on-surface">WA pribadi pengelola</h2>
-                      <span id="personal-wa-status-pill" class="pw-status-text">Belum diatur</span>
+              <div class="pw-dual-grid">
+                <!-- Kiri: WA Pribadi Pengelola -->
+                <article class="um-card pw-card flex flex-col gap-4">
+                  <header class="um-header pb-3 border-b border-light-outline-variant/60">
+                    <div class="flex flex-col gap-0.5 min-w-0">
+                      <div class="flex items-center gap-2 flex-wrap">
+                        <h2 class="um-title font-headline text-light-on-surface">WA pribadi pengelola</h2>
+                        <span id="personal-wa-status-pill" class="pw-status-pill">Belum diatur</span>
+                      </div>
+                      <p class="gd-subtitle">Gunakan nomor ini untuk mengirim perintah kontrol langsung ke bot WhatsApp.</p>
                     </div>
-                    <p class="gd-subtitle">Nomor ini dapat mengontrol bot langsung lewat chat WhatsApp.</p>
-                  </div>
-                  <button type="button" id="btn-personal-wa-add" hidden class="gd-btn gd-btn-primary um-btn-sm shrink-0">
-                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
-                    <span>Tambah nomor</span>
-                  </button>
-                </header>
-
-                <!-- Input Form (shown when adding or when no number saved) -->
-                <form id="form-personal-wa" hidden class="pw-form">
-                  <input type="hidden" id="personal-wa-action" value="add" />
-                  <input type="hidden" id="personal-wa-edit-target" value="" />
-                  <div class="flex-1 flex flex-col gap-1 min-w-0">
-                    <label id="personal-wa-form-label" for="personal-wa-input" class="gd-label">Nomor WA pengelola (628...)</label>
-                    <input id="personal-wa-input" type="text" placeholder="6281234567890" class="gd-input font-mono" />
-                  </div>
-                  <div class="flex items-center gap-2 shrink-0">
-                    <button type="submit" id="btn-personal-wa-submit" class="gd-btn gd-btn-primary">
-                      <span>Simpan nomor</span>
+                    <button type="button" id="btn-personal-wa-add" hidden class="gd-btn gd-btn-primary um-btn-sm shrink-0">
+                      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+                      <span>Tambah nomor</span>
                     </button>
-                    <button type="button" id="btn-personal-wa-cancel" hidden class="gd-btn gd-btn-secondary">Batal</button>
-                  </div>
-                </form>
+                  </header>
 
-                <!-- Owner Numbers List -->
-                <div id="personal-wa-saved-box" hidden class="flex flex-col gap-1.5">
-                  <span class="pw-section-label">Nomor terdaftar</span>
-                  <div id="personal-wa-list" class="pw-list"></div>
-                </div>
+                  <!-- Empty state hint (shown only when no number is registered) -->
+                  <div id="personal-wa-empty" hidden class="pw-empty-state">
+                    <span class="pw-empty-icon" aria-hidden="true">
+                      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.12.9.34 1.78.65 2.62a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.46-1.22a2 2 0 0 1 2.11-.45c.84.31 1.72.53 2.62.65A2 2 0 0 1 22 16.92Z"/></svg>
+                    </span>
+                    <div class="flex flex-col gap-0.5 min-w-0">
+                      <strong>Belum ada nomor pengelola</strong>
+                      <span>Tambahkan nomor WA pribadimu (diawali <code>628</code>) agar bot menerima perintah darimu.</span>
+                    </div>
+                  </div>
 
-                <!-- Quick Commands Reference -->
-                <div class="flex flex-col gap-2 pt-3 border-t border-light-outline-variant/60">
-                  <span class="pw-section-label">Perintah cepat via chat WA</span>
-                  <div class="pw-cmd-grid">
-                    <div class="pw-cmd-item"><code>.panel</code><span>Panel kontrol cepat</span></div>
-                    <div class="pw-cmd-item"><code>.admin</code><span>Menu admin sesi</span></div>
-                    <div class="pw-cmd-item"><code>.on / .off</code><span>Aktif/nonaktif grup</span></div>
-                    <div class="pw-cmd-item"><code>.setgrup</code><span>Atur moderasi grup</span></div>
-                    <div class="pw-cmd-item"><code>.mode</code><span>Ubah mode tag bot</span></div>
-                    <div class="pw-cmd-item"><code>.list</code><span>Daftar user &amp; grup</span></div>
-                  </div>
-                </div>
-              </article>
-            </div>
+                  <!-- Input Form (shown when adding or when no number saved) -->
+                  <form id="form-personal-wa" hidden class="pw-form">
+                    <input type="hidden" id="personal-wa-action" value="add" />
+                    <input type="hidden" id="personal-wa-edit-target" value="" />
+                    <div class="flex-1 flex flex-col gap-1 min-w-0">
+                      <label id="personal-wa-form-label" for="personal-wa-input" class="gd-label">Nomor WA pengelola (628...)</label>
+                      <input id="personal-wa-input" type="text" inputmode="numeric" placeholder="Contoh: 6281234567890" class="gd-input font-mono" />
+                    </div>
+                    <div class="flex items-center gap-2 shrink-0">
+                      <button type="submit" id="btn-personal-wa-submit" class="gd-btn gd-btn-primary">
+                        <span>Simpan nomor</span>
+                      </button>
+                      <button type="button" id="btn-personal-wa-cancel" hidden class="gd-btn gd-btn-secondary">Batal</button>
+                    </div>
+                  </form>
 
-            <!-- Sub-tab: Bot Telegram Pusat -->
-            <div class="subtab-pane" data-pane="channels:telegram" hidden>
-              <article class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-5 shadow-sm flex flex-col gap-4 max-w-2xl">
-                <div class="flex flex-col gap-0.5 pb-3 border-b border-light-outline-variant/60">
-                  <h2 class="font-headline text-headline-md text-light-on-surface">Integrasi Bot Telegram Pusat</h2>
-                  <p class="font-body text-body-md text-light-on-surface-variant">Tautkan akun website dengan Bot Telegram <a href="https://t.me/ID_Pibot" target="_blank" rel="noopener noreferrer" class="font-semibold text-light-primary hover:underline">@ID_Pibot</a> melalui Deep Link sekali pakai untuk kontrol instan &amp; notifikasi realtime.</p>
-                </div>
-                <div id="telegram-status-kv" class="grid grid-cols-1 sm:grid-cols-3 gap-2"></div>
-                <div class="flex flex-wrap items-center gap-2 pt-0.5">
-                  <button type="button" id="btn-tg-generate" class="inline-flex items-center justify-center gap-1.5 h-8 px-3 rounded-md bg-light-primary text-light-on-primary font-label text-label-sm hover:bg-light-primary-container">
-                    <span class="material-symbols-outlined text-[16px]" aria-hidden="true">send</span>
-                    <span>Hubungkan Telegram</span>
-                  </button>
-                  <button type="button" id="btn-tg-unlink" hidden class="inline-flex items-center justify-center gap-1.5 h-8 px-3 rounded-md bg-light-error text-light-on-error font-label text-label-sm hover:opacity-90">
-                    <span class="material-symbols-outlined text-[16px]" aria-hidden="true">link_off</span>
-                    <span>Putuskan Telegram</span>
-                  </button>
-                </div>
-                <div id="tg-link-box" hidden class="p-3.5 rounded-lg bg-light-inverse-surface text-light-inverse-on-surface flex flex-wrap items-center justify-between gap-3">
-                  <div class="flex flex-col gap-1 min-w-0">
-                    <span class="font-label text-label-sm text-light-inverse-on-surface">Deep Link Telegram (berlaku <span id="tg-countdown">600</span> detik):</span>
-                    <a id="tg-deep-link" href="#" target="_blank" rel="noopener" class="font-mono text-mono-md text-light-inverse-primary break-all hover:underline"></a>
+                  <!-- Owner Numbers List -->
+                  <div id="personal-wa-saved-box" hidden class="flex flex-col gap-2">
+                    <span class="pw-section-label">Nomor terdaftar</span>
+                    <div id="personal-wa-list" class="pw-list"></div>
                   </div>
-                  <div class="flex items-center gap-2 shrink-0">
-                    <a id="tg-open-btn" href="#" target="_blank" rel="noopener" class="inline-flex items-center justify-center h-8 px-3 rounded-md bg-light-mint-container text-light-on-mint-container font-label text-label-sm no-underline">Buka Telegram</a>
-                    <button type="button" id="btn-tg-copy" class="inline-flex items-center justify-center h-8 px-3 rounded-md bg-light-surface-container-lowest text-light-on-surface font-label text-label-sm">Salin</button>
+
+                  <!-- Collapsible Quick Commands Reference -->
+                  <details class="pw-cmd-disclosure">
+                    <summary class="pw-cmd-summary">
+                      <span>Perintah cepat via chat WA</span>
+                      <span class="pw-cmd-meta">6 perintah</span>
+                      <svg class="pw-cmd-chevron" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+                    </summary>
+                    <div class="pw-cmd-grid">
+                      <div class="pw-cmd-item"><code>.panel</code><span>Panel kontrol cepat</span></div>
+                      <div class="pw-cmd-item"><code>.admin</code><span>Menu admin sesi</span></div>
+                      <div class="pw-cmd-item"><code>.on / .off</code><span>Aktif/nonaktif grup</span></div>
+                      <div class="pw-cmd-item"><code>.setgrup</code><span>Atur moderasi grup</span></div>
+                      <div class="pw-cmd-item"><code>.mode</code><span>Ubah mode tag bot</span></div>
+                      <div class="pw-cmd-item"><code>.list</code><span>Daftar user &amp; grup</span></div>
+                    </div>
+                  </details>
+                </article>
+
+                <!-- Kanan: Bot Telegram -->
+                <article class="um-card pw-card flex flex-col gap-4">
+                  <header class="um-header pb-3 border-b border-light-outline-variant/60">
+                    <div class="flex flex-col gap-0.5 min-w-0">
+                      <div class="flex items-center gap-2 flex-wrap">
+                        <h2 class="um-title font-headline text-light-on-surface">Bot Telegram</h2>
+                        <span id="tg-status-pill" class="pw-status-pill">Belum terhubung</span>
+                      </div>
+                      <p class="gd-subtitle">Pantau dan kendalikan bot WhatsApp dari <a href="https://t.me/ID_Pibot" target="_blank" rel="noopener noreferrer" class="pw-inline-link">@ID_Pibot</a> lewat tautan sekali pakai.</p>
+                    </div>
+                    <div class="flex items-center gap-2 shrink-0 flex-wrap">
+                      <button type="button" id="btn-tg-generate" class="gd-btn gd-btn-primary um-btn-sm">
+                        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m21 3-7.2 18-4.1-7.7L2 9.2 21 3Zm0 0L9.7 13.3"/></svg>
+                        <span id="btn-tg-generate-label">Hubungkan Telegram</span>
+                      </button>
+                      <button type="button" id="btn-tg-unlink" hidden class="gd-btn pw-btn-danger um-btn-sm">
+                        <span>Putuskan</span>
+                      </button>
+                    </div>
+                  </header>
+
+                  <!-- Dynamic Status / Connected Account Card or Empty State -->
+                  <div id="telegram-status-kv" class="pw-tg-body"></div>
+
+                  <!-- One-time Deep Link Box -->
+                  <div id="tg-link-box" hidden class="pw-tg-linkbox">
+                    <div class="flex flex-col gap-1 min-w-0">
+                      <span class="pw-tg-link-label">Tautan sekali pakai · berlaku <strong id="tg-countdown">600</strong> detik</span>
+                      <a id="tg-deep-link" href="#" target="_blank" rel="noopener" class="pw-tg-link-url"></a>
+                    </div>
+                    <div class="flex items-center gap-2 shrink-0">
+                      <a id="tg-open-btn" href="#" target="_blank" rel="noopener" class="gd-btn pw-tg-open-btn um-btn-sm no-underline">Buka Telegram</a>
+                      <button type="button" id="btn-tg-copy" class="gd-btn pw-tg-copy-btn um-btn-sm">Salin</button>
+                    </div>
                   </div>
-                </div>
-              </article>
+                </article>
+              </div>
             </div>
           </section>

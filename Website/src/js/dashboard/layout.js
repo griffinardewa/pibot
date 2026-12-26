@@ -18,7 +18,24 @@
     }
   } catch (_) {}
 
-  themeBtn?.addEventListener("click", () => applyTheme(!root.classList.contains("dark")));
+  let themeSwitchSeq = 0;
+  themeBtn?.addEventListener("click", () => {
+    const seq = ++themeSwitchSeq;
+    const nextDark = !root.classList.contains("dark");
+    const reduceMotion = window.matchMedia?.("(prefers-reduced-motion: reduce)")?.matches;
+    root.classList.add("theme-switching");
+    const clear = () => {
+      if (seq === themeSwitchSeq) root.classList.remove("theme-switching");
+    };
+    if (typeof document.startViewTransition === "function" && !reduceMotion) {
+      const vt = document.startViewTransition(() => applyTheme(nextDark));
+      vt.finished.finally(clear);
+    } else {
+      applyTheme(nextDark);
+      void root.offsetHeight;
+      requestAnimationFrame(clear);
+    }
+  });
   sidebarBtn?.addEventListener("click", () => {
     if (!layout) return;
     const collapsed = layout.classList.toggle("sidebar-collapsed");
@@ -30,14 +47,17 @@
   const mobileNavBackdrop = document.getElementById("pb-mobile-nav-backdrop");
   const mobileNavOpenBtn = document.getElementById("btn-mobile-nav-open");
   const mobileNavCloseBtn = document.getElementById("btn-mobile-nav-close");
+  const bottomNavMoreBtn = document.getElementById("btn-bottom-nav-more");
   function setMobileNavOpen(open) {
     if (!mobileSidebar) return;
     mobileSidebar.classList.toggle("is-mobile-open", open);
     if (mobileNavBackdrop) mobileNavBackdrop.hidden = !open;
     mobileNavOpenBtn?.setAttribute("aria-expanded", String(open));
+    bottomNavMoreBtn?.setAttribute("aria-expanded", String(open));
     document.body.classList.toggle("overflow-hidden", open);
   }
   mobileNavOpenBtn?.addEventListener("click", () => setMobileNavOpen(true));
+  bottomNavMoreBtn?.addEventListener("click", () => setMobileNavOpen(true));
   mobileNavCloseBtn?.addEventListener("click", () => setMobileNavOpen(false));
   mobileNavBackdrop?.addEventListener("click", () => setMobileNavOpen(false));
   mobileSidebar?.querySelectorAll(".nav-item, [data-logout]").forEach((el) => {
@@ -60,16 +80,6 @@
     }
   }, { passive: true });
 
-  /* Guide Slide-Over Drawer */
-  const guideDrawer = document.getElementById("guide-drawer");
-  const guideBackdrop = document.getElementById("guide-drawer-backdrop");
-  const openGuide = () => { guideDrawer?.classList.add("open"); guideBackdrop?.classList.add("open"); };
-  const closeGuide = () => { guideDrawer?.classList.remove("open"); guideBackdrop?.classList.remove("open"); };
-  document.getElementById("btn-open-guide-drawer")?.addEventListener("click", openGuide);
-  document.getElementById("btn-close-guide-drawer")?.addEventListener("click", closeGuide);
-  guideBackdrop?.addEventListener("click", closeGuide);
-  document.querySelectorAll("[data-close-guide]").forEach((b) => b.addEventListener("click", closeGuide));
-
   /* Sidebar Bot Switcher Sync */
   const sideSwitcherBtn = document.getElementById("pb-side-switcher-btn");
   const wsPickerTrigger = document.getElementById("ws-picker-trigger");
@@ -80,13 +90,40 @@
   function syncSideSwitcher() {
     const labelEl = document.getElementById("ws-picker-label");
     const statusEl = document.getElementById("session-status-badge");
+    const sel = document.getElementById("active-session-select");
     const nameOut = document.getElementById("pb-side-switcher-name");
     const avatarOut = document.getElementById("pb-side-switcher-avatar");
     const metaOut = document.getElementById("pb-side-switcher-meta");
+    const name = (labelEl?.textContent || "Bot").trim();
+    const initial = (name[0] || "P").toUpperCase();
     if (labelEl && nameOut) {
-      const name = (labelEl.textContent || "Bot").trim();
       nameOut.textContent = name;
-      if (avatarOut) avatarOut.textContent = (name[0] || "P").toUpperCase();
+    }
+    if (avatarOut) {
+      const selectedOpt = sel?.options?.[sel.selectedIndex];
+      const avatarUrl = (selectedOpt?.value ? selectedOpt.dataset.avatarUrl || "" : "").trim();
+      if (avatarUrl) {
+        if (avatarOut.dataset.avatarUrl !== avatarUrl || !avatarOut.querySelector("img")) {
+          avatarOut.dataset.avatarUrl = avatarUrl;
+          avatarOut.classList.add("has-photo");
+          avatarOut.textContent = "";
+          const img = document.createElement("img");
+          img.src = avatarUrl;
+          img.alt = "";
+          img.className = "pb-bot-avatar-img";
+          img.decoding = "async";
+          img.addEventListener("error", () => {
+            avatarOut.classList.remove("has-photo");
+            delete avatarOut.dataset.avatarUrl;
+            avatarOut.textContent = initial;
+          }, { once: true });
+          avatarOut.appendChild(img);
+        }
+      } else {
+        avatarOut.classList.remove("has-photo");
+        delete avatarOut.dataset.avatarUrl;
+        avatarOut.textContent = initial;
+      }
     }
     if (statusEl && metaOut) {
       const st = (statusEl.textContent || "Offline").trim();
@@ -96,8 +133,13 @@
   }
   const wsLabelNode = document.getElementById("ws-picker-label");
   const statusNode = document.getElementById("session-status-badge");
+  const sessionSelectNode = document.getElementById("active-session-select");
   if (wsLabelNode) new MutationObserver(syncSideSwitcher).observe(wsLabelNode, { childList: true, characterData: true, subtree: true });
   if (statusNode) new MutationObserver(syncSideSwitcher).observe(statusNode, { childList: true, characterData: true, subtree: true });
+  if (sessionSelectNode) {
+    new MutationObserver(syncSideSwitcher).observe(sessionSelectNode, { childList: true, subtree: true, attributes: true, attributeFilter: ["data-avatar-url", "selected"] });
+    sessionSelectNode.addEventListener("change", syncSideSwitcher);
+  }
   syncSideSwitcher();
 
   /* Interactive Visual Card-Radio Groups (delegated for lazy-loaded pages) */

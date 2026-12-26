@@ -38,7 +38,7 @@ function formatBotStatus(status, linked = true) {
     return { label: "Dijeda", pill: "Dijeda", badgeClass: "badge-amber", isOnline: false };
   }
   if (!linked || s === "pending") {
-    return { label: "Belum Tertaut", pill: "Offline", badgeClass: "badge-muted", isOnline: false };
+    return { label: "Offline", pill: "Offline", badgeClass: "badge-muted", isOnline: false };
   }
   if (s === "expired" || s === "logged_out" || s === "removed" || s === "disconnected") {
     return { label: "Terputus", pill: "Offline", badgeClass: "badge-red", isOnline: false };
@@ -129,6 +129,27 @@ function applySessionControlVisualState(mode = "active") {
       if (icon) icon.classList.toggle("animate-spin", mode === "restarting");
     }
   });
+
+  const quickCtrl = $("#quick-control");
+  const waCtrlCard = $("#wa-status-ctrl-card");
+  const quickLabel = $("#quick-control-label");
+  if (quickCtrl || waCtrlCard) {
+    const sess = getActiveSessionObj();
+    const isLinked = Boolean(state.activeSessionId && isBotWaLinked(sess));
+    const displayMode = !isLinked ? "offline" : mode;
+    if (quickCtrl) quickCtrl.dataset.mode = displayMode;
+    if (waCtrlCard) waCtrlCard.dataset.mode = displayMode;
+    if (quickLabel) {
+      quickLabel.textContent =
+        displayMode === "offline"
+          ? "Offline"
+          : displayMode === "paused"
+            ? "Dijeda"
+            : displayMode === "restarting"
+              ? "Memuat ulang…"
+              : "Bot aktif";
+    }
+  }
 }
 
 function syncSessionControlButtons() {
@@ -195,7 +216,8 @@ function updateHeaderSessionState() {
           const sub = phone ? ` · ${phone}` : "";
           const status = String(s.status || "offline").toLowerCase();
           const plan = String(s.planCode || "free").toLowerCase();
-          return `<option value="${esc(s.sessionId)}" data-label="${esc(title)}" data-phone="${esc(phone)}" data-status="${esc(status)}" data-plan="${esc(plan)}" ${s.sessionId === state.activeSessionId ? "selected" : ""}>${esc(title + sub)}</option>`;
+          const avatarUrl = isBotWaLinked(s) ? String(s.avatarUrl || "").trim() : "";
+          return `<option value="${esc(s.sessionId)}" data-label="${esc(title)}" data-phone="${esc(phone)}" data-status="${esc(status)}" data-plan="${esc(plan)}" data-avatar-url="${esc(avatarUrl)}" ${s.sessionId === state.activeSessionId ? "selected" : ""}>${esc(title + sub)}</option>`;
         })
         .join(""));
     }
@@ -212,6 +234,9 @@ function updateHeaderSessionState() {
 
   const activeMode = sess?.botMode === "business" ? "business" : "community";
   document.documentElement.dataset.botMode = hasBots ? activeMode : "community";
+  if ($("#pb-side-mode-pill")) {
+    $("#pb-side-mode-pill").textContent = activeMode === "business" ? "Bisnis" : "Komunitas";
+  }
   document.querySelectorAll("[data-label-business][data-label-community]").forEach((el) => {
     el.textContent = activeMode === "business" ? el.dataset.labelBusiness : el.dataset.labelCommunity;
   });

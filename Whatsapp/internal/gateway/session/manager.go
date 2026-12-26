@@ -253,6 +253,26 @@ func (m *Manager) current(botID string) *managedSession {
 	return m.sessions[botID]
 }
 
+// deviceInUseLocked guards against two bots in the same process claiming the same WA number.
+func (m *Manager) deviceInUseLocked(bareJID, excludeBotID string) bool {
+	if bareJID == "" {
+		return false
+	}
+	for id, other := range m.sessions {
+		if id == excludeBotID || other == nil {
+			continue
+		}
+		raw := other.deviceID()
+		if raw == "" {
+			continue
+		}
+		if tenant.NormalizeWAJID(raw) == bareJID {
+			return true
+		}
+	}
+	return false
+}
+
 func (m *Manager) ActiveCount() int {
 	m.mu.RLock()
 	defer m.mu.RUnlock()
@@ -520,6 +540,12 @@ func (m *Manager) startLocked(ctx context.Context, tenantID, botID string, pair,
 		m.mu.Unlock()
 		return nil, m.reject()
 	}
+	if dev.ID != nil {
+		if m.deviceInUseLocked(dev.ID.ToNonAD().String(), botID) {
+			m.mu.Unlock()
+			return nil, ErrSessionBusy
+		}
+	}
 	m.sessions[botID] = ms
 	installed = true
 	m.wg.Add(1)
@@ -561,6 +587,14 @@ func (m *Manager) connected(ms *managedSession, b tenant.Bot, jid types.JID) {
 	defer cancel()
 	bare := jid.ToNonAD().String()
 	if jid.IsEmpty() || (ms.deviceID() != "" && ms.deviceID() != jid.String()) {
+		m.stopBot(ctx, ms.botID)
+		return
+	}
+	m.mu.RLock()
+	collision := m.deviceInUseLocked(bare, ms.botID)
+	m.mu.RUnlock()
+	if collision {
+		log.Printf("session %s: blocked duplicate WA device %s already active on another bot", b.ID, bare)
 		m.stopBot(ctx, ms.botID)
 		return
 	}

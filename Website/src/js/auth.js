@@ -71,21 +71,6 @@ document.querySelectorAll(".auth-password-toggle").forEach((button) => {
   });
 });
 
-const registerPassword = document.querySelector("#register-password");
-const registerConfirmField = document.querySelector("#register-confirm-field");
-const registerPasswordConfirmation = document.querySelector("#register-password-confirm");
-if (registerPassword && registerConfirmField && registerPasswordConfirmation) {
-  const syncPasswordConfirmation = () => {
-    const showConfirmation = registerPassword.value.length > 0;
-    registerConfirmField.hidden = !showConfirmation;
-    registerPasswordConfirmation.required = showConfirmation;
-    if (!showConfirmation) registerPasswordConfirmation.value = "";
-  };
-
-  registerPassword.addEventListener("input", syncPasswordConfirmation);
-  syncPasswordConfirmation();
-}
-
 document.querySelectorAll("[data-auth-form]").forEach((form) => {
   form.addEventListener("submit", async (event) => {
     event.preventDefault();
@@ -96,16 +81,10 @@ document.querySelectorAll("[data-auth-form]").forEach((form) => {
     const originalLabel = submitBtn?.textContent || "";
 
     if (form.dataset.formKind === "register") {
-      const name = form.querySelector('[name="name"]')?.value.trim();
-      const email = form.querySelector('[name="email"]')?.value.trim();
+      const email = form.querySelector('[name="email"]')?.value.trim() || "";
+      const explicitName = form.querySelector('[name="name"]')?.value.trim() || "";
+      const name = explicitName || email.split("@")[0] || "Pengguna Pibot";
       const password = form.querySelector('[name="password"]')?.value;
-      const confirmation = form.querySelector('[name="password-confirm"]')?.value;
-
-      if (password !== confirmation) {
-        setFeedback(feedback, "Kata sandi yang kamu masukkan belum sama.", true);
-        form.querySelector('[name="password-confirm"]')?.focus();
-        return;
-      }
 
       try {
         if (submitBtn) {

@@ -4,6 +4,7 @@ import (
 	"context"
 	"encoding/json"
 	"errors"
+	"log"
 	"net/http"
 	"pibot/shared/core/tenant"
 	"strconv"
@@ -32,6 +33,7 @@ func (h *apiHandler) handleGroupMembers(w http.ResponseWriter, r *http.Request) 
 	}
 	items, err := store.ListGroupMembers(r.Context(), b.TenantID, b.ID, groupID, r.URL.Query().Get("q"), days, limit, offset)
 	if err != nil {
+		log.Printf("group members error bot=%s group=%s err=%v", b.ID, groupID, err)
 		writeError(w, http.StatusInternalServerError, "members_error", "Gagal memuat direktori.")
 		return
 	}

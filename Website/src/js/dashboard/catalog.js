@@ -1,4 +1,4 @@
-import { apiFetch } from "./api.js";
+import { apiFetch, captureProfileView } from "./api.js";
 import { state } from "./state.js";
 import { $, esc, showToast } from "./ui.js";
 import { renderDashboardHtml } from "./render.js";
@@ -69,7 +69,7 @@ function renderProducts() {
     const isEmptyAll = !productsCache.length;
     renderDashboardHtml(
       tbody,
-      `<tr><td colspan="6"><div class="biz-empty-box"><strong>${isEmptyAll ? "Belum ada produk di katalog" : "Tidak ada produk di filter ini"}</strong><p>${isEmptyAll ? "Tambahkan produk pertama agar pelanggan bisa melihat katalog dan memesan langsung lewat WhatsApp." : "Coba pilih filter lain atau ubah kata kunci pencarian."}</p>${isEmptyAll ? '<button type="button" id="btn-biz-prod-empty-add" class="gd-btn gd-btn-primary um-btn-sm">+ Tambah Produk Pertama</button>' : ""}</div></td></tr>`
+      `<tr><td colspan="6"><div class="biz-empty-box"><strong>${isEmptyAll ? "Belum ada produk di katalog" : "Tidak ada produk di filter ini"}</strong><p>${isEmptyAll ? "Klik tombol + Tambah Produk di kanan atas untuk mulai mengisi katalog." : "Coba pilih filter lain atau ubah kata kunci pencarian."}</p></div></td></tr>`
     );
     return;
   }
@@ -186,15 +186,21 @@ function bindEvents() {
     }
     const delBtn = e.target.closest?.("[data-prod-del]");
     if (delBtn && state.activeSessionId) {
-      const { data } = await apiFetch(
-        `/api/bots/${encodeURIComponent(state.activeSessionId)}/products/${Number(delBtn.dataset.prodDel)}`,
-        { method: "DELETE" }
-      );
-      if (data.ok) {
-        showToast("Produk dihapus.");
-        loadCatalogSection();
-      } else {
-        showToast(data.error || "Gagal menghapus produk.", true);
+      if (!window.confirm("Hapus produk ini dari katalog?")) return;
+      delBtn.disabled = true;
+      try {
+        const { data } = await apiFetch(
+          `/api/bots/${encodeURIComponent(state.activeSessionId)}/products/${Number(delBtn.dataset.prodDel)}`,
+          { method: "DELETE" }
+        );
+        if (data.ok) {
+          showToast("Produk dihapus.");
+          loadCatalogSection();
+        } else {
+          showToast(data.error || "Gagal menghapus produk.", true);
+        }
+      } finally {
+        delBtn.disabled = false;
       }
     }
   });
@@ -217,11 +223,13 @@ function bindEvents() {
 export async function loadCatalogSection() {
   bindEvents();
   if (!state.activeSessionId) return;
+  const isCurrent = captureProfileView();
   const q = encodeURIComponent($("#biz-prod-search")?.value.trim() || "");
   const [prodRes, ordRes] = await Promise.all([
     apiFetch(`/api/bots/${encodeURIComponent(state.activeSessionId)}/products?q=${q}`),
     apiFetch(`/api/bots/${encodeURIComponent(state.activeSessionId)}/orders?status=all`).catch(() => null),
   ]);
+  if (!isCurrent()) return;
   if (prodRes?.data?.ok) {
     productsCache = prodRes.data.products || [];
     renderProducts();

@@ -1,4 +1,4 @@
-import { botAction, captureProfileView } from "./api.js";
+import { apiFetch, botAction, captureProfileView } from "./api.js";
 import { $, $$, esc, on } from "./ui.js";
 import { state } from "./state.js";
 import { loadWhatsAppStatus } from "./whatsapp.js";
@@ -69,10 +69,82 @@ function bindHomeChartToggle() {
   });
 }
 
+function renderBusinessHomeOrders(orders = []) {
+  const tbody = $("#biz-home-orders-tbody");
+  if (!tbody) return;
+  if (!orders.length) {
+    renderDashboardHtml(tbody, `<tr><td colspan="3" class="um-empty">Belum ada pesanan masuk.</td></tr>`);
+    return;
+  }
+  const statusMap = {
+    new: ["Baru", "badge-muted"],
+    awaiting_payment: ["Menunggu Bayar", "badge-muted"],
+    paid: ["Perlu Dikirim", "badge-green"],
+    shipped: ["Dikirim", "badge-green"],
+    completed: ["Selesai", "badge-green"],
+    cancelled: ["Batal", "badge-red"],
+  };
+  renderDashboardHtml(
+    tbody,
+    orders
+      .slice(0, 5)
+      .map((o) => {
+        const [label, cls] = statusMap[o.status] || [o.status, "badge-muted"];
+        const name = o.customer_name || o.customer_phone || o.invoice_no || "-";
+        return `<tr class="um-row">
+          <td class="um-name">${esc(name)}</td>
+          <td class="tabular-nums whitespace-nowrap">Rp ${Number(o.total || 0).toLocaleString("id-ID")}</td>
+          <td class="text-right"><span class="badge ${cls}">${esc(label)}</span></td>
+        </tr>`;
+      })
+      .join("")
+  );
+}
+
+async function loadBusinessHomeSummary(isCurrentProfile) {
+  const sess = getActiveSessionObj();
+  const linked = isBotWaLinked(sess);
+  if ($("#biz-home-wa")) $("#biz-home-wa").textContent = linked ? "Terhubung" : "Offline";
+  if ($("#biz-home-wa-sub")) $("#biz-home-wa-sub").textContent = linked ? (getSessionPhone(sess) || "Aktif") : "Belum tertaut";
+
+  if (!state.activeSessionId) return;
+  const [ordRes, inboxRes] = await Promise.all([
+    apiFetch(`/api/bots/${encodeURIComponent(state.activeSessionId)}/orders?status=all`).catch(() => null),
+    apiFetch(`/api/bots/${encodeURIComponent(state.activeSessionId)}/inbox?filter=handoff`).catch(() => null),
+  ]);
+  if (!isCurrentProfile()) return;
+
+  if (ordRes?.data?.ok) {
+    const orders = ordRes.data.orders || [];
+    const rev = orders
+      .filter((o) => o.status === "paid" || o.status === "shipped" || o.status === "completed")
+      .reduce((sum, o) => sum + Number(o.total || 0), 0);
+    const pending = orders.filter((o) => o.status === "new" || o.status === "awaiting_payment" || o.status === "paid").length;
+    if ($("#biz-home-rev")) $("#biz-home-rev").textContent = `Rp ${rev.toLocaleString("id-ID")}`;
+    if ($("#biz-home-orders")) $("#biz-home-orders").textContent = String(pending);
+    if ($("#biz-home-orders-sub")) {
+      $("#biz-home-orders-sub").textContent = pending > 0 ? "Menunggu bayar / kirim" : "Semua beres";
+    }
+    renderBusinessHomeOrders(orders);
+  }
+  if (inboxRes?.data?.ok) {
+    const count = (inboxRes.data.threads || []).length;
+    if ($("#biz-home-handoff")) $("#biz-home-handoff").textContent = String(count);
+  }
+}
+
 /* ==================== SECTION 1: BERANDA ==================== */
 async function loadHomeOverview() {
   bindHomeChartToggle();
   const isCurrentProfile = captureProfileView();
+  if (document.documentElement.dataset.botMode === "business") {
+    const stepGroupBtn = $("#step-group-btn");
+    if (stepGroupBtn) stepGroupBtn.dataset.goto = "catalog";
+    loadBusinessHomeSummary(isCurrentProfile).catch(() => {});
+  } else {
+    const stepGroupBtn = $("#step-group-btn");
+    if (stepGroupBtn) stepGroupBtn.dataset.goto = "community:groups";
+  }
   if ($("#home-tg-status")) {
     const linked = Boolean(state.user?.telegramId);
     $("#home-tg-status").textContent = linked ? "Terhubung" : "Belum tertaut";
@@ -138,13 +210,12 @@ async function loadHomeOverview() {
           (g) => `
         <tr class="um-row">
           <td class="um-name" title="${esc(g.jid)}">${esc(g.subject || g.jid)}</td>
-          <td class="um-tier">${esc(g.mode || "aktif")}</td>
           <td class="text-right"><span class="um-status ${g.active ? "is-active" : "home-standby"}">${g.active ? "Aktif" : "Standby"}</span></td>
         </tr>`
         )
         .join(""));
     } else {
-      renderDashboardHtml(tbody, `<tr><td colspan="3" class="um-empty">Belum ada grup terdeteksi.</td></tr>`);
+      renderDashboardHtml(tbody, `<tr><td colspan="2" class="um-empty">Belum ada grup terdeteksi.</td></tr>`);
     }
   }
 }
@@ -193,11 +264,12 @@ function loadBotsOverview() {
       const modeLabel = isBusiness ? "Bot Bisnis" : "Bot Komunitas";
       const modeIcon = isBusiness ? "storefront" : "groups";
       const modeClass = isBusiness ? "is-business" : "is-community";
+      const avatarUrl = linkedWa ? String(s.avatarUrl || "").trim() : "";
       const quotaLabel = isBusiness ? "Grup bisnis terpakai" : "Grup komunitas terpakai";
       const statusLabel = linkedWa ? "Terhubung" : "Offline";
 
       return `
-      <article class="bot-card ${modeClass} ${isSelected ? "is-selected" : ""}" data-bot-mode="${isBusiness ? "business" : "community"}">
+      <article class="bot-card ${modeClass} ${isSelected ? "is-selected" : ""}" data-bot-mode="${isBusiness ? "business" : "community"}" data-bot-online="${linkedWa ? "1" : "0"}" data-bot-plan="${planKey}" data-bot-active-groups="${activeG}" data-bot-max-groups="${maxG}">
         <div class="bot-card-band">
           <span class="bot-card-mode-pill">
             <span class="material-symbols-outlined bot-card-mode-ico" aria-hidden="true">${modeIcon}</span>
@@ -212,8 +284,8 @@ function loadBotsOverview() {
         <div class="bot-card-body">
           <div class="bot-card-top">
             <div class="bot-card-identity">
-              <div class="bot-card-avatar ${modeClass}" aria-hidden="true">
-                <span class="material-symbols-outlined">${modeIcon}</span>
+              <div class="bot-card-avatar ${modeClass}${avatarUrl ? " has-photo" : ""}" aria-hidden="true">
+                ${avatarUrl ? `<img src="${esc(avatarUrl)}" alt="" class="pb-bot-avatar-img" decoding="async" data-fallback-icon="${modeIcon}" />` : `<span class="material-symbols-outlined">${modeIcon}</span>`}
               </div>
               <div class="bot-card-id">
                 <strong class="bot-card-name" title="${esc(title)}">${esc(title)}</strong>
@@ -253,7 +325,7 @@ function loadBotsOverview() {
               <span class="bot-card-plan">${planKey.toUpperCase()}</span>
               <span class="bot-card-type-text">${isBusiness ? "WA · Bisnis" : "WA · Komunitas"}</span>
             </div>
-            <button type="button" data-select-bot="${esc(s.sessionId)}" class="gd-btn ${isSelected ? "gd-btn-secondary" : "gd-btn-primary"} um-btn-sm">
+            <button type="button" data-select-bot="${esc(s.sessionId)}" class="gd-btn ${linkedWa ? "gd-btn-primary" : "gd-btn-secondary"} um-btn-sm">
               ${isSelected ? "Buka" : "Pilih"}
             </button>
           </div>
@@ -278,6 +350,45 @@ function loadBotsOverview() {
     $("#bots-acc-tg").textContent = linkedTg ? "Terhubung" : "Belum tertaut";
     $("#bots-acc-tg").className = linkedTg ? "text-[.84rem] font-semibold text-light-primary" : "text-[.84rem] font-semibold opacity-65";
   }
+  if ($("#bots-kpi-tg")) {
+    const linkedTg = Boolean(state.user?.telegramId);
+    $("#bots-kpi-tg").textContent = linkedTg ? "Terhubung" : "Belum tertaut";
+    $("#bots-kpi-tg").classList.toggle("is-accent", linkedTg);
+    $("#bots-kpi-tg").classList.toggle("opacity-65", !linkedTg);
+  }
+}
+
+// Close bot card 3-dot popovers on outside click, Escape, menu action click, or opening another menu
+if (!window.__pibotBotMenuBound) {
+  window.__pibotBotMenuBound = true;
+  document.addEventListener("click", (event) => {
+    const clickedMenu = event.target.closest?.(".bot-card-menu");
+    const clickedAction = event.target.closest?.(".bot-card-menu .gd-menu-popover button");
+    document.querySelectorAll(".bot-card-menu[open]").forEach((menu) => {
+      if (menu !== clickedMenu || clickedAction) {
+        menu.removeAttribute("open");
+      }
+    });
+  });
+  document.addEventListener("keydown", (event) => {
+    if (event.key !== "Escape") return;
+    document.querySelectorAll(".bot-card-menu[open]").forEach((menu) => {
+      menu.removeAttribute("open");
+    });
+  });
+  document.addEventListener("error", (event) => {
+    const img = event.target;
+    if (!(img instanceof HTMLImageElement)) return;
+    const fallbackIcon = img.dataset.fallbackIcon;
+    if (!fallbackIcon) return;
+    const box = img.closest(".bot-card-avatar");
+    if (!box) return;
+    box.classList.remove("has-photo");
+    const span = document.createElement("span");
+    span.className = "material-symbols-outlined";
+    span.textContent = fallbackIcon;
+    box.replaceChildren(span);
+  }, true);
 }
 
 export { loadBotsOverview, loadHomeOverview };

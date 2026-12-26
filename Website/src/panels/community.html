@@ -135,7 +135,14 @@
                     </div>
                     <p id="gd-action-status" role="status" class="text-[12px]"></p>
                     <div id="gd-action-result" class="pw-list"></div>
-                    <div class="gd-ops-members">
+                  </div>
+
+                  <details class="gd-ops-accordion">
+                    <summary class="gd-ops-summary">
+                      <span>Anggota &amp; mute</span>
+                      <svg class="gd-ops-chev" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+                    </summary>
+                    <div class="gd-ops-accordion-body">
                       <label class="um-field"><span>Cari anggota</span><input id="gd-member-search" type="search" class="um-input gd-ops-compact" placeholder="JID atau nama" /></label>
                       <div id="gd-member-list" class="pw-list gd-ops-list"></div>
                       <div class="gd-ops-mute">
@@ -144,29 +151,46 @@
                         <button id="gd-member-mute-save" type="button" class="gd-btn gd-btn-secondary um-btn-sm">Terapkan mute</button>
                       </div>
                     </div>
-                  </div>
+                  </details>
 
-                  <div class="gd-adv-body gd-ops-card">
-                    <h3 class="font-semibold">Jadwal buka dan tutup</h3>
-                    <form id="gd-action-schedule" class="gd-ops-schedule">
-                      <label class="um-field"><span>Operasi</span><select id="gd-schedule-action" class="um-input gd-ops-compact" data-native-select="1"><option value="open">Buka</option><option value="close">Tutup</option></select></label>
-                      <label class="um-field"><span>Waktu</span><input id="gd-schedule-time" type="text" required placeholder="07:00 / 10m" class="um-input gd-ops-compact" /></label>
-                      <label class="um-field"><span>Zona</span><select id="gd-schedule-timezone" class="um-input gd-ops-compact" data-native-select="1"><option value="Asia/Jakarta">WIB</option><option value="Asia/Makassar">WITA</option><option value="Asia/Jayapura">WIT</option></select></label>
-                      <label class="um-field"><span>Ulang</span><select id="gd-schedule-frequency" class="um-input gd-ops-compact" data-native-select="1"><option value="once">Sekali</option><option value="daily">Harian</option><option value="weekly">Mingguan</option></select></label>
-                      <button type="submit" class="gd-btn gd-btn-primary um-btn-sm gd-ops-sched-btn">Simpan</button>
-                    </form>
-                    <div id="gd-schedule-list" class="pw-list"></div>
-                  </div>
+                  <details class="gd-ops-accordion">
+                    <summary class="gd-ops-summary">
+                      <span>Jadwal buka &amp; tutup</span>
+                      <svg class="gd-ops-chev" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+                    </summary>
+                    <div class="gd-ops-accordion-body">
+                      <form id="gd-action-schedule" class="gd-ops-schedule">
+                        <label class="um-field"><span>Operasi</span><select id="gd-schedule-action" class="um-input gd-ops-compact" data-native-select="1"><option value="open">Buka</option><option value="close">Tutup</option></select></label>
+                        <label class="um-field"><span>Waktu</span><input id="gd-schedule-time" type="text" required placeholder="07:00 / 10m" class="um-input gd-ops-compact" /></label>
+                        <label class="um-field"><span>Zona</span><select id="gd-schedule-timezone" class="um-input gd-ops-compact" data-native-select="1"><option value="Asia/Jakarta">WIB</option><option value="Asia/Makassar">WITA</option><option value="Asia/Jayapura">WIT</option></select></label>
+                        <label class="um-field"><span>Ulang</span><select id="gd-schedule-frequency" class="um-input gd-ops-compact" data-native-select="1"><option value="once">Sekali</option><option value="daily">Harian</option><option value="weekly">Mingguan</option></select></label>
+                        <button type="submit" class="gd-btn gd-btn-primary um-btn-sm gd-ops-sched-btn">Simpan</button>
+                      </form>
+                      <div id="gd-schedule-list" class="pw-list"></div>
+                    </div>
+                  </details>
 
                   <div class="gd-ops-bottom">
-                    <div class="gd-adv-body gd-ops-card">
-                      <div class="flex justify-between items-center gap-2"><h3 class="font-semibold">Laporan anggota</h3><button id="gd-report-refresh" type="button" class="gd-btn gd-btn-secondary um-btn-sm">Muat ulang</button></div>
-                      <div id="gd-reports-list" class="pw-list gd-ops-list"></div>
-                    </div>
-                    <div class="gd-adv-body gd-ops-card">
-                      <div class="flex items-center justify-between gap-2"><h3 class="font-semibold">Riwayat operasi</h3><button id="gd-operation-refresh" type="button" class="gd-btn gd-btn-secondary um-btn-sm">Muat ulang</button></div>
-                      <div id="gd-operations-list" class="pw-list gd-ops-list"></div>
-                    </div>
+                    <details class="gd-ops-accordion">
+                      <summary class="gd-ops-summary">
+                        <span>Laporan anggota</span>
+                        <svg class="gd-ops-chev" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+                      </summary>
+                      <div class="gd-ops-accordion-body">
+                        <div class="flex justify-end"><button id="gd-report-refresh" type="button" class="gd-btn gd-btn-secondary um-btn-sm">Muat ulang</button></div>
+                        <div id="gd-reports-list" class="pw-list gd-ops-list"></div>
+                      </div>
+                    </details>
+                    <details class="gd-ops-accordion">
+                      <summary class="gd-ops-summary">
+                        <span>Riwayat operasi</span>
+                        <svg class="gd-ops-chev" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+                      </summary>
+                      <div class="gd-ops-accordion-body">
+                        <div class="flex justify-end"><button id="gd-operation-refresh" type="button" class="gd-btn gd-btn-secondary um-btn-sm">Muat ulang</button></div>
+                        <div id="gd-operations-list" class="pw-list gd-ops-list"></div>
+                      </div>
+                    </details>
                   </div>
                 </div>
                 <div data-gd-panel="settings" class="flex flex-col gap-4">

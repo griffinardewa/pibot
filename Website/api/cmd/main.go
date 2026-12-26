@@ -37,6 +37,7 @@ func main() {
 		WAInternalURL:       cfg.WAInternalURL,
 		WAInternalToken:     cfg.WAInternalToken,
 		TelegramHealthURL:   cfg.TelegramHealthURL,
+		WebStaticDir:        cfg.WebStaticDir,
 		StartedAt:           startedAt,
 	}
 
@@ -45,8 +46,8 @@ func main() {
 		if err != nil {
 			log.Fatalf("parse postgres pool config: %v", err)
 		}
-		poolCfg.MinConns = 2
-		poolCfg.MaxConns = 12
+		poolCfg.MinConns = 1
+		poolCfg.MaxConns = 8
 		pool, err := pgxpool.NewWithConfig(ctx, poolCfg)
 		if err != nil {
 			log.Fatalf("connect postgres pool: %v", err)

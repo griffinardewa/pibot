@@ -34,10 +34,12 @@ var (
 
 func getPDFiumPool() (pdfium.Pool, error) {
 	pdfiumPoolOnce.Do(func() {
+		// shortcut: MaxIdle 0 releases the WASM instance after every render to avoid permanent idle RAM;
+		// upgrade path for high PDF traffic is native pdftoppm/Poppler subprocess.
 		pdfiumPoolInst, pdfiumPoolErr = webassembly.Init(webassembly.Config{
 			MinIdle:  0,
-			MaxIdle:  1,
-			MaxTotal: 2,
+			MaxIdle:  0,
+			MaxTotal: 1,
 		})
 	})
 	return pdfiumPoolInst, pdfiumPoolErr

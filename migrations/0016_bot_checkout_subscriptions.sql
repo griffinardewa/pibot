@@ -1,5 +1,5 @@
 ALTER TABLE plans ADD COLUMN IF NOT EXISTS max_groups INT;
-UPDATE plans SET max_groups=CASE WHEN id LIKE 'max%' THEN 100 WHEN id LIKE 'pro%' OR id='paid' THEN 20 ELSE 2 END WHERE max_groups IS NULL;
+UPDATE plans SET max_groups=CASE WHEN id LIKE 'max%' THEN 100 WHEN id LIKE 'pro%' THEN 20 ELSE 2 END WHERE max_groups IS NULL;
 ALTER TABLE plans ALTER COLUMN max_groups SET DEFAULT 2;
 ALTER TABLE plans ALTER COLUMN max_groups SET NOT NULL;
 INSERT INTO plans(id,name,price_idr,duration_days,max_bots,daily_quota,max_groups,is_active,sort_order) VALUES

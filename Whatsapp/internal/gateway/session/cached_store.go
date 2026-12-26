@@ -14,10 +14,10 @@ import (
 )
 
 const (
-	defaultFlushDebounce = 150 * time.Millisecond
-	defaultFlushTimeout  = 10 * time.Second
-	maxCachedMsgSecrets  = 2048
-	maxCachedSignalEntries = 2048
+	defaultFlushDebounce   = 150 * time.Millisecond
+	defaultFlushTimeout    = 10 * time.Second
+	maxCachedMsgSecrets    = 512
+	maxCachedSignalEntries = 512
 )
 
 type senderKeyID struct {
@@ -609,6 +609,25 @@ func (c *CachedStore) trimCleanCachesLocked() {
 	if trimCleanCache(c.identities,c.dirtyIdentities) { c.identitiesPreloaded=false }
 	if trimCleanCache(c.senderKeys,c.dirtySenderKeys) { c.senderKeysPreloaded=false }
 	if trimCleanCache(c.privacyTokens,c.dirtyPrivacy) { c.privacyPreloaded=false }
+	if len(c.migratedPNs) > maxCachedSignalEntries {
+		c.migratedPNs = make(map[string]bool)
+	}
+	if cap(c.msgSecretOrder) > 2*maxCachedMsgSecrets && len(c.msgSecretOrder) <= maxCachedMsgSecrets {
+		compacted := make([]msgSecretKey, len(c.msgSecretOrder))
+		copy(compacted, c.msgSecretOrder)
+		c.msgSecretOrder = compacted
+	}
+}
+
+// TrimIdleCaches is invoked by the instance-wide reconcile loop so idle sessions
+// do not spawn thousands of individual cleanup tickers.
+func (c *CachedStore) TrimIdleCaches() {
+	if c == nil {
+		return
+	}
+	c.mu.Lock()
+	c.trimCleanCachesLocked()
+	c.mu.Unlock()
 }
 
 // Synchronize direct store mutations with write-behind flushes so a deleted
@@ -1152,8 +1171,14 @@ func (c *CachedStore) recordMsgSecretLocked(chat, sender types.JID, id types.Mes
 	c.msgSecrets[k] = msgSecretEntry{secret: cloneBytes(secret), sender: sender}
 	for len(c.msgSecretOrder) > maxCachedMsgSecrets {
 		oldest := c.msgSecretOrder[0]
+		c.msgSecretOrder[0] = msgSecretKey{}
 		c.msgSecretOrder = c.msgSecretOrder[1:]
 		delete(c.msgSecrets, oldest)
+	}
+	if cap(c.msgSecretOrder) > 2*maxCachedMsgSecrets && len(c.msgSecretOrder) <= maxCachedMsgSecrets {
+		compacted := make([]msgSecretKey, len(c.msgSecretOrder))
+		copy(compacted, c.msgSecretOrder)
+		c.msgSecretOrder = compacted
 	}
 }
 

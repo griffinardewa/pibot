@@ -60,37 +60,55 @@ const BUSINESS_ONLY_SECTIONS = new Set(["automation", "customers", "catalog", "o
 const COMMUNITY_ONLY_SECTIONS = new Set(["community", "settings"]);
 
 const SUBROUTE_META = {
-  "channels:wa": ["Koneksi WhatsApp", "Tautkan nomor WhatsApp ke bot ini melalui QR Code atau Pairing Code."],
-  "channels:personal": ["WA Pribadi Pengelola", "Daftarkan nomor WhatsApp pribadi Anda sebagai pengelola resmi bot."],
-  "channels:telegram": ["Bot Telegram Pusat", "Hubungkan bot Telegram untuk menerima notifikasi dan kendali cepat."],
-  "settings:features": ["Perintah & Fitur Bot", "Nyalakan, matikan, dan atur aturan tiap perintah serta fitur bot."],
-  "settings:cmds": ["Manajer Perintah", "Atur izin dan status aktif tiap perintah bot secara granular."],
-  "settings:ai": ["AI Asisten", "Konfigurasi persona asisten AI dan pantau pemakaian kredit AI."],
-  "settings:responses": ["Pengaturan Bot", "Identitas balasan, anti-ban, notifikasi, dan jam operasional bot."],
-  "settings:antiban": ["Pengaturan Bot", "Konfigurasi batas pengiriman aman dan jeda antrean anti-ban."],
-  "settings:notifications": ["Pengaturan Bot", "Atur mode senyap dan notifikasi aktivitas bot."],
-  "settings:learning": ["Pengaturan Bot", "Adaptasi gaya bahasa dan perilaku respons bot."],
-  "settings:hours": ["Pengaturan Bot", "Atur jam operasional aktif bot dan pesan di luar jam kerja."],
-  "settings:humanize": ["Pengaturan Bot", "Pengaturan tolak panggilan otomatis dan simulasi ketikan natural."],
-  "messaging:autoreply": ["Balasan Otomatis", "Atur balasan otomatis berbasis kata kunci di chat pribadi maupun grup."],
-  "messaging:schedules": ["Jadwal", "Kelola pengingat otomatis dan jadwal pesan berulang."],
-  "messaging:direct": ["Pesan & Siaran", "Kirim pesan langsung, media, dan broadcast massal ke grup atau member."],
-  "messaging:broadcast": ["Pesan & Siaran", "Kirim siaran massal ke grup atau daftar penerima."],
-  "messaging:queue": ["Antrean Pesan", "Pantau antrean pengiriman pesan bot."],
-  "messaging:bhist": ["Pesan & Siaran", "Pantau riwayat pengiriman siaran massal."],
-  "billing:stats": ["Statistik", "Pantau metrik penggunaan bot dan laporan otomatis."],
-  "billing:paket": ["Plan & Paket Bot", "Lihat paket aktif bot ini, bandingkan kuota, dan lakukan upgrade."],
-  "billing:aicredits": ["Toko & Kredit AI", "Beli paket kredit AI dan kelola kode voucher untuk bot Anda."],
+  "channels:wa": ["Koneksi WA", "Tautkan WhatsApp bot via QR Code atau Pairing Code."],
+  "channels:personal": ["WA Pribadi Pengelola", "Nomor WhatsApp pribadi pengelola resmi bot."],
+  "channels:telegram": ["Bot Telegram Pusat", "Notifikasi dan kendali cepat lewat Telegram."],
+  "settings:features": ["Fitur & Pengaturan", "Prefix, jangkauan, dan status fitur aktif bot."],
+  "settings:cmds": ["Manajer Perintah", "Atur izin dan status tiap perintah bot."],
+  "settings:ai": ["AI Asisten", "Persona AI dan kuota kredit AI."],
+  "settings:responses": ["Gaya & Respons", "Template balasan dan gaya bahasa bot."],
+  "settings:antiban": ["Keamanan", "Batas kirim aman dan jeda antrean anti-ban."],
+  "settings:notifications": ["Jadwal & Notifikasi", "Mode senyap, jam aktif, dan notifikasi."],
+  "settings:learning": ["Adaptasi Chat", "Penyesuaian gaya bahasa bot."],
+  "settings:hours": ["Jam Operasional", "Jam aktif bot dan pesan di luar jam kerja."],
+  "settings:humanize": ["Humanisasi", "Tolak panggilan dan simulasi ketikan."],
+  "messaging:autoreply": ["Balasan Otomatis", "Balasan kata kunci untuk chat dan grup."],
+  "messaging:schedules": ["Jadwal", "Pengingat otomatis dan pesan berulang."],
+  "messaging:direct": ["Pesan & Siaran", "Kirim pesan teks, media, atau jadwal."],
+  "messaging:broadcast": ["Broadcast", "Kirim siaran massal secara bertahap."],
+  "messaging:queue": ["Antrean Pesan", "Pantau status antrean kirim bot."],
+  "messaging:bhist": ["Riwayat Siaran", "Pantau hasil pengiriman siaran massal."],
+  "billing:stats": ["Statistik", "Metrik aktivitas bot dan ekspor laporan."],
+  "billing:paket": ["Paket & Tagihan", "Bandingkan kuota dan kelola paket bot ini."],
+  "billing:aicredits": ["Kredit AI & Voucher", "Paket kredit AI dan kode voucher."],
 };
 
 function syncPageHeading(section, curSub = "") {
   const isBusiness = document.documentElement.dataset.botMode === "business";
   const key = curSub ? `${section}:${curSub}` : section;
   let meta = SUBROUTE_META[key] || SECTION_META[section];
-  if (isBusiness && key === "billing:stats") {
-    meta = ["Laporan & Ekspor", "Pantau metrik performa bot bisnis, laporan otomatis, dan ekspor data."];
-  } else if (isBusiness && section === "messaging") {
-    meta = ["Grup & Pesan", "Kelola grup reseller/VIP, kirim pesan, siaran promosi, dan pantau antrean."];
+  if (section === "home") {
+    meta = isBusiness
+      ? ["Ringkasan", "Performa toko, pesanan masuk, dan status bot."]
+      : ["Ringkasan", "Status perangkat, kuota grup, dan aktivitas bot."];
+  } else if (section === "channels" && (curSub === "personal" || curSub === "telegram")) {
+    meta = ["Kanal Pengelola", "WA pribadi pengelola dan integrasi Telegram."];
+  } else if (section === "settings") {
+    meta = ["Fitur & Pengaturan", "Prefix, daftar fitur aktif, perintah, dan AI."];
+  } else if (section === "billing" && (curSub === "paket" || curSub === "aicredits")) {
+    meta = ["Paket & Tagihan", "Bandingkan kuota dan kelola langganan bot ini."];
+  } else if (isBusiness && (section === "bizgroups" || section === "messaging")) {
+    meta = ["Grup & Pesan", "Kelola grup bisnis, kirim pesan, broadcast, dan antrean."];
+  } else if (isBusiness && (section === "inbox" || section === "customers")) {
+    meta = ["Pelanggan & CS", "Balas chat pelanggan dan kelola label CRM."];
+  } else if (isBusiness && (section === "catalog" || section === "orders")) {
+    meta = ["Toko & Pesanan", "Kelola katalog produk, pesanan masuk, dan resi."];
+  } else if (isBusiness && key === "billing:stats") {
+    meta = ["Ringkasan", "Laporan performa bot bisnis dan ekspor data."];
+  } else if (!isBusiness && section === "messaging") {
+    meta = ["Pesan & Siaran", "Kirim pesan, jadwal pengingat, broadcast, dan antrean."];
+  } else if (section === "community") {
+    meta = ["Grup & Member", "Moderasi grup aktif dan direktori member."];
   }
   if (!meta) return;
   if ($("#view-title")) $("#view-title").textContent = meta[0];
@@ -104,8 +122,8 @@ function syncVisibleSubtabs(section, curSub = "") {
 
   let allowed = null;
   if (section === "channels") {
-    // Koneksi WA (bot) vs Kanal Pengelola (WA Pribadi + Telegram)
-    allowed = curSub === "personal" || curSub === "telegram" ? ["personal", "telegram"] : ["wa"];
+    // Koneksi WA (bot) vs Kanal Pengelola (WA Pribadi + Telegram digabung berdampingan)
+    allowed = curSub === "personal" || curSub === "telegram" ? ["personal"] : ["wa"];
   } else if (section === "billing") {
     const bridgeBtn = $('[data-billing-bridge="home"]', bar);
     const statsBtn = $('[data-subtab="stats"]', bar);
@@ -181,6 +199,14 @@ function syncSidebarNavHighlight(section, curSub = "") {
   $$(".dashboard-nav-main a[data-goto]").forEach((a) => {
     toggleNav(a, Boolean(activeGoto) && a.dataset.goto === activeGoto);
   });
+  const bottomNavKey = isBusiness
+    ? (activeSection === "home" || activeSection === "inbox" || activeSection === "catalog" || activeSection === "automation" ? activeSection : "more")
+    : (activeSection === "home" || activeSection === "community" || activeSection === "messaging" || activeSection === "settings" ? activeSection : "more");
+  $$("#pb-bottom-nav [data-bottom-nav]").forEach((btn) => {
+    const active = btn.dataset.bottomNav === bottomNavKey;
+    btn.classList.toggle("is-active", active);
+    btn.setAttribute("aria-current", active ? "page" : "false");
+  });
   syncVisibleSubtabs(section, curSub);
   syncPageHeading(section, curSub);
 }
@@ -250,6 +276,7 @@ async function switchSection(section, subtab = "", { skipLoad = false, skipHash 
 }
 
 function applySubtab(section, subtab, { skipHash = false } = {}) {
+  if (section === "channels" && subtab === "telegram") subtab = "personal";
   state.activeSubtabs[section] = subtab;
   const bar = $(`.subtabs-bar[data-subtabs="${section}"]`);
   if (bar) {
@@ -288,11 +315,11 @@ async function loadCurrentModule({ background = false, preferCached = false } = 
   if (section === "billing" && sub === "stats" && view && previousOwner !== owner) {
     resetStatisticsView();
     dashboardViewOwners.set(key, owner);
-  } else if (view && previousOwner !== undefined && previousOwner !== owner) {
+  } else if (view && previousOwner !== undefined && previousOwner !== owner && key !== "channels:personal") {
     token = {};
     pendingDashboardViews.set(view, token);
     view.style.visibility = "hidden";
-  } else if (view && pendingDashboardViews.has(view) && previousOwner === owner) {
+  } else if (view && pendingDashboardViews.has(view) && (previousOwner === owner || key === "channels:personal")) {
     pendingDashboardViews.delete(view);
     view.style.removeProperty("visibility");
   }
@@ -336,8 +363,10 @@ async function loadCurrentModuleData({ background = false } = {}) {
     return;
   }
   if (sec === "channels") {
-    if (sub === "wa" || sub === "personal") return loadWhatsAppStatus();
-    if (sub === "telegram") return loadTelegramAndPlans();
+    if (sub === "wa") return loadWhatsAppStatus();
+    if (sub === "personal" || sub === "telegram") {
+      return Promise.all([loadWhatsAppStatus(), loadTelegramAndPlans()]);
+    }
   }
   if (sec === "community") {
     if (sub === "groups") return loadGroups({ forceSync: !background });
@@ -403,6 +432,7 @@ async function loadCurrentModuleData({ background = false } = {}) {
 const QUICK_ITEMS = [
   { label: "Ringkasan — Status & KPI Bot", goto: "home" },
   { label: "Bot Saya — Daftar Profil & Paket Bot", goto: "bots" },
+  { label: "Panduan Pibot — Langkah Cepat & Tips Bot", goto: "guide" },
   { label: "Koneksi WA — Tautkan WhatsApp (QR / Pairing)", goto: "channels:wa" },
   { label: "Kanal Pengelola — WA Pribadi Pengelola", goto: "channels:personal" },
   { label: "Kanal Pengelola — Bot Telegram Pusat", goto: "channels:telegram" },

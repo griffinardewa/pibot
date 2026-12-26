@@ -72,6 +72,23 @@ func (d *Deduplicator) SeenOrMark(key string) bool {
 	return false
 }
 
+// PruneExpired removes entries whose TTL has elapsed and frees empty backing storage.
+func (d *Deduplicator) PruneExpired(now time.Time) {
+	d.mu.Lock()
+	defer d.mu.Unlock()
+	if len(d.seen) == 0 {
+		return
+	}
+	for id, exp := range d.seen {
+		if !now.Before(exp) {
+			delete(d.seen, id)
+		}
+	}
+	if len(d.seen) == 0 {
+		d.seen = make(map[string]time.Time)
+	}
+}
+
 // RateLimiter enforces per-key sliding-window pacing for outgoing messages to avoid platform bans.
 type RateLimiter struct {
 	mu          sync.Mutex

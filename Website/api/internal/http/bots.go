@@ -9,6 +9,7 @@ import (
 	"fmt"
 	"io"
 	"net/http"
+	"net/url"
 	"strconv"
 	"strings"
 	"sync"
@@ -499,6 +500,97 @@ func (h *apiHandler) handleBotEventsSSE(w http.ResponseWriter, r *http.Request) 
 	h.streamEvents(w, r, actor.TenantID, botID)
 }
 
+func botAvatarURL(botID, waJID string) string {
+	if strings.TrimSpace(botID) == "" || strings.TrimSpace(waJID) == "" {
+		return ""
+	}
+	return "/api/bots/" + url.PathEscape(botID) + "/avatar"
+}
+
+func (h *apiHandler) handleBotAvatar(w http.ResponseWriter, r *http.Request) {
+	actor, ok := h.requireAuth(w, r)
+	if !ok {
+		return
+	}
+	botID := strings.TrimSpace(r.PathValue("id"))
+	if botID == "" {
+		writeError(w, http.StatusBadRequest, "missing_bot_id", "ID bot wajib diisi")
+		return
+	}
+	b, _, err := h.ctrl.GetBotWithPolicy(r.Context(), actor, botID)
+	if err != nil {
+		handleControlError(w, err)
+		return
+	}
+	if strings.TrimSpace(b.WAJID) == "" || strings.TrimSpace(h.waInternalURL) == "" {
+		w.Header().Set("Cache-Control", "no-store")
+		http.NotFound(w, r)
+		return
+	}
+
+	ctx, cancel := context.WithTimeout(r.Context(), 12*time.Second)
+	defer cancel()
+
+	target := strings.TrimRight(h.waInternalURL, "/") + "/internal/avatar?tenant_id=" + url.QueryEscape(b.TenantID) + "&bot_id=" + url.QueryEscape(b.ID)
+	req, err := http.NewRequestWithContext(ctx, http.MethodGet, target, nil)
+	if err != nil {
+		http.NotFound(w, r)
+		return
+	}
+	if h.waInternalToken != "" {
+		req.Header.Set("Authorization", "Bearer "+h.waInternalToken)
+	}
+	if inm := strings.TrimSpace(r.Header.Get("If-None-Match")); inm != "" {
+		req.Header.Set("If-None-Match", inm)
+	}
+
+	client := h.waHTTPClient
+	if client == nil {
+		client = &http.Client{Timeout: 12 * time.Second}
+	}
+	resp, err := client.Do(req)
+	if err != nil {
+		w.Header().Set("Cache-Control", "no-store")
+		http.NotFound(w, r)
+		return
+	}
+	defer func() { _ = resp.Body.Close() }()
+
+	if resp.StatusCode == http.StatusNotModified {
+		if etag := resp.Header.Get("ETag"); etag != "" {
+			w.Header().Set("ETag", etag)
+		}
+		w.Header().Set("Cache-Control", "private, max-age=60, must-revalidate")
+		w.WriteHeader(http.StatusNotModified)
+		return
+	}
+	if resp.StatusCode != http.StatusOK {
+		w.Header().Set("Cache-Control", "no-store")
+		http.NotFound(w, r)
+		return
+	}
+
+	data, err := io.ReadAll(io.LimitReader(resp.Body, 128*1024))
+	if err != nil || len(data) == 0 {
+		w.Header().Set("Cache-Control", "no-store")
+		http.NotFound(w, r)
+		return
+	}
+	mimeType := resp.Header.Get("Content-Type")
+	if !strings.HasPrefix(mimeType, "image/") {
+		mimeType = "image/jpeg"
+	}
+	if etag := resp.Header.Get("ETag"); etag != "" {
+		w.Header().Set("ETag", etag)
+	}
+	w.Header().Set("X-Content-Type-Options", "nosniff")
+	w.Header().Set("Cache-Control", "private, max-age=60, must-revalidate")
+	w.Header().Set("Content-Type", mimeType)
+	w.Header().Set("Content-Length", strconv.Itoa(len(data)))
+	w.WriteHeader(http.StatusOK)
+	_, _ = w.Write(data)
+}
+
 func extractBotPhone(phoneNumber, waJID string) string {
 	if p := strings.TrimSpace(phoneNumber); p != "" {
 		return p
@@ -556,6 +648,7 @@ func serializeSessions(bots []tenant.Bot, services serviceHealthSnapshot, manage
 			"label":     b.Label,
 			"status":    status,
 			"waJid":     b.WAJID,
+			"avatarUrl": botAvatarURL(b.ID, b.WAJID),
 			"planCode":  planCode,
 			"botMode":   tenant.NormalizeBotMode(b.BotMode),
 			"maxGroups": maxGroups,

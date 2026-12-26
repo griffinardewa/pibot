@@ -1,54 +1,56 @@
-<section class="workspace-section flex flex-col gap-6" data-section="workspace" hidden>
-<p class="font-body text-body-md text-light-on-surface-variant">Cadangan menggunakan bot yang sedang dipilih. Ganti bot melalui pemilih bot di sidebar.</p>
-<article class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-6 shadow-sm flex flex-col gap-4">
+<section class="workspace-section flex flex-col gap-4" data-section="workspace" hidden>
+<article class="um-card bg-light-surface-container-lowest border border-light-outline-variant rounded-xl p-5 flex flex-col gap-4">
                 <div class="flex flex-wrap items-center justify-between gap-3">
-                  <h2 class="font-headline text-headline-md text-light-on-surface">Cadangkan &amp; Pulihkan Data</h2>
+                  <div>
+                    <h2 class="um-title font-headline text-light-on-surface">Cadangkan &amp; Pulihkan Data</h2>
+                    <p class="gd-subtitle">Cadangan berlaku untuk bot yang sedang dipilih.</p>
+                  </div>
                   <div class="flex flex-wrap gap-2">
-                    <button type="button" id="btn-do-backup" class="h-9 px-3.5 rounded bg-light-primary text-light-on-primary font-label text-label-sm hover:bg-light-primary-container">Buat Cadangan</button>
-                    <button type="button" data-export="users" class="h-9 px-3 rounded bg-light-surface-container-lowest border border-light-outline-variant font-label text-label-sm">Ekspor Users</button>
-                    <button type="button" data-export="groups" class="h-9 px-3 rounded bg-light-surface-container-lowest border border-light-outline-variant font-label text-label-sm">Ekspor Groups</button>
-                    <button type="button" data-export="data" class="h-9 px-3 rounded bg-light-surface-container-lowest border border-light-outline-variant font-label text-label-sm">Ekspor Semua</button>
+                    <button type="button" id="btn-do-backup" class="gd-btn gd-btn-primary um-btn-sm">Buat Cadangan</button>
+                    <button type="button" data-export="users" class="gd-btn gd-btn-secondary um-btn-sm">Ekspor Users</button>
+                    <button type="button" data-export="groups" class="gd-btn gd-btn-secondary um-btn-sm">Ekspor Groups</button>
+                    <button type="button" data-export="data" class="gd-btn gd-btn-secondary um-btn-sm">Ekspor Semua</button>
                   </div>
                 </div>
                 <form id="form-autobackup" class="flex flex-wrap items-end gap-2">
-                  <div class="flex flex-col gap-1">
-                    <label class="font-label text-label-sm">Cadangan Otomatis</label>
-                    <select id="autobackup-interval" class="h-9 px-3 rounded border border-light-outline-variant font-body text-body-md">
+                  <label class="um-field" for="autobackup-interval">
+                    <span>Cadangan Otomatis</span>
+                    <select id="autobackup-interval" class="um-input !h-8 text-[12.5px]">
                       <option value="off">Off</option>
                       <option value="6h">6 Jam</option>
                       <option value="12h">12 Jam</option>
                       <option value="24h">24 Jam</option>
                     </select>
-                  </div>
-                  <button type="submit" class="h-9 px-3.5 rounded bg-light-surface-container-lowest border border-light-outline-variant font-label text-label-sm">Simpan</button>
+                  </label>
+                  <button type="submit" class="gd-btn gd-btn-secondary um-btn-sm">Simpan</button>
                 </form>
-                <div class="overflow-x-auto border border-light-outline-variant rounded-md">
-                  <table class="w-full border-collapse text-left">
-                    <thead class="bg-light-surface-container-low border-b border-light-outline-variant">
+                <div class="um-table-wrap overflow-x-auto">
+                  <table class="um-table w-full border-collapse text-left">
+                    <thead>
                       <tr>
-                        <th class="px-4 py-3 font-label text-label-sm uppercase text-light-on-surface-variant">File</th>
-                        <th class="px-4 py-3 font-label text-label-sm uppercase text-light-on-surface-variant">Ukuran</th>
-                        <th class="px-4 py-3 font-label text-label-sm uppercase text-light-on-surface-variant">Waktu</th>
-                        <th class="px-4 py-3 font-label text-label-sm uppercase text-light-on-surface-variant">Aksi</th>
+                        <th>File</th>
+                        <th>Ukuran</th>
+                        <th>Waktu</th>
+                        <th>Aksi</th>
                       </tr>
                     </thead>
-                    <tbody id="backups-tbody" class="divide-y divide-light-outline-variant font-body text-body-md">
-                      <tr><td colspan="4" class="px-4 py-6 text-center text-light-on-surface-variant">Belum ada cadangan data.</td></tr>
+                    <tbody id="backups-tbody">
+                      <tr><td colspan="4" class="um-empty">Belum ada cadangan data.</td></tr>
                     </tbody>
                   </table>
                 </div>
               </article>
-<article class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-6 shadow-sm flex flex-col gap-4">
+<article class="um-card bg-light-surface-container-lowest border border-light-outline-variant rounded-xl p-5 flex flex-col gap-3">
                 <div class="flex flex-wrap items-center justify-between gap-2">
                   <div class="flex items-center gap-2 flex-wrap">
-                    <h2 class="font-headline text-light-on-surface">Anggota Tim Workspace</h2>
-                    <span class="px-2 py-0.5 rounded-full bg-light-surface-container-low border border-light-outline-variant text-light-on-surface-variant font-label text-[11px] font-semibold">Segera Hadir</span>
+                    <h2 class="um-title font-headline text-light-on-surface">Anggota Tim Workspace</h2>
+                    <span class="badge badge-muted">Segera Hadir</span>
                   </div>
-                  <button type="button" data-unsupported="Fitur undang anggota tim untuk kolaborasi workspace akan segera hadir." class="inline-flex items-center gap-1.5 h-8 px-3 bg-light-surface-container border border-light-outline-variant font-label text-label-sm text-light-on-surface-variant">
-                    <span class="material-symbols-outlined text-[16px]" aria-hidden="true">person_add</span>
+                  <button type="button" data-unsupported="Fitur undang anggota tim untuk kolaborasi workspace akan segera hadir." class="gd-btn gd-btn-secondary um-btn-sm">
+                    <span class="material-symbols-outlined text-[15px]" aria-hidden="true">person_add</span>
                     <span>Undang Anggota</span>
                   </button>
                 </div>
-                <p class="font-body text-body-md text-light-on-surface-variant">Undang operator tim untuk membantu moderasi grup tanpa membagikan sandi utama.</p>
+                <p class="gd-subtitle">Undang operator tim untuk membantu moderasi grup tanpa membagikan sandi utama.</p>
               </article>
 </section>

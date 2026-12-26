@@ -2,18 +2,31 @@ package tenant
 
 const checkoutSubscriptionDDL = `
 ALTER TABLE plans ADD COLUMN IF NOT EXISTS max_groups INT;
-UPDATE plans SET max_groups=CASE WHEN id LIKE 'max%' THEN 100 WHEN id LIKE 'pro%' OR id='paid' THEN 20 ELSE 2 END WHERE max_groups IS NULL;
+UPDATE plans SET max_groups=CASE WHEN id LIKE 'max%' THEN 100 WHEN id LIKE 'pro%' THEN 20 ELSE 2 END WHERE max_groups IS NULL;
 ALTER TABLE plans ALTER COLUMN max_groups SET DEFAULT 2;
 ALTER TABLE plans ALTER COLUMN max_groups SET NOT NULL;
 INSERT INTO plans(id,name,price_idr,duration_days,max_bots,daily_quota,max_groups,is_active,sort_order) VALUES
- ('pro30','Pro (30 Hari)',25000,30,5,1000,20,TRUE,3),
- ('max30','Max (30 Hari)',75000,30,10,5000,100,TRUE,4)
-ON CONFLICT(id) DO NOTHING;
-DELETE FROM plans p
-WHERE p.id = 'paid'
-  AND NOT EXISTS (SELECT 1 FROM bot_subscriptions bs WHERE bs.plan_id = p.id)
-  AND NOT EXISTS (SELECT 1 FROM invoices i WHERE i.plan_id = p.id);
-UPDATE plans SET is_active = FALSE, updated_at = NOW() WHERE id = 'paid' AND is_active = TRUE;
+ ('pro30','Pro (30 Hari)',25000,30,2,1000,25,TRUE,3),
+ ('max30','Max (30 Hari)',65000,30,8,5000,100,TRUE,4)
+ON CONFLICT(id) DO UPDATE SET
+ price_idr=EXCLUDED.price_idr,
+ max_bots=EXCLUDED.max_bots,
+ max_groups=EXCLUDED.max_groups,
+ daily_quota=EXCLUDED.daily_quota;
+DO $$
+BEGIN
+    IF EXISTS (SELECT 1 FROM plans WHERE id = 'pro30') THEN
+        UPDATE tenants SET plan = 'pro30' WHERE plan = 'paid';
+        UPDATE bots SET pool = 'pro30' WHERE pool = 'paid';
+        IF to_regclass('public.bot_subscriptions') IS NOT NULL THEN
+            UPDATE bot_subscriptions SET plan_id = 'pro30' WHERE plan_id = 'paid';
+        END IF;
+        IF to_regclass('public.invoices') IS NOT NULL THEN
+            UPDATE invoices SET plan_id = 'pro30' WHERE plan_id = 'paid';
+        END IF;
+    END IF;
+    DELETE FROM plans WHERE id = 'paid';
+END $$;
 ALTER TABLE tenants ADD COLUMN IF NOT EXISTS plan_scope TEXT NOT NULL DEFAULT 'legacy';
 ALTER TABLE invoices ADD COLUMN IF NOT EXISTS bot_id TEXT;
 ALTER TABLE invoices ADD COLUMN IF NOT EXISTS idempotency_key TEXT NOT NULL DEFAULT '';

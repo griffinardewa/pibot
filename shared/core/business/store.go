@@ -437,23 +437,36 @@ func (s *Store) UpsertCustomerFromDM(ctx context.Context, tenantID, botID, jid, 
 	return c, inserted, nil
 }
 
-func (s *Store) UpdateCustomer(ctx context.Context, tenantID, botID string, id int64, name, address, notes string, handoffActive *bool) (Customer, error) {
+func (s *Store) UpdateCustomer(ctx context.Context, tenantID, botID string, id int64, name, address, notes *string, handoffActive *bool) (Customer, error) {
 	if s == nil {
 		return Customer{}, ErrNotFound
+	}
+	var trimmedName, trimmedAddr, trimmedNotes *string
+	if name != nil {
+		v := strings.TrimSpace(*name)
+		trimmedName = &v
+	}
+	if address != nil {
+		v := strings.TrimSpace(*address)
+		trimmedAddr = &v
+	}
+	if notes != nil {
+		v := strings.TrimSpace(*notes)
+		trimmedNotes = &v
 	}
 	var c Customer
 	err := s.pool.QueryRow(ctx, `
 		UPDATE business_customers
-		SET name = $4,
-		    address = $5,
-		    notes = $6,
+		SET name = COALESCE($4, name),
+		    address = COALESCE($5, address),
+		    notes = COALESCE($6, notes),
 		    handoff_active = COALESCE($7, handoff_active),
 		    updated_at = NOW()
 		WHERE id = $1 AND tenant_id = $2 AND bot_id = $3
 		RETURNING id, bot_id, tenant_id, jid, phone, name, address, notes, source,
 		          total_orders, total_spent, last_message_at, handoff_active, handoff_until,
 		          created_at, updated_at`,
-		id, tenantID, botID, strings.TrimSpace(name), strings.TrimSpace(address), strings.TrimSpace(notes), handoffActive,
+		id, tenantID, botID, trimmedName, trimmedAddr, trimmedNotes, handoffActive,
 	).Scan(
 		&c.ID, &c.BotID, &c.TenantID, &c.JID, &c.Phone, &c.Name, &c.Address, &c.Notes, &c.Source,
 		&c.TotalOrders, &c.TotalSpent, &c.LastMessageAt, &c.HandoffActive, &c.HandoffUntil,

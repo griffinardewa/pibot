@@ -197,6 +197,10 @@ func (s *Service) onMessage(ctx context.Context, evt *events.Message) {
 		}
 		if s.runtimeFeatureAllowed("pdfmerge", "Utilitas") && s.pendingPDFMerge.has(pendingPDFMergeKey(evt)) && isPDFDocument(unwrapMessage(evt.Message).GetDocumentMessage()) {
 			s.collectPendingPDFMergeDoc(ctx, evt)
+			return
+		}
+		if !isGroupChat(evt) && !evt.Info.IsFromMe && s.handleBusinessDM(ctx, evt, "") {
+			return
 		}
 		return
 	}
@@ -207,6 +211,14 @@ func (s *Service) onMessage(ctx context.Context, evt *events.Message) {
 	}
 	if cmd == ".bot" || cmd == "/bot" {
 		s.handleBotControl(ctx, evt, arg)
+		return
+	}
+	if cmd == ".addgrup" || cmd == "/addgrup" {
+		s.handleAddGroupCommand(ctx, evt, arg)
+		return
+	}
+	if cmd == ".delgrup" || cmd == "/delgrup" {
+		s.handleDelGroupCommand(ctx, evt, arg)
 		return
 	}
 	if !s.allowPublicSender(evt, senderJID) {
@@ -276,7 +288,7 @@ func (s *Service) onMessage(ctx context.Context, evt *events.Message) {
 			looksLikeCmd := hasCommandPrefix(cmd, activePrefix) || strings.HasPrefix(cmd, ".") || strings.HasPrefix(cmd, "/") || found
 			if looksLikeCmd {
 				if s.allowSensitiveSender(evt, senderJID) == nil {
-					msg := applyPrefix("Grup ini belum diaktifkan di slot paket. Ketik `.bot groupadd` atau aktifkan di Dashboard -> Grup & Member.", s.cfg.ReplyPrefix)
+					msg := applyPrefix("Grup ini belum aktif. Ketik `.addgrup` atau aktifkan di Dashboard -> Grup & Member.", s.cfg.ReplyPrefix)
 					if _, err := s.sendMessage(ctx, evt.Info.Chat, buildTextReply(msg, quoteContext(evt))); err != nil && s.log != nil {
 						s.log.Errorf("Failed to send inactive-group hint: %v", err)
 					}
@@ -595,7 +607,9 @@ func (s *Service) sendImageReply(ctx context.Context, evt *events.Message, imgBy
 var commandMetadata Service
 
 func isKnownCommand(cmd string) bool {
-	if strings.EqualFold(cmd, ".bot") || strings.EqualFold(cmd, "/bot") {
+	if strings.EqualFold(cmd, ".bot") || strings.EqualFold(cmd, "/bot") ||
+		strings.EqualFold(cmd, ".addgrup") || strings.EqualFold(cmd, "/addgrup") ||
+		strings.EqualFold(cmd, ".delgrup") || strings.EqualFold(cmd, "/delgrup") {
 		return true
 	}
 	_, ok := commandMetadata.lookupCommand(cmd)

@@ -4,6 +4,7 @@ import (
 	"compress/gzip"
 	"context"
 	"encoding/json"
+	"html"
 	"io"
 	"math"
 	"net"
@@ -45,6 +46,7 @@ type RouterOptions struct {
 	TelegramHealthURL   string
 	EventBusHealthCheck func(context.Context) error
 	BillingSecret       string
+	WebStaticDir        string
 	ReadinessCheck      func(context.Context) error
 	StartedAt           time.Time
 }
@@ -230,6 +232,7 @@ func NewRouterWithOptions(opts RouterOptions) http.Handler {
 		mux.HandleFunc("DELETE /api/bots/{id}/access", h.handleRemoveAccessWA)
 		mux.HandleFunc("PATCH /api/bots/{id}/sticker-pack", h.handleUpdateStickerPack)
 		mux.HandleFunc("GET /api/bots/{id}/events", h.handleBotEventsSSE)
+		mux.HandleFunc("GET /api/bots/{id}/avatar", h.handleBotAvatar)
 		h.registerMessageRoutes(mux)
 		h.registerScheduleBroadcastRoutes(mux)
 		h.registerGroupActionRoutes(mux)
@@ -245,7 +248,46 @@ func NewRouterWithOptions(opts RouterOptions) http.Handler {
 
 	apiLimiter := coreguard.NewRateLimiter(240, time.Minute)
 	entryLimiter := coreguard.NewRateLimiter(120, time.Minute)
-	return withCORS(opts.CORSOrigin, withGzip(withAPITelemetry(tracker, withPlatformRateLimit(apiLimiter, entryLimiter, opts.GlobalSettings, withGlobalMaintenance(opts.GlobalSettings, mux)))))
+	apiHandler := withCORS(opts.CORSOrigin, withGzip(withAPITelemetry(tracker, withPlatformRateLimit(apiLimiter, entryLimiter, opts.GlobalSettings, withGlobalMaintenance(opts.GlobalSettings, mux)))))
+	if opts.WebStaticDir == "" {
+		return apiHandler
+	}
+	staticHandler := withGzip(newStaticWebsiteHandler(opts.WebStaticDir, opts.GlobalSettings))
+	return http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		p := r.URL.Path
+		if p == "/healthz" || p == "/readyz" || p == "/api" || strings.HasPrefix(p, "/api/") {
+			apiHandler.ServeHTTP(w, r)
+			return
+		}
+		staticHandler.ServeHTTP(w, r)
+	})
+}
+
+func newStaticWebsiteHandler(dir string, mgr *coresettings.Manager) http.Handler {
+	fs := http.FileServer(http.Dir(dir))
+	return http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		p := r.URL.Path
+		if (r.Method == http.MethodGet || r.Method == http.MethodHead) && mgr != nil && (p == "/" || strings.HasSuffix(p, ".html")) {
+			if active, msg := mgr.IsMaintenance("website"); active {
+				if strings.TrimSpace(msg) == "" {
+					msg = "Website sedang dalam pemeliharaan."
+				}
+				w.Header().Set("Cache-Control", "no-store")
+				w.Header().Set("Retry-After", "30")
+				w.Header().Set("Content-Type", "text/html; charset=utf-8")
+				w.WriteHeader(http.StatusServiceUnavailable)
+				_, _ = io.WriteString(w, `<!doctype html><html lang="id"><meta name="viewport" content="width=device-width, initial-scale=1"><meta charset="utf-8"><title>Pibot.id - Maintenance</title><style>body{margin:0;background:#eef6f0;color:#133c2b;font:16px system-ui;display:grid;min-height:100vh;place-items:center}main{background:white;border:1px solid #cee2d2;padding:clamp(24px,6vw,64px);border-radius:18px;max-width:480px;margin:20px}p{line-height:1.6}a{color:#087a40}</style><main><strong>Pibot.id</strong><h1>Sedang dalam pemeliharaan</h1><p>`+html.EscapeString(msg)+`</p><a href="">Coba lagi</a></main></html>`)
+				return
+			}
+		}
+		if strings.HasPrefix(p, "/assets/") {
+			w.Header().Set("Cache-Control", "public, max-age=31536000, immutable")
+		} else {
+			w.Header().Set("Cache-Control", "no-cache")
+		}
+		w.Header().Set("Vary", "Accept-Encoding")
+		fs.ServeHTTP(w, r)
+	})
 }
 
 func withGlobalMaintenance(mgr *coresettings.Manager, next http.Handler) http.Handler {

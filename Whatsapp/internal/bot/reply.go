@@ -10,7 +10,7 @@ func buildReply(input, prefix string) string {
 		body = "pong"
 	case "halo", ".halo":
 		body = "Halo! Ketik `.menu` untuk melihat daftar perintah."
-	case "help", "/help", ".help", "menu", "/menu", ".menu":
+	case "info", "/info", ".info", "menu", "/menu", ".menu":
 		body = buildMenuFromSpecs(commandMetadata.commandSpecs())
 	default:
 		return ""

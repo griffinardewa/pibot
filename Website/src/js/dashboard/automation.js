@@ -1,4 +1,4 @@
-import { apiFetch } from "./api.js";
+import { apiFetch, captureProfileView } from "./api.js";
 import { state } from "./state.js";
 import { $, esc, showToast } from "./ui.js";
 import { renderDashboardHtml } from "./render.js";
@@ -371,15 +371,21 @@ function bindEvents() {
     }
     const delBtn = e.target.closest?.("[data-faq-del]");
     if (delBtn && state.activeSessionId) {
-      const { data } = await apiFetch(
-        `/api/bots/${encodeURIComponent(state.activeSessionId)}/faqs/${Number(delBtn.dataset.faqDel)}`,
-        { method: "DELETE" }
-      );
-      if (data.ok) {
-        showToast("Aturan FAQ dihapus.");
-        loadAutomationFaqs();
-      } else {
-        showToast(data.error || "Gagal menghapus FAQ.", true);
+      if (!window.confirm("Hapus aturan FAQ ini?")) return;
+      delBtn.disabled = true;
+      try {
+        const { data } = await apiFetch(
+          `/api/bots/${encodeURIComponent(state.activeSessionId)}/faqs/${Number(delBtn.dataset.faqDel)}`,
+          { method: "DELETE" }
+        );
+        if (data.ok) {
+          showToast("Aturan FAQ dihapus.");
+          loadAutomationFaqs();
+        } else {
+          showToast(data.error || "Gagal menghapus FAQ.", true);
+        }
+      } finally {
+        delBtn.disabled = false;
       }
     }
   });
@@ -475,14 +481,18 @@ function bindEvents() {
 export async function loadAutomationFaqs() {
   bindEvents();
   if (!state.activeSessionId) return;
+  const isCurrent = captureProfileView();
   const { data } = await apiFetch(`/api/bots/${encodeURIComponent(state.activeSessionId)}/faqs`);
+  if (!isCurrent()) return;
   if (data.ok) renderFaqs(data.faqs || []);
 }
 
 export async function loadBusinessProfile() {
   bindEvents();
   if (!state.activeSessionId) return;
+  const isCurrent = captureProfileView();
   const { data } = await apiFetch(`/api/bots/${encodeURIComponent(state.activeSessionId)}/business-profile`);
+  if (!isCurrent()) return;
   if (!data.ok || !data.profile) {
     renderHoursGrid(defaultWeekdaysHours());
     setHoursMode("24h");

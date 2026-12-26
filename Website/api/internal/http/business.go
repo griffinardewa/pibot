@@ -41,14 +41,18 @@ func (h *apiHandler) registerBusiness(mux *http.ServeMux, store *business.Store)
 			handleControlError(w, err)
 			return
 		}
-		var body business.Profile
-		if err := json.NewDecoder(http.MaxBytesReader(w, r.Body, 128*1024)).Decode(&body); err != nil {
+		existing, err := store.GetProfile(r.Context(), actor.TenantID, botID)
+		if err != nil {
+			writeError(w, http.StatusInternalServerError, "db_error", err.Error())
+			return
+		}
+		if err := json.NewDecoder(http.MaxBytesReader(w, r.Body, 128*1024)).Decode(&existing); err != nil {
 			writeError(w, http.StatusBadRequest, "invalid_json", "body JSON tidak valid")
 			return
 		}
-		body.BotID = botID
-		body.TenantID = actor.TenantID
-		saved, err := store.UpsertProfile(r.Context(), body)
+		existing.BotID = botID
+		existing.TenantID = actor.TenantID
+		saved, err := store.UpsertProfile(r.Context(), existing)
 		if err != nil {
 			writeError(w, http.StatusInternalServerError, "db_error", err.Error())
 			return
@@ -314,10 +318,10 @@ func (h *apiHandler) registerBusiness(mux *http.ServeMux, store *business.Store)
 			return
 		}
 		var body struct {
-			Name          string `json:"name"`
-			Address       string `json:"address"`
-			Notes         string `json:"notes"`
-			HandoffActive *bool  `json:"handoff_active"`
+			Name          *string `json:"name"`
+			Address       *string `json:"address"`
+			Notes         *string `json:"notes"`
+			HandoffActive *bool   `json:"handoff_active"`
 		}
 		if err := json.NewDecoder(http.MaxBytesReader(w, r.Body, 32*1024)).Decode(&body); err != nil {
 			writeError(w, http.StatusBadRequest, "invalid_json", "body JSON tidak valid")

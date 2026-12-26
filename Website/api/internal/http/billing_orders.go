@@ -84,10 +84,28 @@ func (h *apiHandler) handlePlans(w http.ResponseWriter, r *http.Request) {
 
 func (h *apiHandler) sessionsWithSubscriptions(ctx context.Context, tenantID string, bots []tenant.Bot, services serviceHealthSnapshot) map[string]any {
 	result := serializeSessions(bots, services, h.settings)
+	sessions := result["sessions"].([]map[string]any)
+	if h.repo != nil {
+		for _, session := range sessions {
+			sid, _ := session["sessionId"].(string)
+			if sid == "" {
+				continue
+			}
+			activeGroups := 0
+			if gList, err := h.repo.ListBotGroups(ctx, tenantID, sid); err == nil {
+				for _, g := range gList {
+					if g.Active {
+						activeGroups++
+					}
+				}
+			}
+			session["activeGroups"] = activeGroups
+		}
+	}
 	if h.checkout != nil {
 		subscriptions, err := h.checkout.ListSubscriptions(ctx, tenantID)
 		if err == nil {
-			for _, session := range result["sessions"].([]map[string]any) {
+			for _, session := range sessions {
 				if sub, ok := subscriptions[session["sessionId"].(string)]; ok {
 					session["expiresAt"] = sub.ActiveUntil
 					session["subscriptionStatus"] = sub.Status

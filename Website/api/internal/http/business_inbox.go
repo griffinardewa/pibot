@@ -79,6 +79,10 @@ func (h *apiHandler) registerBusinessInbox(mux *http.ServeMux, store *business.S
 			writeError(w, http.StatusBadRequest, "validation_error", "tujuan dan isi pesan wajib diisi")
 			return
 		}
+		if h.messages == nil {
+			writeError(w, http.StatusServiceUnavailable, "queue_unavailable", "antrean pengiriman WhatsApp belum tersedia")
+			return
+		}
 		msg, err := store.RecordMessage(r.Context(), business.Message{
 			BotID:      botID,
 			TenantID:   actor.TenantID,
@@ -93,18 +97,21 @@ func (h *apiHandler) registerBusinessInbox(mux *http.ServeMux, store *business.S
 			return
 		}
 		// Automatically pause bot for this customer when admin replies manually.
-		_ = store.SetCustomerHandoff(r.Context(), actor.TenantID, botID, targetJID, true, nil)
-
+		if err := store.SetCustomerHandoff(r.Context(), actor.TenantID, botID, targetJID, true, nil); err != nil {
+			writeError(w, http.StatusInternalServerError, "db_error", "gagal menjeda bot untuk pelanggan ini")
+			return
+		}
 		// Enqueue to WhatsApp outbound queue so the reply is actually delivered.
-		if h.messages != nil {
-			_, _ = h.messages.Enqueue(r.Context(), messaging.Request{
-				TenantID: actor.TenantID,
-				BotID:    botID,
-				Target:   targetJID,
-				Type:     "text",
-				Body:     text,
-				Source:   "inbox",
-			})
+		if _, err := h.messages.Enqueue(r.Context(), messaging.Request{
+			TenantID: actor.TenantID,
+			BotID:    botID,
+			Target:   targetJID,
+			Type:     "text",
+			Body:     text,
+			Source:   "inbox",
+		}); err != nil {
+			writeError(w, http.StatusInternalServerError, "enqueue_error", "pesan tercatat, namun gagal masuk antrean WhatsApp: "+err.Error())
+			return
 		}
 		writeJSON(w, http.StatusCreated, map[string]any{"ok": true, "message": msg})
 	})

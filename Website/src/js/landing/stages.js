@@ -18,6 +18,10 @@
   let activeStoryIndex = 0;
   let storyTargetP = 0;
   let storyCurrentP = 0;
+  let storyAnimFromP = 0;
+  let storyAnimStartMs = 0;
+  let storyAnimDurationMs = 0;
+  let storyAnimating = false;
   let hscrollTargetP = 0;
   let hscrollCurrentP = 0;
   let heroTargetP = 0;
@@ -112,7 +116,7 @@
     const activeIdx = Math.round(pos);
     setActiveChapter(activeIdx);
 
-    // Live per-chapter progress hairline (0..1 across each chapter's active window)
+    // Live per-chapter progress hairline
     storyChapters.forEach((btn, i) => {
       let cp = 0;
       if (i < activeIdx) cp = 1;
@@ -125,10 +129,7 @@
       btn.style.setProperty("--chapter-p", cp.toFixed(4));
     });
 
-    // Exact 4-3.mp4 Jitter Gravity Drop:
-    // 1) Front card tilts (-14deg), scales slightly forward (+7%), and accelerates straight off bottom (720px) with zero slowdown
-    // 2) Background cards immediately step forward in sync
-    // 3) Once off-screen, dropped card rises solidly into the back peeking slot (slot 3)
+    // Original Jitter Gravity Drop stack animation (now driven by hover/click!)
     const count = storyScenes.length;
     const base = Math.min(count - 2, Math.floor(pos));
     const frac = clamp01(pos - base);
@@ -143,7 +144,6 @@
       if (slot === 0) {
         if (t < 0.68) {
           const k = t / 0.68;
-          // True gravity acceleration (zero ease-out at bottom -> crisp natural fall)
           const grav = Math.pow(k, 2.15);
           const y = grav * 720;
           const x = grav * 26;
@@ -155,7 +155,6 @@
           scene.style.filter = "none";
           scene.style.pointerEvents = k < 0.12 ? "auto" : "none";
         } else {
-          // Completely off-screen below -> rises solidly into back peeking slot 3
           const k = (t - 0.68) / 0.32;
           const easeOut = 1 - Math.pow(1 - k, 3);
           const y = slotY[2] + (slotY[3] - slotY[2]) * easeOut;
@@ -184,21 +183,34 @@
     });
   }
 
+  function goToStoryScene(index) {
+    if (!storyScenes.length) return;
+    const clamped = Math.max(0, Math.min(storyScenes.length - 1, index));
+    const segments = Math.max(1, storyScenes.length - 1);
+    const nextTargetP = clamped / segments;
+    if (Math.abs(nextTargetP - storyTargetP) < 0.0001 && storyAnimating) return;
+    if (Math.abs(nextTargetP - storyCurrentP) < 0.0005) {
+      storyTargetP = nextTargetP;
+      storyAnimating = false;
+      return;
+    }
+    const steps = Math.abs(nextTargetP - storyCurrentP) * segments;
+    storyAnimFromP = storyCurrentP;
+    storyTargetP = nextTargetP;
+    storyAnimStartMs = performance.now();
+    // Smooth, unhurried pace (~740ms for 1 card, scales gently when jumping multiple cards)
+    storyAnimDurationMs = Math.round(480 + steps * 260);
+    storyAnimating = true;
+    startLoop();
+  }
+
   [...storyChapters, ...storyMobTabs].forEach((btn) => {
     const idx = Number.parseInt(btn.dataset.storyIndex ?? btn.dataset.storyTab ?? "0", 10);
-    btn.addEventListener("click", () => {
-      const segments = Math.max(1, storyScenes.length - 1);
-      const targetP = idx / segments;
-      if (storySection) {
-        const rect = storySection.getBoundingClientRect();
-        const sectionTop = window.scrollY + rect.top;
-        const scrollable = Math.max(1, storySection.offsetHeight - window.innerHeight);
-        window.scrollTo({
-          top: sectionTop + scrollable * targetP,
-          behavior: "smooth",
-        });
-      }
+    btn.addEventListener("pointerenter", (e) => {
+      if (e.pointerType === "mouse") goToStoryScene(idx);
     });
+    btn.addEventListener("focus", () => goToStoryScene(idx));
+    btn.addEventListener("click", () => goToStoryScene(idx));
   });
 
   // Mobile/touch interaction: tap or swipe on Stage 1 card deck to shuffle cards smoothly
@@ -216,24 +228,24 @@
       if (window.innerWidth > 740 || !e.changedTouches[0]) return;
       const dx = e.changedTouches[0].clientX - touchStartX;
       const dy = e.changedTouches[0].clientY - touchStartY;
-      const segments = storyScenes.length - 1;
       if (Math.abs(dx) > 36 && Math.abs(dx) > Math.abs(dy)) {
         const nextIdx = dx < 0
           ? (activeStoryIndex + 1) % storyScenes.length
           : (activeStoryIndex - 1 + storyScenes.length) % storyScenes.length;
-        storyTargetP = nextIdx / segments;
-        startLoop();
+        goToStoryScene(nextIdx);
       }
     }, { passive: true });
 
     storyViewportEl.addEventListener("click", () => {
       if (window.innerWidth > 740) return;
-      const segments = storyScenes.length - 1;
-      const nextIdx = (activeStoryIndex + 1) % storyScenes.length;
-      storyTargetP = nextIdx / segments;
-      startLoop();
+      goToStoryScene((activeStoryIndex + 1) % storyScenes.length);
     });
   }
+
+  // Initialize stacked deck at scene 0
+  storyTargetP = 0;
+  storyCurrentP = 0;
+  applyStoryProgress(0);
 
   let stackWasActive = false;
   function readScrollTargets() {
@@ -246,9 +258,7 @@
       heroTargetP = 0;
     }
 
-    if (storySection && storyScenes.length) {
-      storyTargetP = clamp01((sy - metrics.storyTop) / metrics.storySpan);
-    }
+    // Story section is now hover/click-driven (no scroll hijacking)
 
     if (hscrollSection) {
       hscrollTargetP = clamp01((sy - metrics.hscrollTop) / metrics.hscrollSpan);
@@ -312,8 +322,19 @@
     const ease = 1 - Math.pow(1 - baseEase, dt);
 
     heroCurrentP += (heroTargetP - heroCurrentP) * ease;
-    storyCurrentP += (storyTargetP - storyCurrentP) * ease;
     hscrollCurrentP += (hscrollTargetP - hscrollCurrentP) * ease;
+
+    if (storyAnimating) {
+      const elapsed = Math.max(0, (now || performance.now()) - storyAnimStartMs);
+      const u = clamp01(elapsed / Math.max(1, storyAnimDurationMs));
+      // Smooth ease-in-out cubic so gravity-drop tilt & rise feel deliberate and crisp
+      const eased = u < 0.5 ? 4 * u * u * u : 1 - Math.pow(-2 * u + 2, 3) / 2;
+      storyCurrentP = storyAnimFromP + (storyTargetP - storyAnimFromP) * eased;
+      if (u >= 1) {
+        storyCurrentP = storyTargetP;
+        storyAnimating = false;
+      }
+    }
 
     if (heroLayout && (modeChanged || Math.abs(heroCurrentP - lastAppliedHeroP) > 0.0002)) {
       lastAppliedHeroP = heroCurrentP;
@@ -370,8 +391,8 @@
     }
 
     const stillMoving =
+      storyAnimating ||
       Math.abs(heroTargetP - heroCurrentP) > 0.001 ||
-      Math.abs(storyTargetP - storyCurrentP) > 0.001 ||
       Math.abs(hscrollTargetP - hscrollCurrentP) > 0.001;
 
     if (stillMoving) {

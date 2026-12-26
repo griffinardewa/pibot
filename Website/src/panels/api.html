@@ -1,39 +1,32 @@
-<section class="workspace-section flex flex-col gap-6" data-section="api" hidden>
-            <div class="p-4 rounded-md bg-light-warning-container border border-light-warning text-light-on-warning-container flex items-start gap-3">
-              <span class="material-symbols-outlined text-[20px] mt-0.5 shrink-0" aria-hidden="true">info</span>
-              <div class="font-body text-body-md">
-                <strong>Integrasi Developer (Segera Hadir):</strong> Dukungan REST API Keys dan Webhook HMAC-SHA256 sedang dalam tahap pengembangan dan akan segera tersedia.
-              </div>
-            </div>
-
-            <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 items-start">
-              <article class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-6 shadow-sm flex flex-col gap-5">
+<section class="workspace-section flex flex-col gap-4" data-section="api" hidden>
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-4 items-start">
+              <article class="um-card bg-light-surface-container-lowest border border-light-outline-variant rounded-xl p-5 flex flex-col gap-4">
                 <div class="flex flex-wrap items-start justify-between gap-3">
-                  <div class="flex flex-col gap-1">
-                    <h2 class="font-headline text-headline-md text-light-on-surface">REST API Keys</h2>
-                    <p class="font-body text-body-md text-light-on-surface-variant">Gunakan header <code class="font-mono text-light-primary">Authorization: Bearer &lt;key&gt;</code> untuk mengirim pesan dari aplikasi luar.</p>
+                  <div class="flex flex-col gap-0.5">
+                    <div class="flex items-center gap-2"><h2 class="um-title font-headline text-light-on-surface">REST API Keys</h2><span class="badge badge-muted">Segera</span></div>
+                    <p class="gd-subtitle">Header <code class="font-mono">Authorization: Bearer &lt;key&gt;</code> untuk aplikasi eksternal.</p>
                   </div>
-                  <button type="button" data-unsupported="Endpoint manajemen REST API Key belum tersedia di backend. Perlu menambah tabel api_keys dan route /api/v1/* di server." class="inline-flex items-center gap-1.5 h-9 px-3.5 rounded bg-light-surface-container border border-light-outline-variant text-light-on-surface-variant font-label text-label-lg shrink-0">
-                    <span class="material-symbols-outlined text-[17px]" aria-hidden="true">add</span>
-                    <span>Buat API Key</span>
+                  <button type="button" data-unsupported="Endpoint manajemen REST API Key belum tersedia di backend. Perlu menambah tabel api_keys dan route /api/v1/* di server." class="gd-btn gd-btn-secondary um-btn-sm shrink-0">
+                    + Buat API Key
                   </button>
                 </div>
-                <div class="p-6 rounded-md bg-light-surface-container-low border border-light-outline-variant text-center font-body text-body-md text-light-on-surface-variant">
-                  Belum ada API Key. Aktifkan modul Developer API di backend untuk mulai membuat token.
+                <div class="biz-empty-box">
+                  <strong>Belum ada API Key</strong>
+                  <p>Modul Developer API sedang disiapkan di server.</p>
                 </div>
               </article>
 
-              <article class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-6 shadow-sm flex flex-col gap-5">
-                <div class="flex flex-col gap-1">
-                  <h2 class="font-headline text-headline-md text-light-on-surface">Endpoint Webhook</h2>
-                  <p class="font-body text-body-md text-light-on-surface-variant">Kirim event WhatsApp real-time ke server Anda dengan tanda tangan HMAC-SHA256.</p>
+              <article class="um-card bg-light-surface-container-lowest border border-light-outline-variant rounded-xl p-5 flex flex-col gap-4">
+                <div class="flex flex-col gap-0.5">
+                  <div class="flex items-center gap-2"><h2 class="um-title font-headline text-light-on-surface">Endpoint Webhook</h2><span class="badge badge-muted">Segera</span></div>
+                  <p class="gd-subtitle">Kirim event WhatsApp real-time dengan tanda tangan HMAC-SHA256.</p>
                 </div>
-                <div class="flex flex-col gap-4 opacity-75">
-                  <div class="flex flex-col gap-1.5"><label class="font-label text-label-lg">Webhook URL (HTTPS)</label><input type="url" disabled placeholder="https://api.domainanda.id/webhooks/pibot" class="w-full h-10 px-3 rounded border border-light-outline-variant bg-light-surface-container-low font-mono text-mono-md" /></div>
-                  <div class="flex flex-col gap-1.5"><label class="font-label text-label-lg">Signing Secret</label><input type="text" disabled placeholder="whsec_..." class="w-full h-10 px-3 rounded border border-light-outline-variant bg-light-surface-container-low font-mono text-mono-md" /></div>
+                <div class="flex flex-col gap-3 opacity-75">
+                  <label class="um-field"><span>Webhook URL (HTTPS)</span><input type="url" disabled placeholder="https://api.domainanda.id/webhooks/pibot" class="um-input font-mono" /></label>
+                  <label class="um-field"><span>Signing Secret</span><input type="text" disabled placeholder="whsec_..." class="um-input font-mono" /></label>
                   <div class="flex flex-wrap gap-2">
-                    <button type="button" data-unsupported="Pengaturan Endpoint Webhook & pengiriman HMAC-SHA256 belum tersedia di backend server." class="h-9 px-4 rounded bg-light-surface-container border border-light-outline-variant text-light-on-surface-variant font-label text-label-lg">Simpan Webhook</button>
-                    <button type="button" data-unsupported="Endpoint Test Ping Webhook belum tersedia di backend server." class="h-9 px-4 rounded bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface-variant font-label text-label-lg">Kirim Test Ping</button>
+                    <button type="button" data-unsupported="Pengaturan Endpoint Webhook & pengiriman HMAC-SHA256 belum tersedia di backend server." class="gd-btn gd-btn-secondary um-btn-sm">Simpan Webhook</button>
+                    <button type="button" data-unsupported="Endpoint Test Ping Webhook belum tersedia di backend server." class="gd-btn gd-btn-secondary um-btn-sm">Kirim Test Ping</button>
                   </div>
                 </div>
               </article>

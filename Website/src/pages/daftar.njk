@@ -10,22 +10,33 @@ bodyClass: "auth-page"
     <main class="auth-shell" id="konten">
       <section class="auth-showcase" aria-labelledby="auth-welcome-title">
         <a class="brand auth-brand" href="index.html" aria-label="Pibot, beranda">
-          <span class="brand-mark" aria-hidden="true"><img src="logos/logo.svg" alt="" width="38" height="38" /></span>
+          <span class="brand-mark" aria-hidden="true"><img src="logos/logo.svg" alt="" width="52" height="52" /></span>
           <span class="brand-name">Pibot<span>.id</span></span>
         </a>
-        <div class="auth-art" aria-hidden="true">
-          <span class="auth-art-ring auth-art-ring-one"></span>
-          <span class="auth-art-ring auth-art-ring-two"></span>
-          <span class="auth-art-orb auth-art-orb-one"></span>
-          <span class="auth-art-orb auth-art-orb-two"></span>
-          <div class="auth-chat-card"><span class="auth-chat-label">PIBOT</span><strong>Grup lebih rapi,<br />chat lebih hidup.</strong><span class="auth-chat-status"><i></i> Moderasi aktif</span></div>
+
+        <div class="auth-showcase-main">
+          <h1 id="auth-welcome-title">Coba gratis di satu<br />grup WhatsApp.</h1>
+          <p class="auth-showcase-desc">Tautkan nomor langsung dari browser, tanpa perlu sewa server.</p>
         </div>
-        <div class="auth-showcase-copy">
-          <p class="auth-kicker">BOT WHATSAPP UNTUK KOMUNITAS</p>
-          <h1 id="auth-welcome-title">Mulai dari sini.</h1>
-          <p>Buat akun untuk mengelola grup dan aktivitas komunitas dengan lebih mudah.</p>
-        </div>
-        <p class="auth-showcase-foot">PIBOT <span>·</span> TEMAN UNTUK KOMUNITASMU</p>
+
+        <p class="auth-showcase-foot"><a href="index.html">Kembali ke beranda</a></p>
+
+        <svg class="auth-watermark" viewBox="0 0 686 529" fill="none" aria-hidden="true">
+          <path d="M 59,143 H 42 A 32,32 0 0 0 10,175 V 260 A 32,32 0 0 0 42,292 H 59 Z" fill="currentColor" />
+          <path d="M 627,143 H 644 A 32,32 0 0 1 676,175 V 260 A 32,32 0 0 1 644,292 H 627 Z" fill="currentColor" />
+          <rect x="80" y="10" width="526" height="415" rx="85" ry="85" fill="currentColor" />
+          <path d="M 170,415 V 519 L 286,425 Z" fill="currentColor" />
+          <rect x="189" y="155" width="66" height="109" rx="33" ry="33" fill="#013220" />
+          <rect x="431" y="155" width="66" height="109" rx="33" ry="33" fill="#013220" />
+          <path d="M 275,312 Q 343,360 411,312" stroke="#013220" stroke-width="18" stroke-linecap="round" fill="none" />
+        </svg>
+
+        <svg class="auth-wave-divider auth-wave-desktop" viewBox="0 0 96 900" preserveAspectRatio="none" aria-hidden="true">
+          <path d="M96,0 L48,0 C12,130 82,250 42,410 C8,548 80,710 38,900 L96,900 Z" fill="#ffffff" />
+        </svg>
+        <svg class="auth-wave-divider auth-wave-mobile" viewBox="0 0 900 48" preserveAspectRatio="none" aria-hidden="true">
+          <path d="M0,48 L0,22 C160,44 300,2 470,24 C630,44 760,8 900,26 L900,48 Z" fill="#ffffff" />
+        </svg>
       </section>
 
       <section class="auth-panel" aria-labelledby="register-title">
@@ -45,12 +56,8 @@ bodyClass: "auth-page"
             </button>
           </div>
 
-          <div class="auth-divider"><span>ATAU LEWAT EMAIL</span></div>
+          <div class="auth-divider"><span>ATAU</span></div>
           <form class="auth-form" id="register-form" data-auth-form data-feedback="register-feedback" data-form-kind="register">
-            <div class="auth-field">
-              <label for="register-name">Nama lengkap</label>
-              <input id="register-name" name="name" type="text" autocomplete="name" minlength="2" placeholder="Nama kamu atau nama komunitas" required />
-            </div>
             <div class="auth-field">
               <label for="register-email">Email</label>
               <input id="register-email" name="email" type="email" autocomplete="email" placeholder="nama@email.com" required />
@@ -62,20 +69,13 @@ bodyClass: "auth-page"
                 <button class="auth-password-toggle" type="button" aria-label="Tampilkan kata sandi" aria-pressed="false" aria-controls="register-password">Tampilkan</button>
               </div>
             </div>
-            <div class="auth-field auth-confirm-field" id="register-confirm-field" hidden>
-              <label for="register-password-confirm">Ulangi kata sandi</label>
-              <div class="auth-password">
-                <input id="register-password-confirm" name="password-confirm" type="password" autocomplete="new-password" minlength="8" placeholder="Ulangi kata sandi" />
-                <button class="auth-password-toggle" type="button" aria-label="Tampilkan kata sandi" aria-pressed="false" aria-controls="register-password-confirm">Tampilkan</button>
-              </div>
-            </div>
             <label class="auth-consent" for="register-consent">
               <input id="register-consent" name="terms" type="checkbox" required />
               <span>Dengan membuat akun, saya menyetujui <a href="syarat-ketentuan.html">Syarat &amp; Ketentuan</a> serta <a href="kebijakan-privasi.html">Kebijakan Privasi</a>.</span>
             </label>
             <button class="button button-primary button-full auth-submit" type="submit">Buat akun</button>
             <div class="auth-panel-switch">Sudah punya akun? <a href="login.html" data-preserve-plan="login">Masuk</a></div>
-            <p class="auth-feedback" id="register-feedback" aria-live="polite">Buat akun untuk langsung mengakses dashboard penyewa.</p>
+            <p class="auth-feedback" id="register-feedback" aria-live="polite"></p>
           </form>
         </div>
       </section>

@@ -24,19 +24,19 @@ if errorlevel 1 (
 
 echo [2/3] Membangun binary Go ke Website\.runtime...
 if not exist "Website\.runtime" mkdir "Website\.runtime"
-go build -o "Website\.runtime\pibot-api.exe" ./Website/api/cmd
+go build -trimpath -ldflags="-s -w" -o "Website\.runtime\pibot-api.exe" ./Website/api/cmd
 if errorlevel 1 (
     echo [ERROR] Gagal build pibot-api.exe. Pastikan proses lama sudah ditutup.
     pause
     exit /b 1
 )
-go build -o "Website\.runtime\pibot-telegram.exe" ./Telegram/cmd
+go build -trimpath -ldflags="-s -w" -o "Website\.runtime\pibot-telegram.exe" ./Telegram/cmd
 if errorlevel 1 (
     echo [ERROR] Gagal build pibot-telegram.exe. Pastikan proses lama sudah ditutup.
     pause
     exit /b 1
 )
-go build -o "Website\.runtime\pibot-wa.exe" ./Whatsapp/cmd/bot
+go build -trimpath -ldflags="-s -w" -o "Website\.runtime\pibot-wa.exe" ./Whatsapp/cmd/bot
 if errorlevel 1 (
     echo [ERROR] Gagal build pibot-wa.exe. Pastikan proses lama sudah ditutup.
     pause
@@ -44,7 +44,7 @@ if errorlevel 1 (
 )
 
 if not exist "Owner\.runtime" mkdir "Owner\.runtime"
-go build -o "Owner\.runtime\pibot-owner.exe" ./Owner/api/cmd
+go build -trimpath -ldflags="-s -w" -o "Owner\.runtime\pibot-owner.exe" ./Owner/api/cmd
 if errorlevel 1 (
     echo [ERROR] Gagal build Owner API.
     exit /b 1

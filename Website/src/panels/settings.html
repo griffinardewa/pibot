@@ -4,7 +4,7 @@
               <button type="button" role="tab" class="subtab-btn h-10 px-4 border-b-2 border-transparent text-light-on-surface-variant hover:text-light-on-surface font-label text-label-lg whitespace-nowrap" data-subtab="responses">Gaya &amp; Respons</button>
               <button type="button" role="tab" class="subtab-btn h-10 px-4 border-b-2 border-transparent text-light-on-surface-variant hover:text-light-on-surface font-label text-label-lg whitespace-nowrap" data-subtab="antiban">Keamanan</button>
               <button type="button" role="tab" class="subtab-btn h-10 px-4 border-b-2 border-transparent text-light-on-surface-variant hover:text-light-on-surface font-label text-label-lg whitespace-nowrap" data-subtab="notifications">Jadwal &amp; Notifikasi</button>
-              <button type="button" role="tab" hidden class="subtab-btn h-10 px-4 border-b-2 border-transparent text-light-on-surface-variant hover:text-light-on-surface font-label text-label-lg whitespace-nowrap" data-subtab="cmds">Manajer Perintah</button>
+              <button type="button" role="tab" class="subtab-btn h-10 px-4 border-b-2 border-transparent text-light-on-surface-variant hover:text-light-on-surface font-label text-label-lg whitespace-nowrap" data-subtab="cmds">Manajer Perintah</button>
               <button type="button" role="tab" hidden class="subtab-btn h-10 px-4 border-b-2 border-transparent text-light-on-surface-variant hover:text-light-on-surface font-label text-label-lg whitespace-nowrap" data-subtab="ai">AI Asisten</button>
             </div>
             <!-- Sub-tab: AI Asisten (botku.id parity, Belum ada dibot) -->
@@ -14,26 +14,23 @@
                   <div class="flex flex-col gap-1">
                     <div class="flex items-center gap-2 flex-wrap">
                       <h2 class="font-headline text-headline-md text-light-on-surface">AI Asisten &amp; Kredit AI</h2>
-                      <span class="pb-badge-unimplemented">Belum ada dibot</span>
+                      <span class="badge badge-muted">Segera Hadir</span>
                     </div>
-                    <p class="font-body text-body-md text-light-on-surface-variant">Aktifkan asisten AI di chat pribadi atau grup, atur persona balasan, dan pantau pemakaian kredit AI.</p>
+                    <p class="gd-subtitle">Persona balasan otomatis cerdas dan pemakaian kredit AI.</p>
                   </div>
                   <div class="px-4 py-2 rounded-lg border border-light-outline-variant bg-light-surface-container-low text-right">
                     <span class="block font-label text-[11px] text-light-on-surface-variant">Sisa Kredit AI</span>
                     <strong class="font-headline text-[20px] tabular-nums text-light-on-surface">0</strong>
                   </div>
                 </div>
-                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4 items-stretch">
                   <div class="flex flex-col gap-1.5">
                     <label class="font-label text-label-sm text-light-on-surface">Persona / Instruksi Sistem</label>
-                    <textarea rows="3" disabled placeholder="Contoh: Kamu adalah asisten admin grup yang ramah, ringkas, dan menjawab dalam bahasa Indonesia." class="px-3 py-2 rounded-lg border border-light-outline-variant bg-light-surface-container-low font-body text-body-md opacity-75"></textarea>
+                    <textarea rows="3" disabled placeholder="Contoh: Kamu adalah asisten admin grup yang ramah dan ringkas." class="um-textarea opacity-70 flex-1"></textarea>
                   </div>
-                  <div class="flex flex-col gap-3 justify-between p-4 rounded-xl border border-light-outline-variant bg-light-surface-container-low">
-                    <div>
-                      <div class="font-label text-[14px] font-semibold text-light-on-surface">Pemicu Perintah AI</div>
-                      <p class="font-body text-[12.5px] text-light-on-surface-variant mt-1">Gunakan perintah <code>.ai</code> atau mention bot secara otomatis saat fitur ini sudah aktif di mesin bot WA.</p>
-                    </div>
-                    <span class="pb-badge-unimplemented self-start">Belum ada dibot</span>
+                  <div class="flex flex-col gap-2 justify-center p-4 rounded-xl border border-light-outline-variant bg-light-surface-container-low">
+                    <div class="font-label text-[13.5px] font-semibold text-light-on-surface">Pemicu Perintah AI</div>
+                    <p class="gd-subtitle">Ketik <code>.ai</code> atau mention bot setelah fitur aktif.</p>
                   </div>
                 </div>
               </article>
@@ -46,7 +43,7 @@
                   <div>
                     <div class="flex items-center gap-2 flex-wrap">
                       <h2 class="um-title font-headline text-light-on-surface">Manajer perintah</h2>
-                      <span data-need-backend class="pb-badge-unimplemented">Belum ada dibot</span>
+                      <span data-need-backend class="badge badge-muted">Segera Hadir</span>
                       <span id="cmd-count" class="gd-subtitle tabular-nums"></span>
                     </div>
                     <p class="gd-subtitle">Aktifkan atau batasi akses tiap perintah bot.</p>
@@ -123,20 +120,32 @@
 
               <div class="set-features-layout">
                 <article class="um-card bg-light-surface-container-lowest border border-light-outline-variant rounded-xl p-5 shadow-sm flex flex-col gap-3 min-w-0">
-                  <header class="um-header">
-                    <div class="gd-segmented" role="tablist" aria-label="Kategori fitur bot">
-                      <button type="button" role="tab" class="gd-seg-btn is-active" aria-selected="true" data-feat-tab="all">Semua</button>
-                      <button type="button" role="tab" class="gd-seg-btn" aria-selected="false" data-feat-tab="sticker">Stiker</button>
-                      <button type="button" role="tab" class="gd-seg-btn" aria-selected="false" data-feat-tab="downloader">Downloader</button>
-                      <button type="button" role="tab" class="gd-seg-btn" aria-selected="false" data-feat-tab="pdf">PDF</button>
-                      <button type="button" role="tab" class="gd-seg-btn" aria-selected="false" data-feat-tab="util">Utilitas</button>
-                    </div>
-                    <div class="flex items-center gap-2.5 flex-wrap">
-                      <span id="feat-count" class="feat-count tabular-nums" aria-live="polite"></span>
+                  <header class="um-header feat-toolbar">
+                    <div class="feat-search-row">
+                      <details class="feat-menu-wrap group-more">
+                        <summary class="gd-icon-btn feat-menu-btn" aria-label="Kategori fitur bot" title="Pilih kategori fitur">
+                          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <line x1="4" y1="7" x2="20" y2="7" />
+                            <line x1="4" y1="12" x2="20" y2="12" />
+                            <line x1="4" y1="17" x2="20" y2="17" />
+                          </svg>
+                        </summary>
+                        <div class="gd-menu-popover feat-menu-popover" role="tablist" aria-label="Kategori fitur bot">
+                          <button type="button" role="tab" class="feat-menu-item is-active" aria-selected="true" data-feat-tab="all">Semua</button>
+                          <button type="button" role="tab" class="feat-menu-item" aria-selected="false" data-feat-tab="sticker">Stiker</button>
+                          <button type="button" role="tab" class="feat-menu-item" aria-selected="false" data-feat-tab="downloader">Downloader</button>
+                          <button type="button" role="tab" class="feat-menu-item" aria-selected="false" data-feat-tab="pdf">PDF</button>
+                          <button type="button" role="tab" class="feat-menu-item" aria-selected="false" data-feat-tab="util">Utilitas</button>
+                        </div>
+                      </details>
                       <div class="group-search feat-search">
                         <span class="material-symbols-outlined" aria-hidden="true">search</span>
                         <input id="feat-search" type="search" aria-label="Cari fitur" placeholder="Cari fitur..." />
                       </div>
+                    </div>
+                    <div class="feat-meta">
+                      <span id="feat-active-label" class="feat-active-label">Semua</span>
+                      <span id="feat-count" class="feat-count tabular-nums" aria-live="polite"></span>
                     </div>
                   </header>
                   <div id="global-features-grid" class="gd-guards-grid"></div>
@@ -152,6 +161,12 @@
                         <span id="wa-preview-status" class="wa-header-status">online</span>
                       </div>
                       <span class="wa-preview-tag">Preview</span>
+                      <button type="button" class="wa-preview-close" data-wa-preview-close aria-label="Tutup pratinjau" title="Tutup">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                          <line x1="18" y1="6" x2="6" y2="18" />
+                          <line x1="6" y1="6" x2="18" y2="18" />
+                        </svg>
+                      </button>
                     </div>
                     <div class="wa-preview-roles" role="tablist" aria-label="Tampilan menu berdasarkan peran">
                       <button type="button" role="tab" class="wa-role-btn is-active" aria-selected="true" data-wa-role="member">Member</button>
@@ -170,6 +185,13 @@
                     </div>
                   </div>
                 </aside>
+                <div class="wa-preview-backdrop" data-wa-preview-close hidden></div>
+                <button type="button" id="btn-wa-preview-fab" class="wa-preview-fab" aria-label="Lihat pratinjau menu WhatsApp" title="Pratinjau menu WhatsApp" aria-expanded="false">
+                  <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z"/>
+                    <circle cx="12" cy="12" r="3"/>
+                  </svg>
+                </button>
               </div>
 
               <div class="msg-grid-2">
@@ -213,27 +235,13 @@
               </div>
 
               <!-- Cooldown Per-User (Not supported by bot yet) -->
-              <article class="um-card bg-light-surface-container-lowest border border-light-outline-variant rounded-xl p-5 shadow-sm flex flex-col gap-3">
-                <header class="um-header">
-                  <div>
-                    <div class="flex items-center gap-2 flex-wrap">
-                      <h2 class="um-title font-headline text-light-on-surface">Cooldown per member</h2>
-                      <span class="pb-badge-unimplemented">Segera Hadir</span>
-                    </div>
-                    <p class="gd-subtitle">Batasi jeda pemakaian perintah per member (detik).</p>
-                  </div>
-                </header>
-                <div class="set-cooldown-grid items-end">
-                  <label class="um-field">
-                    <span>Target grup</span>
-                    <select class="group-picker um-input" disabled></select>
-                  </label>
-                  <label class="um-field">
-                    <span>Jeda (detik)</span>
-                    <input type="number" value="5" disabled class="um-input font-mono" />
-                  </label>
-                  <button type="button" data-unsupported="Pengaturan jeda perintah per member sedang dalam pengembangan. Sementara waktu, gunakan Batas Kecepatan di tab Anti-Ban & Antrean." class="gd-btn gd-btn-secondary">Simpan</button>
+              <article class="um-card v3-soon-strip bg-light-surface-container-lowest border border-light-outline-variant rounded-xl">
+                <div class="flex items-center gap-2.5 min-w-0 flex-wrap">
+                  <span class="badge badge-muted shrink-0">Segera Hadir</span>
+                  <strong class="font-label text-[13px] font-semibold text-light-on-surface">Cooldown per member</strong>
+                  <span class="gd-subtitle">Jeda pemakaian perintah per member. Sementara gunakan Batas Kecepatan di pengaturan Keamanan.</span>
                 </div>
+                <button type="button" data-unsupported="Pengaturan jeda perintah per member sedang dalam pengembangan. Sementara waktu, gunakan Batas Kecepatan di pengaturan Keamanan." class="gd-btn gd-btn-secondary um-btn-sm shrink-0">Info</button>
               </article>
             </div>
 
@@ -287,7 +295,7 @@
                       <option value="maintenance">maintenance</option>
                       <option value="unregistered">unregistered</option>
                       <option value="expired">expired</option>
-                      <option value="Pesan Gagal Umum">Pesan Gagal Umum</option>
+                      <option value="error_generic">Pesan Gagal Umum</option>
                     </select>
                   </div>
                   <div class="flex flex-col gap-1.5">
@@ -488,7 +496,7 @@
                     <div class="flex flex-col gap-1">
                       <div class="flex items-center gap-2 flex-wrap">
                         <h2 class="font-headline text-light-on-surface">Jam Operasional</h2>
-                        <span data-need-backend class="pb-badge-unimplemented">Belum ada dibot</span>
+                        <span data-need-backend class="badge badge-muted">Segera Hadir</span>
                       </div>
                       <p class="font-body text-body-md text-light-on-surface-variant">Atur kapan bot aktif membalas. Di luar jam ini bot bisa diam atau mengirim pesan otomatis.</p>
                     </div>

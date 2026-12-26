@@ -1,4 +1,4 @@
-import { apiFetch } from "./api.js";
+import { apiFetch, captureProfileView } from "./api.js";
 import { state } from "./state.js";
 import { $, $$, esc, showToast } from "./ui.js";
 import { renderDashboardHtml } from "./render.js";
@@ -101,7 +101,8 @@ function renderOrders() {
             ${o.status === "new" || o.status === "awaiting_payment" ? `<button type="button" class="gd-btn gd-btn-primary um-btn-sm" data-order-status="${o.id}" data-next="paid">Konfirmasi Bayar</button>` : ""}
             ${o.status === "paid" ? `<button type="button" class="gd-btn gd-btn-secondary um-btn-sm" data-order-ship="${o.id}">Input Resi</button>` : ""}
             ${o.status === "shipped" ? `<button type="button" class="gd-btn gd-btn-secondary um-btn-sm" data-order-status="${o.id}" data-next="completed">Selesai</button>` : ""}
-            <button type="button" class="gd-btn gd-btn-secondary um-btn-sm" data-goto="inbox" title="Buka Inbox CS">Chat</button>
+            ${o.status === "new" || o.status === "awaiting_payment" || o.status === "paid" ? `<button type="button" class="gd-btn um-btn-danger um-btn-sm" data-order-status="${o.id}" data-next="cancelled">Batal</button>` : ""}
+            <button type="button" class="gd-btn gd-btn-secondary um-btn-sm" data-order-chat="${esc(o.customer_phone || "")}" data-goto="inbox" title="Buka Inbox CS">Chat</button>
           </td>
         </tr>`;
       })
@@ -132,12 +133,24 @@ function bindEvents() {
       return;
     }
 
+    const chatBtn = e.target.closest?.("[data-order-chat]");
+    if (chatBtn) {
+      const phone = chatBtn.dataset.orderChat || "";
+      if (phone) {
+        try { sessionStorage.setItem("pibot_open_inbox_jid", phone); } catch {}
+      }
+      return;
+    }
+
     const statusBtn = e.target.closest?.("[data-order-status]");
     if (statusBtn && state.activeSessionId) {
       const id = Number(statusBtn.dataset.orderStatus);
       const o = allOrders.find((x) => x.id === id);
       if (!o) return;
       const next = statusBtn.dataset.next;
+      if (next === "cancelled" && !window.confirm(`Batalkan pesanan ${o.invoice_no}? Stok produk akan dikembalikan.`)) {
+        return;
+      }
       statusBtn.disabled = true;
       try {
         const { data } = await apiFetch(
@@ -148,7 +161,7 @@ function bindEvents() {
           }
         );
         if (data.ok) {
-          showToast("Status pesanan diperbarui.");
+          showToast(data.notified ? "Status diperbarui & notifikasi WA dikirim." : "Status pesanan diperbarui.");
           loadOrdersSection();
         } else {
           showToast(data.error || "Gagal memperbarui pesanan.", true);
@@ -219,7 +232,9 @@ function bindEvents() {
 export async function loadOrdersSection() {
   bindEvents();
   if (!state.activeSessionId) return;
+  const isCurrent = captureProfileView();
   const { data } = await apiFetch(`/api/bots/${encodeURIComponent(state.activeSessionId)}/orders?status=all`);
+  if (!isCurrent()) return;
   if (data.ok) {
     allOrders = data.orders || [];
     renderOrders();

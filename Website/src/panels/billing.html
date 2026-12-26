@@ -100,8 +100,6 @@
                 <div class="statistics-activity-body">
                   <div class="statistics-plot">
                     <div id="statistics-chart" class="statistics-chart" aria-label="Grafik pesan harian"></div>
-                    <div class="statistics-legend"><span>Pesan masuk</span><span>Pesan keluar</span></div>
-                    <p id="statistics-history-note" class="statistics-history-note" role="status"></p>
                   </div>
                   <div id="statistics-period-summary" class="statistics-period-summary"></div>
                 </div>
@@ -138,47 +136,11 @@
                 </article>
               </div>
 
-              <!-- Advanced metrics awaiting backend tracking (honest empty states) -->
-              <article class="um-card bg-light-surface-container-lowest border border-light-outline-variant rounded-xl p-5 flex flex-col gap-3">
-                <header class="um-header">
-                  <div>
-                    <div class="flex items-center gap-2 flex-wrap">
-                      <h2 class="um-title font-headline text-light-on-surface">Metrik lanjutan</h2>
-                      <span data-need-backend class="pb-badge-unimplemented">Segera Hadir</span>
-                    </div>
-                    <p class="gd-subtitle">Akan terisi otomatis setelah pencatatan backend diaktifkan.</p>
-                  </div>
-                </header>
-                <div class="stat-advanced-grid">
-                  <div class="stat-adv-cell">
-                    <span>Jam tersibuk (24×7)</span>
-                    <strong>Belum tercatat</strong>
-                  </div>
-                  <div class="stat-adv-cell">
-                    <span>Moderasi otomatis</span>
-                    <strong>Belum tercatat</strong>
-                    <small>Anti link · spam · kata kasar · kick</small>
-                  </div>
-                  <div class="stat-adv-cell">
-                    <span>Pertumbuhan member</span>
-                    <strong>Belum tercatat</strong>
-                    <small>Masuk vs keluar grup</small>
-                  </div>
-                  <div class="stat-adv-cell">
-                    <span>Error detail perintah</span>
-                    <strong>Belum tercatat</strong>
-                    <small>Timeout · link gagal · limit habis</small>
-                  </div>
-                  <div class="stat-adv-cell">
-                    <span>Latency engine WA</span>
-                    <strong>Belum tercatat</strong>
-                    <small>Waktu dari pesan masuk ke balasan</small>
-                  </div>
-                  <div class="stat-adv-cell">
-                    <span>Efektivitas broadcast</span>
-                    <strong>Belum tercatat</strong>
-                    <small>Terkirim vs gagal tiap siaran</small>
-                  </div>
+              <!-- Compact upcoming metrics row -->
+              <article class="um-card bg-light-surface-container-lowest border border-light-outline-variant rounded-xl px-5 py-3 flex flex-wrap items-center justify-between gap-2">
+                <div class="flex items-center gap-2 flex-wrap">
+                  <span class="badge badge-muted">Segera Hadir</span>
+                  <span class="text-[12.5px] text-light-on-surface-variant">Metrik lanjutan: Jam tersibuk · Moderasi otomatis · Pertumbuhan member · Error perintah · Latency · Efektivitas broadcast</span>
                 </div>
               </article>
             </div>

@@ -187,7 +187,7 @@ func MaxGroupsForPlan(planCode string) int {
 	switch {
 	case strings.HasPrefix(p, "max"):
 		return 100
-	case strings.HasPrefix(p, "pro"), p == "paid":
+	case strings.HasPrefix(p, "pro"):
 		return 20
 	default:
 		return 2

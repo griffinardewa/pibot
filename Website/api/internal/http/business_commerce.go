@@ -3,11 +3,13 @@ package httpapi
 import (
 	"encoding/json"
 	"errors"
+	"fmt"
 	"net/http"
 	"strconv"
 	"strings"
 
 	"pibot/shared/core/business"
+	"pibot/shared/core/messaging"
 )
 
 func (h *apiHandler) registerBusinessCommerce(mux *http.ServeMux, store *business.Store) {
@@ -246,6 +248,62 @@ func (h *apiHandler) registerBusinessCommerce(mux *http.ServeMux, store *busines
 			writeError(w, http.StatusInternalServerError, "db_error", err.Error())
 			return
 		}
-		writeJSON(w, http.StatusOK, map[string]any{"ok": true, "order": o})
+		notified := false
+		if h.messages != nil {
+			targetJID := phoneToWAJID(o.CustomerPhone)
+			if targetJID != "" {
+				if msg := formatOrderStatusNotice(o); msg != "" {
+					idemKey := fmt.Sprintf("order_status:%d:%s:%s", o.ID, o.Status, strings.TrimSpace(o.TrackingNo))
+					if _, enqErr := h.messages.Enqueue(r.Context(), messaging.Request{
+						TenantID:       actor.TenantID,
+						BotID:          botID,
+						Target:         targetJID,
+						Type:           "text",
+						Body:           msg,
+						Source:         "order_status",
+						IdempotencyKey: idemKey,
+					}); enqErr == nil {
+						notified = true
+					}
+				}
+			}
+		}
+		writeJSON(w, http.StatusOK, map[string]any{"ok": true, "order": o, "notified": notified})
 	})
+}
+
+func phoneToWAJID(phone string) string {
+	var b strings.Builder
+	for _, r := range phone {
+		if r >= '0' && r <= '9' {
+			b.WriteRune(r)
+		}
+	}
+	digits := b.String()
+	if len(digits) < 8 {
+		return ""
+	}
+	if strings.HasPrefix(digits, "0") {
+		digits = "62" + digits[1:]
+	}
+	return digits + "@s.whatsapp.net"
+}
+
+func formatOrderStatusNotice(o business.Order) string {
+	switch o.Status {
+	case "paid":
+		return fmt.Sprintf("Pembayaran untuk pesanan *%s* (%s) sudah kami konfirmasi. Pesanan segera diproses. Terima kasih! 🙏", o.InvoiceNo, business.FormatRupiah(o.Total))
+	case "shipped":
+		resi := strings.TrimSpace(strings.TrimSpace(o.Courier) + " " + strings.TrimSpace(o.TrackingNo))
+		if resi != "" {
+			return fmt.Sprintf("Pesanan *%s* sudah dikirim!\nResi: `%s`\nTerima kasih sudah berbelanja.", o.InvoiceNo, resi)
+		}
+		return fmt.Sprintf("Pesanan *%s* sudah dikirim! Terima kasih sudah berbelanja.", o.InvoiceNo)
+	case "completed":
+		return fmt.Sprintf("Pesanan *%s* telah selesai. Terima kasih sudah berbelanja bersama kami! 🙏", o.InvoiceNo)
+	case "cancelled":
+		return fmt.Sprintf("Pesanan *%s* telah dibatalkan. Jika ada pertanyaan, silakan ketik `admin`.", o.InvoiceNo)
+	default:
+		return ""
+	}
 }

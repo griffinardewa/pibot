@@ -98,7 +98,7 @@ func serializeOverview(d control.DashboardOverview) map[string]any {
 	return map[string]any{
 		"sessionId": b.ID,
 		"status": map[string]any{
-			"ok": true, "status": status, "phone": phone, "waJid": b.WAJID,
+			"ok": true, "status": status, "phone": phone, "waJid": b.WAJID, "avatarUrl": botAvatarURL(b.ID, b.WAJID),
 			"activeGroups": active, "activeUsers": d.Metrics.ActiveUsers, "uptimeSec": uptime,
 			"prefix": d.Policy.EffectivePrefix(), "scope": d.Policy.EffectiveScope(),
 			"maintenance": b.Status == "suspended", "policy": map[string]any{"owner_wa_jids": d.Policy.OwnerWAJIDs},

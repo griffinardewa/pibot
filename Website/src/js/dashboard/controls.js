@@ -227,19 +227,33 @@ export function initControls({ botAction, showToast, esc, fmtDate, state, ensure
 
   async function loadModLog() {
     const tbody = q("#ml-tbody");
-    const res = await call("modlog", { type: q("#ml-type").value, limit: 50 });
-    markReady("logs:modlog", Boolean(res.ok));
-    if (!res.ok) { setNote("logs:modlog", failMessage(res, "Riwayat moderasi")); tbody.innerHTML = emptyRow(5, "Belum ada data."); return; }
+    if (!tbody) return;
+    if (!state.activeSessionId) {
+      tbody.innerHTML = emptyRow(5, "Pilih bot terlebih dahulu.");
+      return;
+    }
+    const action = encodeURIComponent(q("#ml-type")?.value || "");
+    const { data } = await apiFetch(
+      `/api/bots/${encodeURIComponent(state.activeSessionId)}/moderation/logs?action=${action}&limit=50`
+    );
+    const ok = Boolean(data?.ok);
+    markReady("logs:modlog", ok);
+    if (!ok) {
+      setNote("logs:modlog", failMessage({ error: data?.error?.message || data?.error }, "Riwayat moderasi"));
+      tbody.innerHTML = emptyRow(5, "Belum ada data.");
+      return;
+    }
     setNote("logs:modlog", "");
-    const items = res.items || [];
+    const items = data.logs || data.items || [];
     tbody.innerHTML = items.length
       ? items.map((r) => {
-          const [label, cls] = MOD_LABEL[r.type] || [r.type || "-", "badge-muted"];
+          const kind = r.action || r.type || "";
+          const [label, cls] = MOD_LABEL[kind] || [kind || "-", "badge-muted"];
           return `<tr>
-            <td class="${TD} whitespace-nowrap text-light-on-surface-variant">${r.at ? text(fmtDate(r.at)) : "-"}</td>
+            <td class="${TD} whitespace-nowrap text-light-on-surface-variant">${r.created_at || r.at ? text(fmtDate(r.created_at || r.at)) : "-"}</td>
             <td class="${TD}"><span class="badge ${cls}">${text(label)}</span></td>
-            <td class="${TD}">${text(r.target || "-")}</td>
-            <td class="${TD} text-light-on-surface-variant">${text(r.group || "-")}</td>
+            <td class="${TD}">${text(r.user_jid || r.target || "-")}</td>
+            <td class="${TD} text-light-on-surface-variant">${text(r.group_jid || r.group || "-")}</td>
             <td class="${TD} text-light-on-surface-variant">${text(r.reason || r.actor || "-")}</td>
           </tr>`;
         }).join("")

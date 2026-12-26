@@ -69,7 +69,7 @@ func runManaged(ctx context.Context, cfg config.Config) {
 	if err != nil {
 		log.Fatalf("parse postgres pool config: %v", err)
 	}
-	poolCfg.MinConns = 2
+	poolCfg.MinConns = 1
 	poolCfg.MaxConns = int32(cfg.ControlDBConns)
 	poolCfg.MinConns = min(poolCfg.MinConns, poolCfg.MaxConns)
 	pool, err := pgxpool.NewWithConfig(ctx, poolCfg)
@@ -92,9 +92,9 @@ func runManaged(ctx context.Context, cfg config.Config) {
 	}
 	defer func() { _ = sqlDB.Close() }()
 	sqlDB.SetMaxOpenConns(cfg.SignalDBConns)
-	sqlDB.SetMaxIdleConns(cfg.SignalDBConns)
+	sqlDB.SetMaxIdleConns(min(2, cfg.SignalDBConns))
 	sqlDB.SetConnMaxLifetime(30 * time.Minute)
-	sqlDB.SetConnMaxIdleTime(10 * time.Minute)
+	sqlDB.SetConnMaxIdleTime(5 * time.Minute)
 
 	dbLog := waLog.Stdout("Database", cfg.LogLevel, true)
 	container := sqlstore.NewWithDB(sqlDB, "postgres", dbLog)
@@ -163,6 +163,7 @@ func runManaged(ctx context.Context, cfg config.Config) {
 	}
 	log.Printf("Pibot WhatsApp multi-session manager started (instance=%s)", cfg.InstanceID)
 
+	startedAt := time.Now().UTC()
 	var internalSrv *http.Server
 	if strings.TrimSpace(cfg.InternalAddr) != "" {
 		mux := http.NewServeMux()
@@ -174,6 +175,7 @@ func runManaged(ctx context.Context, cfg config.Config) {
 				"activeSessions":     mgr.ActiveCount(),
 				"settings_loaded_at": settingsMgr.Snapshot().LoadedAt,
 				"capacity":           mgr.Capacity(),
+				"runtime":            coreruntime.CollectSnapshot("whatsapp", startedAt, nil),
 			})
 		})
 		mux.HandleFunc("GET /internal/readyz", func(w http.ResponseWriter, r *http.Request) {
@@ -212,6 +214,7 @@ func runManaged(ctx context.Context, cfg config.Config) {
 			})
 		})
 		mux.HandleFunc("POST /internal/pair", pairHandler(cfg.InternalToken, mgr.PairDirect))
+		mux.HandleFunc("GET /internal/avatar", avatarHandler(cfg.InternalToken, mgr.GetBotAvatar))
 		internalSrv = &http.Server{
 			Addr:              cfg.InternalAddr,
 			Handler:           mux,

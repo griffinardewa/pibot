@@ -483,7 +483,7 @@ function bindMessaging() {
   on("#btn-q-clear", "click", async (_e, _el) => {
     if (!(await confirmAction({ title: "Bersihkan Antrean?", message: "Bersihkan semua pesan dalam antrean?", confirmText: "Bersihkan", danger: true }))) return;
     const res = await botAction("clearqueue", {});
-    if (res.ok) { showToast(`${res.cleared || 0} pesan dibersihkan.`); loadQueue(); }
+    if (res.ok) { showToast(`${res.canceled ?? res.cleared ?? 0} pesan dibersihkan.`); loadQueue(); }
   });
 
   // Logs & Queue Controls
@@ -496,7 +496,7 @@ function bindMessaging() {
   on("#btn-logs-flush-queue", "click", async (_e, _el) => {
     if (!(await confirmAction({ title: "Bersihkan Antrean?", message: "Bersihkan semua pesan dalam antrean?", confirmText: "Bersihkan", danger: true }))) return;
     const res = await botAction("clearqueue", {});
-    if (res.ok) { showToast(`${res.cleared || 0} pesan dibersihkan.`); loadQueue(); }
+    if (res.ok) { showToast(`${res.canceled ?? res.cleared ?? 0} pesan dibersihkan.`); loadQueue(); }
   });
   on("#btn-logs-q-pause", "click", async (_e, _el) => {
     const res = await botAction("pausequeue", {});

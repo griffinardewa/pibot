@@ -223,17 +223,70 @@ function confirmAction({
   });
 }
 
-let toastTimer;
+const MAX_TOASTS = 3;
+const TOAST_DURATION_MS = 3800;
+
+function dismissToast(el) {
+  if (!el || el.dataset.closing === "1") return;
+  el.dataset.closing = "1";
+  if (el._timerId) clearTimeout(el._timerId);
+  el.classList.remove("is-visible");
+  el.classList.add("is-leaving");
+  setTimeout(() => el.remove(), 240);
+}
+
 function showToast(message, isError = false) {
-  const toast = $("#dashboard-toast");
-  if (!toast) return;
-  toast.textContent = message;
-  toast.style.background = isError ? "#93000B" : "";
-  toast.hidden = false;
-  clearTimeout(toastTimer);
-  toastTimer = setTimeout(() => {
-    toast.hidden = true;
-  }, 3600);
+  const stack = $("#dashboard-toast");
+  if (!stack || !message) return;
+
+  // Keep stack tidy (max 3 visible)
+  const existing = Array.from(stack.querySelectorAll(".pb-toast:not([data-closing='1'])"));
+  if (existing.length >= MAX_TOASTS) {
+    dismissToast(existing[0]);
+  }
+
+  const toast = document.createElement("div");
+  toast.className = `pb-toast ${isError ? "is-error" : "is-success"}`;
+  toast.setAttribute("role", isError ? "alert" : "status");
+  toast.style.setProperty("--toast-duration", `${TOAST_DURATION_MS}ms`);
+
+  const iconSvg = isError
+    ? `<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 8v5"/><path d="M12 16.5h.01"/></svg>`
+    : `<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>`;
+
+  toast.innerHTML = `
+    <span class="pb-toast-icon" aria-hidden="true">${iconSvg}</span>
+    <span class="pb-toast-text">${esc(String(message))}</span>
+    <button type="button" class="pb-toast-close" aria-label="Tutup notifikasi">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+    </button>
+    <span class="pb-toast-progress" aria-hidden="true"></span>`;
+
+  toast.querySelector(".pb-toast-close")?.addEventListener("click", () => dismissToast(toast));
+
+  let remaining = TOAST_DURATION_MS;
+  let startedAt = Date.now();
+  const startTimer = () => {
+    startedAt = Date.now();
+    toast.classList.remove("is-paused");
+    if (toast._timerId) clearTimeout(toast._timerId);
+    toast._timerId = setTimeout(() => dismissToast(toast), remaining);
+  };
+  const pauseTimer = () => {
+    if (toast.dataset.closing === "1") return;
+    remaining = Math.max(400, remaining - (Date.now() - startedAt));
+    toast.classList.add("is-paused");
+    if (toast._timerId) clearTimeout(toast._timerId);
+  };
+
+  toast.addEventListener("pointerenter", pauseTimer);
+  toast.addEventListener("pointerleave", startTimer);
+  toast.addEventListener("focusin", pauseTimer);
+  toast.addEventListener("focusout", startTimer);
+
+  stack.appendChild(toast);
+  requestAnimationFrame(() => toast.classList.add("is-visible"));
+  startTimer();
 }
 
 function downloadBase64File(base64, filename, mime = "application/octet-stream") {

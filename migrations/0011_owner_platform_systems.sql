@@ -30,8 +30,7 @@ CREATE TABLE IF NOT EXISTS plans (
 );
 
 INSERT INTO plans (id, name, price_idr, duration_days, max_bots, daily_quota, is_active, sort_order) VALUES
-    ('free', 'Free Plan', 0, 0, 1, 50, TRUE, 1),
-    ('paid', 'Paid Plan', 25000, 30, 5, 1000, TRUE, 2)
+    ('free', 'Free Plan', 0, 0, 1, 50, TRUE, 1)
 ON CONFLICT (id) DO NOTHING;
 
 CREATE TABLE IF NOT EXISTS promo_codes (

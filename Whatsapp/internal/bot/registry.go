@@ -10,6 +10,7 @@ import (
 	"go.mau.fi/whatsmeow/types"
 	"go.mau.fi/whatsmeow/types/events"
 
+	"pibot/shared/core/tenant"
 	coreruntime "pibot/shared/core/runtime"
 )
 
@@ -170,10 +171,10 @@ func (s *Service) buildCommandSpecs() []FeatureSpec {
 		}},
 		{
 			Name:        ".menu",
-			Aliases:     []string{"/menu", "menu", ".help", "/help", "help"},
+			Aliases:     []string{"/menu", "menu", ".info", "/info", "info"},
 			FeatureKey:  "menu",
 			Category:    "Umum",
-			Usage:       ".menu atau .help <perintah>",
+			Usage:       ".menu atau .info <perintah>",
 			Description: "Tampilkan daftar perintah atau detail bantuan perintah tertentu",
 			Scope:       ScopeAll,
 			MinPlan:     "free",
@@ -1048,7 +1049,7 @@ func normalizeCommandWithPrefix(cmd, prefix string) string {
 	}
 	if strings.HasPrefix(trimmed, ".") || strings.HasPrefix(trimmed, "/") {
 		// Prevent old "." commands from triggering when a custom prefix (e.g. "!") is active,
-		// except bare aliases like "ping"/"menu"/"help" which don't carry a symbol prefix.
+		// except bare aliases like "ping"/"menu"/"info" which don't carry a symbol prefix.
 		return "\x00disabled:" + trimmed
 	}
 	return trimmed
@@ -1067,14 +1068,22 @@ func applyCommandPrefix(cmdName, prefix string) string {
 type menuAudience struct {
 	IsOwner bool
 	IsAdmin bool
+	Scope   CommandScope
 }
 
 func (s *Service) resolveMenuAudience(ctx context.Context, evt *events.Message) menuAudience {
 	if evt == nil {
 		return menuAudience{}
 	}
-	aud := menuAudience{IsOwner: s.allowSensitive(evt) == nil}
-	if !aud.IsOwner && evt.Info.IsGroup && s.client != nil {
+	inGroup := isGroupChat(evt)
+	aud := menuAudience{
+		IsOwner: s.allowSensitive(evt) == nil,
+		Scope:   ScopePrivate,
+	}
+	if inGroup {
+		aud.Scope = ScopeGroup
+	}
+	if !aud.IsOwner && inGroup && s.client != nil {
 		if info, err := s.client.GetGroupInfo(ctx, evt.Info.Chat); err == nil && info != nil {
 			aud.IsAdmin = isSenderGroupAdmin(info.Participants, evt)
 		}
@@ -1085,8 +1094,30 @@ func (s *Service) resolveMenuAudience(ctx context.Context, evt *events.Message) 
 func (s *Service) handleMenuOrHelp(ctx context.Context, evt *events.Message, arg string) {
 	qctx := quoteContext(evt)
 	specs := s.commandSpecs()
-	prefix := "."
 	guard := s.currentGuard()
+	if guard != nil && tenant.NormalizeBotMode(guard.Bot.BotMode) == tenant.BotModeBusiness {
+		prefix := guard.Policy.EffectivePrefix()
+		var b strings.Builder
+		b.WriteString("*Menu Bot Bisnis*\n")
+		b.WriteString("- `katalog` — Lihat daftar produk\n")
+		b.WriteString("- `cari <nama>` — Cari produk\n")
+		b.WriteString("- `order <KODE> <qty>` — Buat pesanan\n")
+		b.WriteString("- `admin` — Hubungi admin / CS\n")
+		fmt.Fprintf(&b, "- `%sresi <kurir> <no_resi>` — Cek resi\n", prefix)
+		fmt.Fprintf(&b, "- `%sping` — Cek status bot\n", prefix)
+		if isGroupChat(evt) {
+			b.WriteString("\n*Admin Grup*\n")
+			fmt.Fprintf(&b, "- `%sopen` / `%sclose` — Buka/tutup grup\n", prefix, prefix)
+			fmt.Fprintf(&b, "- `%snote` / `%snotelist` — Catatan grup\n", prefix, prefix)
+			fmt.Fprintf(&b, "- `%sgroupschedule` — Jadwal buka/tutup\n", prefix)
+		}
+		reply := applyPrefix(b.String(), s.cfg.ReplyPrefix)
+		if _, err := s.sendMessage(ctx, evt.Info.Chat, buildTextReply(reply, qctx)); err != nil {
+			s.log.Errorf("Failed to send business menu reply: %v", err)
+		}
+		return
+	}
+	prefix := "."
 	if guard != nil {
 		prefix = guard.Policy.EffectivePrefix()
 	}
@@ -1134,64 +1165,270 @@ func buildMenuFromSpecsWithPrefix(specs []FeatureSpec, prefix string, disabled [
 	return buildMenuFromSpecsForAudience(specs, prefix, disabled, menuAudience{}, "")
 }
 
+var menuShortDesc = map[string]string{
+	// Media
+	".sticker":      "Foto ke stiker",
+	".stickeraudio": "Video ke stiker audio (10 dtk)",
+	".addaudio":     "Tambah audio ke stiker",
+	".toimg":        "Stiker ke PNG",
+	".tovid":        "Stiker animasi/audio ke MP4",
+	".toaudio":      "Ekstrak MP3 dari video",
+	".vn":           "Ekstrak audio ke Voice Note",
+	".meme":         "Teks meme ke gambar",
+	".smeme":        "Stiker meme dari foto/stiker",
+	".brat":         "Stiker teks brat",
+	".bratvid":      "Stiker brat animasi",
+	".qc":           "Stiker kutipan chat",
+	".mix":          "Gabung 2 emoji jadi stiker",
+
+	// Downloader
+	".x":     "Media X / Twitter",
+	".tt":    "TikTok (no WM, slide, audio)",
+	".yt":    "YouTube MP4 / MP3 (maks 10 mnt)",
+	".th":    "Video / foto Threads",
+	".fb":    "Video / Reels Facebook",
+	".ig":    "Reels, video, foto Instagram",
+	".spoti": "Audio MP3 Spotify",
+	".mf":    "File MediaFire (maks 50 MB)",
+
+	// Utilitas
+	".qr":           "Buat QR Code",
+	".scanqr":       "Baca QR Code",
+	".topdf":        "Foto/album ke PDF",
+	".pdftoimg":     "PDF ke PNG (maks 10 hal)",
+	".pdfmerge":     "Gabung PDF (maks 15 file)",
+	".pdfhapus":     "Hapus halaman PDF",
+	".pdfsplit":     "Pisah halaman PDF",
+	".resi":         "Lacak paket",
+	".kurir":        "Daftar kode kurir",
+	".remind":       "Buat pengingat pribadi",
+	".reminders":    "Lihat pengingat pribadi",
+	".remindcancel": "Batalkan pengingat pribadi",
+
+	// Grup - Info & Tag
+	".groupinfo":  "Info grup & proteksi",
+	".rules":      "Lihat aturan grup",
+	".setrules":   "Atur aturan grup _(admin)_",
+	".members":    "Daftar anggota",
+	".memberinfo": "Info anggota",
+	".topmember":  "Statistik anggota aktif",
+	".inactive":   "Anggota pasif",
+	".tagadmin":   "Panggil semua admin",
+	".hidetag":    "Tag semua tanpa daftar _(admin)_",
+	".tagall":     "Tag semua dengan daftar _(admin)_",
+
+	// Grup - Catatan
+	".note":     "Lihat note",
+	".notelist": "Daftar note",
+	".noteadd":  "Simpan note",
+	".notedel":  "Hapus note",
+
+	// Grup - Moderasi & Akses
+	".report":        "Laporkan pesan",
+	".warnings":      "Riwayat peringatan",
+	".warn":          "Beri peringatan _(admin)_",
+	".unwarn":        "Cabut/reset peringatan _(admin)_",
+	".mute":          "Batasi akses bot",
+	".unmute":        "Cabut mute bot",
+	".delete":        "Hapus pesan anggota _(admin)_",
+	".kick":          "Keluarkan anggota _(admin)_",
+	".promote":       "Jadikan admin _(admin)_",
+	".demote":        "Cabut admin _(admin)_",
+	".open":          "Buka chat grup _(admin)_",
+	".close":         "Tutup chat grup _(admin)_",
+	".groupschedule": "Jadwal buka/tutup grup",
+	".linkgroup":     "Lihat tautan grup",
+	".resetlink":     "Reset tautan grup",
+	".joinrequests":  "Daftar permintaan masuk",
+	".joinapproval":  "Atur persetujuan masuk",
+	".approve":       "Setujui permintaan masuk",
+	".reject":        "Tolak permintaan masuk",
+
+	// Umum
+	".menu":        "Daftar perintah & bantuan",
+	".ping":        "Cek respons bot",
+	".status":      "Runtime, memori & antrean",
+	".quota":       "Sisa kuota harian",
+	".subscribe":   "Langganan pengumuman pribadi",
+	".unsubscribe": "Berhenti terima pengumuman",
+	".ban":         "Blokir nomor/grup _(owner)_",
+	".unban":       "Buka blokir nomor/grup _(owner)_",
+}
+
+var groupMenuSectionOf = map[string]string{
+	".groupinfo":     "Info & Tag",
+	".rules":         "Info & Tag",
+	".setrules":      "Info & Tag",
+	".members":       "Info & Tag",
+	".memberinfo":    "Info & Tag",
+	".topmember":     "Info & Tag",
+	".inactive":      "Info & Tag",
+	".tagadmin":      "Info & Tag",
+	".hidetag":       "Info & Tag",
+	".tagall":        "Info & Tag",
+	".note":          "Catatan",
+	".notelist":      "Catatan",
+	".noteadd":       "Catatan",
+	".notedel":       "Catatan",
+	".report":        "Moderasi & Akses",
+	".warnings":      "Moderasi & Akses",
+	".warn":          "Moderasi & Akses",
+	".unwarn":        "Moderasi & Akses",
+	".mute":          "Moderasi & Akses",
+	".unmute":        "Moderasi & Akses",
+	".delete":        "Moderasi & Akses",
+	".kick":          "Moderasi & Akses",
+	".promote":       "Moderasi & Akses",
+	".demote":        "Moderasi & Akses",
+	".open":          "Moderasi & Akses",
+	".close":         "Moderasi & Akses",
+	".groupschedule": "Moderasi & Akses",
+	".linkgroup":     "Moderasi & Akses",
+	".resetlink":     "Moderasi & Akses",
+	".joinrequests":  "Moderasi & Akses",
+	".joinapproval":  "Moderasi & Akses",
+	".approve":       "Moderasi & Akses",
+	".reject":        "Moderasi & Akses",
+}
+
+var groupMenuOrder = map[string][]string{
+	"Info & Tag":       {".groupinfo", ".rules", ".setrules", ".members", ".memberinfo", ".topmember", ".inactive", ".tagadmin", ".hidetag", ".tagall"},
+	"Catatan":          {".note", ".notelist", ".noteadd", ".notedel"},
+	"Moderasi & Akses": {".report", ".warnings", ".warn", ".unwarn", ".mute", ".unmute", ".delete", ".kick", ".promote", ".demote", ".open", ".close", ".groupschedule", ".linkgroup", ".resetlink", ".joinrequests", ".joinapproval", ".approve", ".reject"},
+}
+
+func formatMenuLine(spec FeatureSpec, prefix string) string {
+	desc := menuShortDesc[spec.Name]
+	if desc == "" {
+		desc = spec.Description
+	}
+	return fmt.Sprintf("- `%s` — %s", applyCommandPrefix(spec.Name, prefix), desc)
+}
+
+func writeGroupSubsections(b *strings.Builder, specs []FeatureSpec, prefix string) {
+	sections := []string{"Info & Tag", "Catatan", "Moderasi & Akses", "Lainnya"}
+	byName := make(map[string]FeatureSpec, len(specs))
+	extras := make(map[string][]FeatureSpec)
+	for _, spec := range specs {
+		if _, ok := groupMenuSectionOf[spec.Name]; ok {
+			byName[spec.Name] = spec
+		} else {
+			extras["Lainnya"] = append(extras["Lainnya"], spec)
+		}
+	}
+	for _, sec := range sections {
+		var lines []string
+		for _, name := range groupMenuOrder[sec] {
+			if spec, ok := byName[name]; ok {
+				lines = append(lines, formatMenuLine(spec, prefix))
+			}
+		}
+		for _, spec := range extras[sec] {
+			lines = append(lines, formatMenuLine(spec, prefix))
+		}
+		if len(lines) == 0 {
+			continue
+		}
+		fmt.Fprintf(b, "_%s_\n", sec)
+		b.WriteString(strings.Join(lines, "\n"))
+		b.WriteString("\n\n")
+	}
+}
+
 func buildMenuFromSpecsForAudience(specs []FeatureSpec, prefix string, disabled []string, aud menuAudience, section string) string {
-	categories := []string{"Media", "Downloader", "Utilitas", "Grup", "Umum"}
 	disabledSet := make(map[string]bool, len(disabled))
 	for _, d := range disabled {
 		disabledSet[strings.ToLower(strings.TrimSpace(d))] = true
 	}
+
+	switch section {
+	case "admin":
+		return buildAdminMenuFromSpecs(specs, prefix, disabledSet)
+	case "owner":
+		return buildOwnerMenuFromSpecs(specs, prefix, disabledSet)
+	}
+
+	categories := []string{"Media", "Downloader", "Utilitas", "Grup", "Umum"}
 	grouped := make(map[string][]FeatureSpec, len(categories))
 	for _, spec := range specs {
 		if spec.Name == ".batal" || disabledSet[strings.ToLower(spec.FeatureKey)] {
 			continue
 		}
-		switch section {
-		case "admin":
-			if !spec.AdminOnly {
-				continue
-			}
-		case "owner":
-			if !spec.OwnerOnly {
-				continue
-			}
-		default:
-			if spec.OwnerOnly && !aud.IsOwner {
-				continue
-			}
-			if spec.AdminOnly && !aud.IsAdmin && !aud.IsOwner {
-				continue
-			}
+		if spec.OwnerOnly || spec.AdminOnly {
+			continue
+		}
+		if aud.Scope == ScopeGroup && spec.Scope == ScopePrivate {
+			continue
+		}
+		if aud.Scope == ScopePrivate && spec.Scope == ScopeGroup {
+			continue
 		}
 		grouped[spec.Category] = append(grouped[spec.Category], spec)
 	}
 
 	var b strings.Builder
-	switch section {
-	case "admin":
-		b.WriteString("*Menu Admin Grup*\n")
-	case "owner":
-		b.WriteString("*Menu Pemilik Bot*\n")
-	default:
-		b.WriteString("*Menu Bot Pibot*\n")
-	}
-	fmt.Fprintf(&b, "Ketik `%shelp <perintah>` untuk detail penggunaan.\n", prefix)
+	b.WriteString("*MENU PIBOT*\n")
+	fmt.Fprintf(&b, "_Ketik `%sinfo <perintah>` untuk detail_\n", prefix)
 	for _, cat := range categories {
 		items := grouped[cat]
 		if len(items) == 0 {
 			continue
 		}
-		b.WriteString("\n*")
-		b.WriteString(cat)
-		b.WriteString("*\n")
+		fmt.Fprintf(&b, "\n*%s*\n", cat)
+		if cat == "Grup" {
+			var gb strings.Builder
+			writeGroupSubsections(&gb, items, prefix)
+			b.WriteString(strings.TrimRight(gb.String(), "\n"))
+			b.WriteByte('\n')
+			continue
+		}
 		for _, item := range items {
-			b.WriteString("- ")
-			b.WriteString(applyCommandPrefix(item.Name, prefix))
-			b.WriteString(" : ")
-			b.WriteString(item.Description)
+			b.WriteString(formatMenuLine(item, prefix))
 			b.WriteByte('\n')
 		}
 	}
+
+	if aud.IsAdmin || aud.IsOwner {
+		b.WriteString("\n—\n")
+		fmt.Fprintf(&b, "Admin grup: ketik `%smenu admin`\n", prefix)
+		if aud.IsOwner {
+			fmt.Fprintf(&b, "Owner bot: ketik `%smenu owner`\n", prefix)
+		}
+	}
 	return strings.TrimRight(b.String(), "\n")
+}
+
+func buildAdminMenuFromSpecs(specs []FeatureSpec, prefix string, disabledSet map[string]bool) string {
+	var adminSpecs []FeatureSpec
+	for _, spec := range specs {
+		if !spec.AdminOnly || spec.Name == ".batal" || disabledSet[strings.ToLower(spec.FeatureKey)] {
+			continue
+		}
+		adminSpecs = append(adminSpecs, spec)
+	}
+
+	var b strings.Builder
+	b.WriteString("*MENU ADMIN GRUP*\n")
+	fmt.Fprintf(&b, "_Ketik `%sinfo <perintah>` untuk detail_\n\n", prefix)
+	writeGroupSubsections(&b, adminSpecs, prefix)
+	return strings.TrimRight(b.String(), "\n")
+}
+
+func buildOwnerMenuFromSpecs(specs []FeatureSpec, prefix string, disabledSet map[string]bool) string {
+	var b strings.Builder
+	b.WriteString("*MENU OWNER BOT*\n")
+	fmt.Fprintf(&b, "_Ketik `%sinfo <perintah>` untuk detail_\n\n", prefix)
+	for _, spec := range specs {
+		if !spec.OwnerOnly || spec.Name == ".batal" || disabledSet[strings.ToLower(spec.FeatureKey)] {
+			continue
+		}
+		b.WriteString(formatMenuLine(spec, prefix))
+		b.WriteByte('\n')
+	}
+	b.WriteString("- `.addgrup` — Aktifkan bot di grup\n")
+	b.WriteString("- `.delgrup` — Nonaktifkan bot di grup\n")
+	b.WriteString("- `.bot` — Menu kontrol bot lengkap")
+	return b.String()
 }
 
 func buildCommandHelpText(query string, specs []FeatureSpec) string {

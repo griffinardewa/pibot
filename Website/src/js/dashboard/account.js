@@ -8,10 +8,47 @@ import { apiFetch } from "./api.js";
 async function loadTelegramAndPlans() {
   const u = state.user;
   const linked = Boolean(u?.telegramId);
+  const tgPill = $("#tg-status-pill");
+  if (tgPill) {
+    tgPill.textContent = linked ? "Terhubung" : "Belum terhubung";
+    tgPill.className = linked ? "pw-status-pill is-active" : "pw-status-pill";
+  }
+  const tgGenBtn = $("#btn-tg-generate");
+  if (tgGenBtn) {
+    tgGenBtn.className = linked ? "gd-btn gd-btn-secondary um-btn-sm" : "gd-btn gd-btn-primary um-btn-sm";
+  }
+  const tgGenLabel = $("#btn-tg-generate-label");
+  if (tgGenLabel) {
+    tgGenLabel.textContent = linked ? "Tautkan ulang" : "Hubungkan Telegram";
+  }
   if ($("#telegram-status-kv")) {
-    renderDashboardHtml($("#telegram-status-kv"), kvCard("Status Tautan", linked ? "Tertaut ✓" : "Belum Tertaut") +
-      kvCard("Telegram Username", u?.telegramUsername ? "@" + esc(u.telegramUsername) : "-") +
-      kvCard("Telegram ID", esc(u?.telegramId || "-")));
+    if (linked) {
+      const tgHandle = u?.telegramUsername ? "@" + esc(u.telegramUsername) : "Akun Telegram";
+      renderDashboardHtml($("#telegram-status-kv"), `
+        <div class="pw-tg-account">
+          <div class="flex items-center gap-2.5 min-w-0">
+            <span class="pw-row-icon" aria-hidden="true">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m21 3-7.2 18-4.1-7.7L2 9.2 21 3Zm0 0L9.7 13.3"/></svg>
+            </span>
+            <div class="flex flex-col min-w-0">
+              <strong class="truncate">${tgHandle}</strong>
+              <small>ID: ${esc(u?.telegramId || "-")}</small>
+            </div>
+          </div>
+          <a href="https://t.me/ID_Pibot" target="_blank" rel="noopener noreferrer" class="gd-btn gd-btn-secondary um-btn-sm no-underline">Buka @ID_Pibot</a>
+        </div>`);
+    } else {
+      renderDashboardHtml($("#telegram-status-kv"), `
+        <div class="pw-empty-state">
+          <span class="pw-empty-icon" aria-hidden="true">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m21 3-7.2 18-4.1-7.7L2 9.2 21 3Zm0 0L9.7 13.3"/></svg>
+          </span>
+          <div class="flex flex-col gap-0.5 min-w-0">
+            <strong>Akun Telegram belum terhubung</strong>
+            <span>Klik <strong>Hubungkan Telegram</strong> untuk menerima tautan aktivasi sekali pakai ke @ID_Pibot.</span>
+          </div>
+        </div>`);
+    }
   }
   if ($("#btn-tg-unlink")) $("#btn-tg-unlink").hidden = !linked;
 
@@ -98,6 +135,7 @@ async function loadTelegramAndPlans() {
       const durLabel = durDays === 0 ? "/ selamanya" : `/ ${durDays} hari`;
       const isCurrent = code === activeCode;
       const isPopular = tier === "pro";
+      const dailyPrice = durDays > 0 && Number(p.price) > 0 ? Math.round(Number(p.price) / durDays) : 0;
       const features = [`Hingga ${maxG} grup`];
       if (p.maxBots != null) features.push(`Hingga ${p.maxBots} bot`);
       if (p.dailyQuota != null) features.push(p.dailyQuota === 0 ? "Kuota tanpa batas" : `Kuota ${p.dailyQuota} per hari`);
@@ -105,14 +143,17 @@ async function loadTelegramAndPlans() {
 
       return `
         <article class="price-card${meta.featured ? " price-card-featured" : ""}" data-plan-tier="${tier}">
+          ${isPopular ? '<span class="plan-top-badge">Paling Populer</span>' : ""}
           <div class="plan-card-head">
             <h3>${esc(p.name || meta.title)}</h3>
-            ${isCurrent ? '<span class="plan-active-pill">Aktif</span>' : isPopular ? '<span class="plan-popular-pill">Populer</span>' : ""}
+            ${isCurrent ? '<span class="plan-active-pill">Aktif</span>' : ""}
           </div>
+          ${meta.desc ? `<p class="plan-description">${esc(meta.desc)}</p>` : ""}
           <div class="price-line">
             <span class="price-amount">${fmtRupiah(p.price || 0)}</span>
             <span class="price-duration">${esc(durLabel)}</span>
           </div>
+          ${dailyPrice > 0 ? `<p class="price-daily">≈ ${fmtRupiah(dailyPrice)} / hari</p>` : ""}
           <div class="plan-divider"></div>
           <ul class="plan-list">
             ${features.map((f) => `<li><span aria-hidden="true">✓</span>${esc(f)}</li>`).join("")}
@@ -145,6 +186,97 @@ async function loadTelegramAndPlans() {
       </article>`;
 
     renderDashboardHtml(cardsGrid, [...catalogCards, customCard].join(""));
+
+    // Smooth click-and-drag with inertia glide on tablet/narrow horizontal carousel
+    if (!cardsGrid.dataset.dragBound) {
+      cardsGrid.dataset.dragBound = "1";
+      let isDragging = false;
+      let dragStartX = 0;
+      let dragStartScroll = 0;
+      let dragMoved = false;
+      let lastX = 0;
+      let lastTime = 0;
+      let velocityX = 0;
+      let inertiaRaf = 0;
+
+      const cancelInertia = () => {
+        if (inertiaRaf) {
+          window.cancelAnimationFrame(inertiaRaf);
+          inertiaRaf = 0;
+        }
+      };
+
+      const glideTo = (targetLeft, durationMs = 420) => {
+        cancelInertia();
+        const startLeft = cardsGrid.scrollLeft;
+        const maxLeft = Math.max(0, cardsGrid.scrollWidth - cardsGrid.clientWidth);
+        const clamped = Math.max(0, Math.min(maxLeft, targetLeft));
+        const delta = clamped - startLeft;
+        if (Math.abs(delta) < 1) {
+          cardsGrid.classList.remove("is-dragging");
+          return;
+        }
+        const startTime = performance.now();
+        const step = (now) => {
+          const u = Math.min(1, (now - startTime) / durationMs);
+          const eased = 1 - Math.pow(1 - u, 3);
+          cardsGrid.scrollLeft = startLeft + delta * eased;
+          if (u < 1) {
+            inertiaRaf = window.requestAnimationFrame(step);
+          } else {
+            inertiaRaf = 0;
+            cardsGrid.classList.remove("is-dragging");
+          }
+        };
+        inertiaRaf = window.requestAnimationFrame(step);
+      };
+
+      cardsGrid.addEventListener("pointerdown", (e) => {
+        if (e.pointerType !== "mouse" || e.button !== 0) return;
+        if (cardsGrid.scrollWidth <= cardsGrid.clientWidth + 2) return;
+        if (e.target.closest("button, a")) return;
+        cancelInertia();
+        isDragging = true;
+        dragMoved = false;
+        dragStartX = e.clientX;
+        lastX = e.clientX;
+        lastTime = performance.now();
+        velocityX = 0;
+        dragStartScroll = cardsGrid.scrollLeft;
+        cardsGrid.classList.add("is-dragging");
+      });
+      window.addEventListener("pointermove", (e) => {
+        if (!isDragging) return;
+        const now = performance.now();
+        const dt = Math.max(1, now - lastTime);
+        velocityX = ((e.clientX - lastX) / dt) * 16.67;
+        lastX = e.clientX;
+        lastTime = now;
+        const dx = e.clientX - dragStartX;
+        if (Math.abs(dx) > 4) {
+          dragMoved = true;
+          window.getSelection?.()?.removeAllRanges?.();
+        }
+        cardsGrid.scrollLeft = dragStartScroll - dx;
+      });
+      window.addEventListener("pointerup", () => {
+        if (!isDragging) return;
+        isDragging = false;
+        if (Math.abs(velocityX) > 1.2 || dragMoved) {
+          glideTo(cardsGrid.scrollLeft - velocityX * 12, 420);
+        } else {
+          cardsGrid.classList.remove("is-dragging");
+        }
+      });
+      cardsGrid.addEventListener("touchstart", cancelInertia, { passive: true });
+      cardsGrid.addEventListener("click", (e) => {
+        if (dragMoved) {
+          e.preventDefault();
+          e.stopPropagation();
+          dragMoved = false;
+        }
+      }, true);
+    }
   }
 
   const planSel = $("#order-plan-select");

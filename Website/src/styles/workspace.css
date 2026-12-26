@@ -1,14 +1,8 @@
 @import "../fonts/workspace.css";
 @import "../fonts/symbols.css";
 @import "./dashboard/dashboard-tailwind.css";
-@import "./dashboard/dashboard.css";
-@import "./dashboard/dashboard-v2.css";
-@import "./dashboard/group-directory-layout.css";
-@import "./dashboard/statistics-layout.css";
-@import "./dashboard/dashboard-flat.css";
-@import "./dashboard/dashboard-loading-indicator.css";
-@import "./dashboard/dashboard-skeleton.css";
 @import "./pivko-select.css";
+@import "./dashboard/pibot-v3.css";
 
 .material-symbols-outlined { font-feature-settings: "liga"; }
 
@@ -71,36 +65,18 @@
   opacity: 0.72;
 }
 
-.bot-mode-badge {
-  display: inline-flex;
-  align-items: center;
-  padding: 2px 7px;
-  border-radius: 999px;
-  font-size: 10.5px;
-  font-weight: 600;
-  letter-spacing: 0.01em;
-  background: rgba(100, 116, 139, 0.14);
-  color: #475569;
-}
-
-.bot-mode-badge.is-business {
-  background: rgba(22, 163, 74, 0.14);
-  color: #15803d;
-}
-
 [data-theme="dark"] .mode-picker-card {
   border-color: rgba(255, 255, 255, 0.14);
   background: rgba(255, 255, 255, 0.03);
 }
 
 [data-theme="dark"] .mode-picker-card:has(input:checked) {
-  border-color: #4ade80;
+  border-color: #0eb853;
   background: rgba(74, 222, 128, 0.1);
 }
 
-[data-theme="dark"] .mode-picker-icon,
-[data-theme="dark"] .bot-mode-badge.is-business {
-  color: #4ade80;
+[data-theme="dark"] .mode-picker-icon {
+  color: #0eb853;
 }
 
 html:not([data-bot-mode="business"]) [data-mode-only="business"] {
@@ -519,7 +495,7 @@ html[data-bot-mode="business"] [data-mode-only="community"] {
 }
 
 [data-theme="dark"] .biz-day-toggle-label {
-  color: #4ade80;
+  color: #0eb853;
 }
 
 [data-theme="dark"] .biz-hours-row.is-closed .biz-day-toggle-label,
@@ -543,37 +519,6 @@ html[data-bot-mode="business"] [data-mode-only="community"] {
   gap: 8px;
 }
 
-.biz-stats-row {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
-  gap: 10px;
-}
-
-.biz-stat-card {
-  display: flex;
-  flex-direction: column;
-  gap: 2px;
-  padding: 12px 14px;
-  border-radius: 12px;
-  border: 1px solid var(--border-subtle, #e2e8f0);
-  background: var(--surface-card, #ffffff);
-  text-align: left;
-  transition: border-color 150ms ease, background-color 150ms ease;
-}
-
-button.biz-stat-card {
-  cursor: pointer;
-}
-
-button.biz-stat-card:hover {
-  border-color: #16a34a;
-}
-
-button.biz-stat-card.is-active {
-  border-color: #16a34a;
-  background: rgba(22, 163, 74, 0.06);
-}
-
 .biz-stat-label {
   font-size: 12px;
   font-weight: 500;
@@ -585,13 +530,6 @@ button.biz-stat-card.is-active {
   font-weight: 700;
   line-height: 1.2;
   font-variant-numeric: tabular-nums;
-}
-
-.biz-form-panel {
-  border: 1px solid #bbf7d0;
-  background: #f0fdf4;
-  border-radius: 12px;
-  padding: 16px;
 }
 
 .biz-pill-row {
@@ -618,12 +556,6 @@ button.biz-stat-card.is-active {
 
 .biz-pill-btn:hover {
   border-color: #16a34a;
-}
-
-.biz-pill-btn.is-active {
-  border-color: #15803d;
-  background: #15803d;
-  color: #ffffff;
 }
 
 .biz-pill-count {
@@ -735,7 +667,7 @@ button.biz-metric-item.is-active {
 }
 
 [data-theme="dark"] .biz-metric-item.is-primary .biz-metric-value {
-  color: #4ade80;
+  color: #0eb853;
 }
 
 /* ===== Riwayat pengiriman (all modes: Community & Business) ===== */
@@ -884,19 +816,6 @@ button.biz-metric-item.is-active {
   max-width: 38ch;
 }
 
-.biz-master-detail {
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: 14px;
-}
-
-@media (min-width: 960px) {
-  .biz-master-detail {
-    grid-template-columns: 320px minmax(0, 1fr);
-    align-items: start;
-  }
-}
-
 .biz-template-chip {
   height: 28px;
   padding: 0 10px;
@@ -911,16 +830,6 @@ button.biz-metric-item.is-active {
 
 .biz-template-chip:hover {
   background: #dcfce7;
-}
-
-[data-theme="dark"] .biz-stat-card {
-  border-color: rgba(255, 255, 255, 0.12);
-  background: rgba(255, 255, 255, 0.03);
-}
-
-[data-theme="dark"] .biz-form-panel {
-  border-color: rgba(74, 222, 128, 0.35);
-  background: rgba(22, 163, 74, 0.1);
 }
 
 [data-theme="dark"] .biz-inline-panel {
@@ -1172,12 +1081,6 @@ button.biz-metric-item.is-active {
   padding: 28px 20px;
 }
 
-.inbox-empty-icon {
-  font-size: 28px;
-  opacity: 0.36;
-  margin-bottom: 2px;
-}
-
 .inbox-empty strong {
   font-size: 14px;
   font-weight: 650;
@@ -1241,7 +1144,7 @@ button.biz-metric-item.is-active {
 
 [data-theme="dark"] .inbox-seg-btn.is-active {
   background: rgba(255, 255, 255, 0.1);
-  color: #4ade80;
+  color: #0eb853;
   border-color: rgba(255, 255, 255, 0.12);
 }
 
@@ -1250,12 +1153,12 @@ button.biz-metric-item.is-active {
 }
 
 [data-theme="dark"] .inbox-thread-item.is-active::before {
-  background: #4ade80;
+  background: #0eb853;
 }
 
 [data-theme="dark"] .inbox-avatar {
   background: rgba(74, 222, 128, 0.14);
-  color: #4ade80;
+  color: #0eb853;
 }
 
 [data-theme="dark"] .inbox-avatar.is-admin {

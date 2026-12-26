@@ -49,39 +49,38 @@
                 </div>
               </article>
             </div>
-            <div class="subtab-pane flex flex-col gap-6" data-pane="logs:modlog" hidden><article class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-6 shadow-sm flex flex-col gap-4">
-  <div class="flex flex-wrap items-start justify-between gap-3"><div class="flex flex-col gap-1"><div class="flex items-center gap-2 flex-wrap"><h2 class="font-headline text-headline-md text-light-on-surface">Riwayat Moderasi</h2><span data-need-backend class="pb-badge-unimplemented">Belum ada dibot</span></div><p class="font-body text-body-md text-light-on-surface-variant">Catatan tindakan otomatis dan manual: peringatan, kick, bisu, blokir, dan pesan dihapus.</p></div><div class="flex items-center gap-2"><select id="ml-type" aria-label="Filter jenis tindakan" class="h-10 px-3 rounded border border-light-outline-variant bg-light-surface-container-lowest font-body text-body-md"><option value="all">Semua tindakan</option><option value="warn">Peringatan</option><option value="kick">Dikeluarkan</option><option value="mute">Dibisukan</option><option value="ban">Diblokir</option><option value="delete">Pesan dihapus</option></select><button type="button" id="ml-refresh" aria-label="Segarkan" title="Segarkan" class="inline-flex items-center justify-center w-10 h-10 rounded bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface hover:bg-light-surface-container-low shrink-0"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><path d="M21 3v6h-6"/></svg></button></div></div>
+            <div class="subtab-pane flex flex-col gap-4" data-pane="logs:modlog" hidden><article class="um-card bg-light-surface-container-lowest border border-light-outline-variant rounded-xl p-5 flex flex-col gap-4">
+  <div class="flex flex-wrap items-start justify-between gap-3"><div class="flex flex-col gap-1"><div class="flex items-center gap-2 flex-wrap"><h2 class="um-title font-headline text-light-on-surface">Riwayat Moderasi</h2><span data-need-backend class="pb-badge-unimplemented">Belum ada dibot</span></div><p class="gd-subtitle">Catatan peringatan, kick, mute, blokir, dan pesan dihapus.</p></div><div class="flex items-center gap-2"><select id="ml-type" aria-label="Filter jenis tindakan" class="um-input !h-8 text-[12.5px]"><option value="all">Semua tindakan</option><option value="warn">Peringatan</option><option value="kick">Dikeluarkan</option><option value="mute">Dibisukan</option><option value="ban">Diblokir</option><option value="delete">Pesan dihapus</option></select><button type="button" id="ml-refresh" aria-label="Segarkan" title="Segarkan" class="gd-btn gd-btn-secondary um-btn-sm !px-2 shrink-0"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><path d="M21 3v6h-6"/></svg></button></div></div>
   <p data-note hidden class="p-3 rounded bg-light-warning-container text-light-on-warning-container font-body text-body-md"></p>
-  <div class="overflow-x-auto border border-light-outline-variant rounded-md"><table class="w-full border-collapse text-left"><thead class="bg-light-surface-container-low border-b border-light-outline-variant"><tr><th class="px-4 py-3 font-label text-label-sm text-light-on-surface-variant">Waktu</th><th class="px-4 py-3 font-label text-label-sm text-light-on-surface-variant">Tindakan</th><th class="px-4 py-3 font-label text-label-sm text-light-on-surface-variant">Target</th><th class="px-4 py-3 font-label text-label-sm text-light-on-surface-variant">Grup</th><th class="px-4 py-3 font-label text-label-sm text-light-on-surface-variant">Alasan</th></tr></thead><tbody id="ml-tbody"><tr><td colspan="5" class="px-4 py-6 text-center font-body text-body-md text-light-on-surface-variant">Memuat...</td></tr></tbody></table></div>
+  <div class="um-table-wrap overflow-x-auto"><table class="um-table w-full border-collapse text-left"><thead><tr><th>Waktu</th><th>Tindakan</th><th>Target</th><th>Grup</th><th>Alasan</th></tr></thead><tbody id="ml-tbody"><tr><td colspan="5" class="um-empty">Memuat...</td></tr></tbody></table></div>
 </article></div>
 
-
             <!-- Tab 1: Live Console -->
-            <div class="subtab-pane flex flex-col gap-6" data-pane="logs:console">
-              <article class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-6 shadow-sm flex flex-col gap-4">
+            <div class="subtab-pane flex flex-col gap-4" data-pane="logs:console">
+              <article class="um-card bg-light-surface-container-lowest border border-light-outline-variant rounded-xl p-5 flex flex-col gap-4">
                 <div class="flex flex-wrap items-center justify-between gap-3">
                   <div>
-                    <h2 class="font-headline text-headline-md text-light-on-surface">Pembaruan Langsung</h2>
-                    <p class="font-body text-body-md text-light-on-surface-variant">Menampilkan aktivitas bot Anda secara otomatis tanpa muat ulang.</p>
+                    <h2 class="um-title font-headline text-light-on-surface">Pembaruan Langsung</h2>
+                    <p class="gd-subtitle">Aktivitas bot real-time tanpa muat ulang.</p>
                   </div>
                   <div class="flex flex-wrap items-center gap-2">
                     <div class="flex gap-1" id="log-level-filters">
-                      <button type="button" data-log-filter="all" class="h-8 px-3 rounded bg-light-primary text-light-on-primary font-label text-label-sm">Semua</button>
-                      <button type="button" data-log-filter="info" class="h-8 px-3 rounded bg-light-surface-container-low border border-light-outline-variant text-light-on-surface font-label text-label-sm">Info</button>
-                      <button type="button" data-log-filter="warn" class="h-8 px-3 rounded bg-light-surface-container-low border border-light-outline-variant text-light-warning font-label text-label-sm">Warn</button>
-                      <button type="button" data-log-filter="error" class="h-8 px-3 rounded bg-light-surface-container-low border border-light-outline-variant text-light-error font-label text-label-sm">Error</button>
+                      <button type="button" data-log-filter="all" class="gd-btn gd-btn-primary um-btn-sm">Semua</button>
+                      <button type="button" data-log-filter="info" class="gd-btn gd-btn-secondary um-btn-sm">Info</button>
+                      <button type="button" data-log-filter="warn" class="gd-btn gd-btn-secondary um-btn-sm">Warn</button>
+                      <button type="button" data-log-filter="error" class="gd-btn gd-btn-secondary um-btn-sm">Error</button>
                     </div>
-                    <button type="button" id="btn-pause-stream" class="inline-flex items-center gap-1 h-8 px-3 rounded bg-light-surface-container-lowest border border-light-outline-variant font-label text-label-sm">
+                    <button type="button" id="btn-pause-stream" class="gd-btn gd-btn-secondary um-btn-sm">
                       <span class="material-symbols-outlined text-[15px]" aria-hidden="true">pause</span>
                       <span>Jeda Stream</span>
                     </button>
-                    <button type="button" id="btn-clear-logs" class="inline-flex items-center gap-1 h-8 px-3 rounded bg-light-primary text-light-on-primary font-label text-label-sm">
+                    <button type="button" id="btn-clear-logs" class="gd-btn gd-btn-primary um-btn-sm">
                       <span class="material-symbols-outlined text-[15px]" aria-hidden="true">delete_sweep</span>
                       <span>Bersihkan</span>
                     </button>
                   </div>
                 </div>
-                <div id="sse-live-feed" class="p-4 rounded-[10px] bg-light-inverse-surface text-light-inverse-on-surface font-mono text-mono-md flex flex-col gap-2 overflow-x-auto max-h-[420px] overflow-y-auto">
+                <div id="sse-live-feed" class="p-4 rounded-[12px] bg-light-inverse-surface text-light-inverse-on-surface font-mono text-mono-md flex flex-col gap-2 overflow-x-auto max-h-[420px] overflow-y-auto">
                   Menunggu aktivitas terbaru dari bot WhatsApp...
                 </div>
               </article>

@@ -21,7 +21,7 @@ func (s *Service) controlMenuText() string {
 - .bot owneradd <nomor> / .bot ownerdel <nomor>
 - .bot allow <nomor> / .bot unallow <nomor>
 - .bot groups / .bot syncgroups
-- .bot groupadd [jid] / .bot groupdel [jid]
+- .addgrup [jid] / .delgrup [jid]
 - .bot on / .bot off (atau .bot groupon / .bot groupoff)
 - .bot groupmode [jid] <aktif|tag|sibuk|admin|diam>
 - .bot groupguard [jid] <guard> <on|off>
@@ -148,33 +148,6 @@ func (s *Service) handleExtendedControl(ctx context.Context, evt *events.Message
 			return true
 		}
 		s.sendControlText(ctx, evt, "Sinkronisasi grup dimulai. Ketik .bot groups beberapa detik lagi.")
-		return true
-
-	case "groupadd":
-		gjid := resolveTargetGroupJID(evt, args, 0)
-		if gjid == "" {
-			s.sendControlText(ctx, evt, "Jalankan di grup atau ketik: .bot groupadd <group_jid>")
-			return true
-		}
-		g, err := s.controlSvc.ActivateGroup(ctx, actor, s.botID, gjid, "", 30)
-		if err != nil {
-			s.sendControlText(ctx, evt, fmt.Sprintf("Gagal mengaktifkan grup: %v", err))
-			return true
-		}
-		s.sendControlText(ctx, evt, fmt.Sprintf("Grup %s diaktifkan ke slot paket.", g.GroupJID))
-		return true
-
-	case "groupdel":
-		gjid := resolveTargetGroupJID(evt, args, 0)
-		if gjid == "" {
-			s.sendControlText(ctx, evt, "Jalankan di grup atau ketik: .bot groupdel <group_jid>")
-			return true
-		}
-		if err := s.controlSvc.DeactivateGroup(ctx, actor, s.botID, gjid); err != nil {
-			s.sendControlText(ctx, evt, fmt.Sprintf("Gagal menonaktifkan grup: %v", err))
-			return true
-		}
-		s.sendControlText(ctx, evt, fmt.Sprintf("Slot grup %s dinonaktifkan.", gjid))
 		return true
 
 	case "on", "groupon", "off", "groupoff":
@@ -327,4 +300,117 @@ func (s *Service) handleExtendedControl(ctx context.Context, evt *events.Message
 	default:
 		return false
 	}
+}
+
+func (s *Service) handleAddGroupCommand(ctx context.Context, evt *events.Message, arg string) {
+	qctx := quoteContext(evt)
+	if err := s.allowSensitive(evt); err != nil {
+		msg := applyPrefix("Akses ditolak: perintah .addgrup hanya untuk pemilik atau pengguna yang diberi izin.", s.cfg.ReplyPrefix)
+		if _, sendErr := s.sendMessage(ctx, evt.Info.Chat, buildTextReply(msg, qctx)); sendErr != nil && s.log != nil {
+			s.log.Errorf("Failed to send forbidden .addgrup reply: %v", sendErr)
+		}
+		return
+	}
+	if s.controlSvc == nil || s.botID == "" {
+		return
+	}
+	actor := tenant.Actor{
+		Channel:  tenant.ChannelWhatsApp,
+		TenantID: s.tenantID,
+		WAJID:    s.resolveSenderJID(ctx, evt),
+		IsFromMe: evt.Info.IsFromMe && !s.isSelfChatMessage(evt),
+	}
+	args := strings.Fields(strings.TrimSpace(arg))
+	s.activateGroupFromCommand(ctx, evt, actor, args)
+}
+
+func (s *Service) activateGroupFromCommand(ctx context.Context, evt *events.Message, actor tenant.Actor, args []string) {
+	gjid := resolveTargetGroupJID(evt, args, 0)
+	if gjid == "" {
+		s.sendControlText(ctx, evt, "Jalankan di dalam grup atau ketik: .addgrup <group_jid>")
+		return
+	}
+	sameGroup := isGroupChat(evt) && evt.Info.Chat.String() == gjid
+	subject := ""
+	if sameGroup && s.client != nil {
+		if info, err := s.client.GetGroupInfo(ctx, evt.Info.Chat); err == nil && info != nil {
+			subject = strings.TrimSpace(info.Name)
+		}
+	}
+	g, err := s.controlSvc.ActivateGroup(ctx, actor, s.botID, gjid, subject, 30)
+	if err != nil {
+		s.sendControlText(ctx, evt, fmt.Sprintf("Gagal mengaktifkan grup: %v", err))
+		return
+	}
+	s.sendControlText(ctx, evt, formatGroupActivatedReply(g, sameGroup))
+}
+
+func formatGroupActivatedReply(g tenant.BotGroup, sameGroup bool) string {
+	name := strings.TrimSpace(g.Subject)
+	if name != "" && name != g.GroupJID {
+		if sameGroup {
+			return fmt.Sprintf("Bot berhasil diaktifkan di grup *%s*. Sekarang bot siap merespons di sini.", name)
+		}
+		return fmt.Sprintf("Bot berhasil diaktifkan di grup *%s*. Bot sekarang siap merespons di grup tersebut.", name)
+	}
+	if sameGroup {
+		return "Grup berhasil diaktifkan. Bot sekarang siap merespons di sini."
+	}
+	return "Grup berhasil diaktifkan. Bot sekarang siap merespons di grup tersebut."
+}
+
+func (s *Service) handleDelGroupCommand(ctx context.Context, evt *events.Message, arg string) {
+	qctx := quoteContext(evt)
+	if err := s.allowSensitive(evt); err != nil {
+		msg := applyPrefix("Akses ditolak: perintah .delgrup hanya untuk pemilik atau pengguna yang diberi izin.", s.cfg.ReplyPrefix)
+		if _, sendErr := s.sendMessage(ctx, evt.Info.Chat, buildTextReply(msg, qctx)); sendErr != nil && s.log != nil {
+			s.log.Errorf("Failed to send forbidden .delgrup reply: %v", sendErr)
+		}
+		return
+	}
+	if s.controlSvc == nil || s.botID == "" {
+		return
+	}
+	actor := tenant.Actor{
+		Channel:  tenant.ChannelWhatsApp,
+		TenantID: s.tenantID,
+		WAJID:    s.resolveSenderJID(ctx, evt),
+		IsFromMe: evt.Info.IsFromMe && !s.isSelfChatMessage(evt),
+	}
+	args := strings.Fields(strings.TrimSpace(arg))
+	s.deactivateGroupFromCommand(ctx, evt, actor, args)
+}
+
+func (s *Service) deactivateGroupFromCommand(ctx context.Context, evt *events.Message, actor tenant.Actor, args []string) {
+	gjid := resolveTargetGroupJID(evt, args, 0)
+	if gjid == "" {
+		s.sendControlText(ctx, evt, "Jalankan di dalam grup atau ketik: .delgrup <group_jid>")
+		return
+	}
+	sameGroup := isGroupChat(evt) && evt.Info.Chat.String() == gjid
+	subject := ""
+	if sameGroup && s.client != nil {
+		if info, err := s.client.GetGroupInfo(ctx, evt.Info.Chat); err == nil && info != nil {
+			subject = strings.TrimSpace(info.Name)
+		}
+	}
+	if err := s.controlSvc.DeactivateGroup(ctx, actor, s.botID, gjid); err != nil {
+		s.sendControlText(ctx, evt, fmt.Sprintf("Gagal menonaktifkan grup: %v", err))
+		return
+	}
+	s.sendControlText(ctx, evt, formatGroupDeactivatedReply(subject, gjid, sameGroup))
+}
+
+func formatGroupDeactivatedReply(subject, gjid string, sameGroup bool) string {
+	name := strings.TrimSpace(subject)
+	if name != "" && name != gjid {
+		if sameGroup {
+			return fmt.Sprintf("Bot berhasil dinonaktifkan di grup *%s*. Bot tidak lagi merespons di sini.", name)
+		}
+		return fmt.Sprintf("Bot berhasil dinonaktifkan di grup *%s*. Bot tidak lagi merespons di grup tersebut.", name)
+	}
+	if sameGroup {
+		return "Grup berhasil dinonaktifkan. Bot tidak lagi merespons di sini."
+	}
+	return "Grup berhasil dinonaktifkan. Bot tidak lagi merespons di grup tersebut."
 }

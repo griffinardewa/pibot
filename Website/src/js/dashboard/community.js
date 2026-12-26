@@ -46,6 +46,10 @@ async function loadGroupOperations(groupJid=state.selectedGroupJid) {
     if(memberList && !m.data.ok) {nativeMembers=memberList.result?.members || [];renderNativeMembers();}
   }
   if(m.data.ok){nativeMembers=m.data.members || [];renderNativeMembers();}
+  else if($("#gd-member-list") && !nativeMembers.length){
+    const errMsg = (typeof m.data.error === "string" ? m.data.error : m.data.error?.message) || m.data.message || "Gagal memuat anggota grup.";
+    renderDashboardHtml($("#gd-member-list"),`<p class="um-empty">${esc(errMsg)}</p>`);
+  }
   if(reports.data.ok) renderDashboardHtml($("#gd-reports-list"),(reports.data.reports || []).map(i=>`<div class="pw-row"><div class="min-w-0"><span>#${i.id} · ${esc(i.target)}</span><p class="text-[12px]">${esc(i.reason)} · ${esc(i.status)}</p></div>${i.status==="open"?`<div class="flex gap-1 flex-wrap"><button type="button" class="gd-btn gd-btn-secondary um-btn-sm" data-report-id="${i.id}" data-report-decision="warn">Warning</button><button type="button" class="gd-btn gd-btn-secondary um-btn-sm" data-report-id="${i.id}" data-report-decision="resolve">Selesai</button><button type="button" class="gd-btn gd-btn-secondary um-btn-sm" data-report-id="${i.id}" data-report-decision="dismiss">Tolak</button></div>`:""}</div>`).join("") || '<p class="um-empty">Belum ada laporan.</p>');
   if(s.data.ok) renderDashboardHtml($("#gd-schedule-list"),(s.data.schedules || []).map(i=>`<div class="pw-row"><div><span>${esc(actionLabels[i.action])} · ${esc(i.frequency)}</span><p class="text-[11px]">${esc(new Date(i.nextRunAt).toLocaleString("id-ID",{timeZone:i.timezone}))} · ${esc(i.status)}</p></div>${i.status==="active"?`<button type="button" class="gd-btn gd-btn-secondary um-btn-sm" data-cancel-group-schedule="${esc(i.id)}">Batal</button>`:""}</div>`).join("") || '<p class="um-empty">Belum ada jadwal.</p>');
 }
@@ -119,13 +123,19 @@ async function loadUsers() {
     if ($("#users-page-info")) $("#users-page-info").textContent = "0 member";
   } else {
     if ($("#users-page-info")) $("#users-page-info").textContent = `Halaman ${uRes.page} / ${uRes.totalPages} · ${uRes.total} member`;
+    const formatMemberJid = (raw) => {
+      const s = String(raw || "").trim();
+      const base = s.split("@")[0].split(":")[0].replace(/[^\d+]/g, "");
+      if (s.includes("@s.whatsapp.net") && base) return base.startsWith("+") ? base : `+${base}`;
+      return s || "-";
+    };
     renderDashboardHtml(tbody, uRes.items
       .map(
         (u) => `
       <tr class="um-row">
         <td>
           <span class="um-name">${esc(u.display)}</span>
-          <small class="um-jid">${esc(u.jid)}</small>
+          <small class="um-jid font-mono">${esc(formatMemberJid(u.jid))}</small>
         </td>
         <td class="um-tier">${esc(u.tier)}</td>
         <td><span class="um-status ${u.active ? "is-active" : "is-expired"}">${u.active ? "Aktif" : "Habis"}</span></td>
@@ -604,7 +614,7 @@ async function openGroupDetail(groupJid, { scroll = false } = {}) {
     }).join("")
   );
   if (scroll && card.closest(".group-workspace")?.classList.contains("is-detail-open"))
-    card.closest(".group-workspace").scrollIntoView({ behavior: "smooth", block: "start" });
+    card.scrollIntoView({ behavior: "smooth", block: "start" });
   if($('[data-gd-tab="operations"].is-active')) loadGroupOperations(groupJid).catch(()=>{});
 }
 
@@ -842,7 +852,7 @@ function bindCommunity() {
     const moreMenu = $("#group-detail-card")?.querySelector(".group-more");
     if (moreMenu) moreMenu.open = false;
     if (!bar || !sel || !src) return;
-    const others = (state.groups || []).filter((g) => g.jid && g.jid !== src);
+    const others = (state.knownGroups || []).filter((g) => g.jid && g.jid !== src);
     if (!others.length) return showToast("Belum ada grup lain untuk disalin.", true);
     renderDashboardHtml(
       sel,

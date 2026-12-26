@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 686 686" fill="none">
+  <title>Pibot</title>
+  <g transform="translate(0, 78.5)">
+    <!-- Left Ear -->
+    <path d="M 59,143 H 42 A 32,32 0 0 0 10,175 V 260 A 32,32 0 0 0 42,292 H 59 Z" fill="#FFFFFF" />
+
+    <!-- Right Ear -->
+    <path d="M 627,143 H 644 A 32,32 0 0 1 676,175 V 260 A 32,32 0 0 1 644,292 H 627 Z" fill="#FFFFFF" />
+
+    <!-- Head & Speech Bubble Tail -->
+    <rect x="80" y="10" width="526" height="415" rx="85" ry="85" fill="#FFFFFF" />
+    <path d="M 170,415 V 519 L 286,425 Z" fill="#FFFFFF" />
+
+    <!-- Eyes -->
+    <rect x="189" y="155" width="66" height="109" rx="33" ry="33" fill="#013220" />
+    <rect x="431" y="155" width="66" height="109" rx="33" ry="33" fill="#013220" />
+
+    <!-- Smile -->
+    <path d="M 275,312 Q 343,360 411,312" stroke="#013220" stroke-width="18" stroke-linecap="round" fill="none" />
+  </g>
+</svg>
